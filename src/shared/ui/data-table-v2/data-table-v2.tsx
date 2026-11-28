@@ -491,6 +491,10 @@ function DataTableInner<T extends object>(
     )
   );
   const restoredPersistedStateRef = useRef<string | null>(null);
+  // Последние значения, о которых родитель уже знает (ставят обработчики действий пользователя).
+  // Эффект уведомления сравнивает с ними, чтобы сообщить родителю только о нормализации, а не дублировать onChange.
+  const reportedPinnedColumnsRef = useRef(internalPinnedColumns);
+  const reportedColumnSizesRef = useRef(internalColumnSizes);
   const activeResizeRef = useRef<{
     columnId: DataTableColumnId;
     startX: number;
@@ -564,6 +568,14 @@ function DataTableInner<T extends object>(
     () => normalizeColumnSizes(activeColumnSizesRaw, allColumnIds, normalizedMinColumnWidth, normalizedMaxColumnWidth),
     [activeColumnSizesRaw, allColumnIds, normalizedMaxColumnWidth, normalizedMinColumnWidth]
   );
+  // Неуправляемое состояние чистится от устаревших id и зажимается в границы прямо в рендере
+  // (вместо setState в эффекте). Родителя об этом уведомляют эффекты ниже.
+  if (!isPinnedColumnsControlled && !arePinnedColumnsEqual(activePinnedColumns, internalPinnedColumns)) {
+    setInternalPinnedColumns(activePinnedColumns);
+  }
+  if (!isColumnSizesControlled && !areColumnSizesEqual(activeColumnSizes, internalColumnSizes)) {
+    setInternalColumnSizes(activeColumnSizes);
+  }
   const columnByIdMap = useMemo(
     () => new Map(columns.map((column) => [column.id, column])),
     [columns]
@@ -1009,6 +1021,7 @@ function DataTableInner<T extends object>(
     }
 
     if (!isPinnedColumnsControlled) {
+      reportedPinnedColumnsRef.current = normalizedPinnedColumns;
       setInternalPinnedColumns(normalizedPinnedColumns);
     }
 
@@ -1047,6 +1060,7 @@ function DataTableInner<T extends object>(
     }
 
     if (!isColumnSizesControlled) {
+      reportedColumnSizesRef.current = normalizedSizes;
       setInternalColumnSizes(normalizedSizes);
     }
 
@@ -1213,45 +1227,25 @@ function DataTableInner<T extends object>(
     }
   }, [displayRows.length, normalizedVirtualRowHeight, shouldVirtualizeRows]);
 
+  // Уведомление родителя о нормализации неуправляемого состояния (смена columns или границ ширины).
+  // Состояние уже исправлено в рендере, здесь только побочный эффект (колбэк), без setState.
   useEffect(() => {
-    if (isPinnedColumnsControlled) {
+    if (isPinnedColumnsControlled || reportedPinnedColumnsRef.current === internalPinnedColumns) {
       return;
     }
 
-    const normalized = normalizePinnedColumns(internalPinnedColumns, allColumnIds);
-    if (arePinnedColumnsEqual(normalized, internalPinnedColumns)) {
-      return;
-    }
-
-    setInternalPinnedColumns(normalized);
-    onPinnedColumnsChange?.(normalized);
-  }, [allColumnIds, internalPinnedColumns, isPinnedColumnsControlled, onPinnedColumnsChange]);
+    reportedPinnedColumnsRef.current = internalPinnedColumns;
+    onPinnedColumnsChange?.(internalPinnedColumns);
+  }, [internalPinnedColumns, isPinnedColumnsControlled, onPinnedColumnsChange]);
 
   useEffect(() => {
-    if (isColumnSizesControlled) {
+    if (isColumnSizesControlled || reportedColumnSizesRef.current === internalColumnSizes) {
       return;
     }
 
-    const normalized = normalizeColumnSizes(
-      internalColumnSizes,
-      allColumnIds,
-      normalizedMinColumnWidth,
-      normalizedMaxColumnWidth
-    );
-    if (areColumnSizesEqual(normalized, internalColumnSizes)) {
-      return;
-    }
-
-    setInternalColumnSizes(normalized);
-    onColumnSizesChange?.(normalized);
-  }, [
-    allColumnIds,
-    internalColumnSizes,
-    isColumnSizesControlled,
-    normalizedMaxColumnWidth,
-    normalizedMinColumnWidth,
-    onColumnSizesChange
-  ]);
+    reportedColumnSizesRef.current = internalColumnSizes;
+    onColumnSizesChange?.(internalColumnSizes);
+  }, [internalColumnSizes, isColumnSizesControlled, onColumnSizesChange]);
 
   useEffect(() => {
     return () => {
