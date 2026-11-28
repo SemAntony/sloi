@@ -35,14 +35,6 @@ export default tseslint.config(
     }
   },
   {
-    // Остаток ROADMAP D10e: восстановление состояния из localStorage и нормализация pinned/column sizes
-    // делают setState в эффекте (react-hooks 7). `refs` и combobox уже исправлены, override сужен.
-    files: ['src/shared/ui/data-table-v2/data-table-v2.tsx', 'src/shared/ui/data-table/data-table.tsx'],
-    rules: {
-      'react-hooks/set-state-in-effect': 'warn'
-    }
-  },
-  {
     files: ['src/shared/ui/icon/icon.tsx', 'src/shared/ui/icon/icons.ts'],
     rules: {
       'no-restricted-imports': 'off'

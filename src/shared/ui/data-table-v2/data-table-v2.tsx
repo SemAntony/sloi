@@ -35,6 +35,7 @@ import {
   type TableDensity
 } from '../table';
 import { cn } from '../../lib/cn/cn';
+import { useRestorePersistedState } from '../../lib/persisted-state/use-restore-persisted-state';
 import styles from './data-table-v2.module.scss';
 
 type SortDirection = 'asc' | 'desc';
@@ -490,7 +491,6 @@ function DataTableInner<T extends object>(
       normalizedMaxColumnWidth
     )
   );
-  const restoredPersistedStateRef = useRef<string | null>(null);
   // Последние значения, о которых родитель уже знает (ставят обработчики действий пользователя).
   // Эффект уведомления сравнивает с ними, чтобы сообщить родителю только о нормализации, а не дублировать onChange.
   const reportedPinnedColumnsRef = useRef(internalPinnedColumns);
@@ -696,58 +696,37 @@ function DataTableInner<T extends object>(
     return sortedData.slice(start, start + activePageSize);
   }, [activePageSize, currentPage, isServerMode, showPagination, sortedData]);
 
-  useEffect(() => {
-    if (!persistStateKey || typeof window === 'undefined') {
-      return;
-    }
-
-    if (restoredPersistedStateRef.current === persistStateKey) {
-      return;
-    }
-
-    restoredPersistedStateRef.current = persistStateKey;
-
+  // Восстановление сохранённого состояния: один раз на ключ, во время рендера (useSyncExternalStore внутри
+  // хука делает его безопасным для SSR/гидратации), без эффекта и кадра со значениями по умолчанию.
+  const { restore: persistedRestore, isRestored: isPersistedStateRestored } =
+    useRestorePersistedState(persistStateKey);
+  if (persistedRestore?.raw) {
     try {
-      const rawState = window.localStorage.getItem(persistStateKey);
-      if (!rawState) {
-        return;
-      }
+      const parsedState = JSON.parse(persistedRestore.raw) as DataTablePersistedState;
+      if (parsedState?.version === 'v1') {
+        if (!isSortControlled && parsedState.sort) {
+          setInternalSort(parsedState.sort);
+        }
 
-      const parsedState = JSON.parse(rawState) as DataTablePersistedState;
-      if (parsedState?.version !== 'v1') {
-        return;
-      }
+        if (!isPageControlled && typeof parsedState.page === 'number' && Number.isFinite(parsedState.page)) {
+          setInternalPage(Math.max(1, Math.floor(parsedState.page)));
+        }
 
-      if (!isSortControlled && parsedState.sort) {
-        setInternalSort(parsedState.sort);
-      }
+        if (!isPageSizeControlled && typeof parsedState.pageSize === 'number' && Number.isFinite(parsedState.pageSize)) {
+          setInternalPageSize(Math.max(1, Math.floor(parsedState.pageSize)));
+        }
 
-      if (!isPageControlled && typeof parsedState.page === 'number' && Number.isFinite(parsedState.page)) {
-        setInternalPage(Math.max(1, Math.floor(parsedState.page)));
-      }
-
-      if (!isPageSizeControlled && typeof parsedState.pageSize === 'number' && Number.isFinite(parsedState.pageSize)) {
-        setInternalPageSize(Math.max(1, Math.floor(parsedState.pageSize)));
-      }
-
-      if (!isColumnVisibilityControlled && columnVisibility) {
-        setInternalVisibleColumnIds(normalizeVisibleColumnIds(parsedState.visibleColumnIds));
+        if (!isColumnVisibilityControlled && columnVisibility) {
+          setInternalVisibleColumnIds(normalizeVisibleColumnIds(parsedState.visibleColumnIds));
+        }
       }
     } catch {
       // Ignore malformed persisted state and fall back to default runtime state.
     }
-  }, [
-    columnVisibility,
-    isColumnVisibilityControlled,
-    isPageControlled,
-    isPageSizeControlled,
-    isSortControlled,
-    normalizeVisibleColumnIds,
-    persistStateKey
-  ]);
+  }
 
   useEffect(() => {
-    if (!persistStateKey || typeof window === 'undefined') {
+    if (!persistStateKey || typeof window === 'undefined' || !isPersistedStateRestored) {
       return;
     }
 
@@ -764,7 +743,15 @@ function DataTableInner<T extends object>(
     } catch {
       // Ignore persistence failures (private mode, quota, unavailable storage).
     }
-  }, [activePageSize, activeSort, activeVisibleColumnIds, columnVisibility, currentPage, persistStateKey]);
+  }, [
+    activePageSize,
+    activeSort,
+    activeVisibleColumnIds,
+    columnVisibility,
+    currentPage,
+    isPersistedStateRestored,
+    persistStateKey
+  ]);
 
   const selectionRows = useMemo(() => {
     const rowsForSelection = isServerMode ? data : sortedData;
