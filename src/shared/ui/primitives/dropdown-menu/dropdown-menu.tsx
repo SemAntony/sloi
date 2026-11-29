@@ -193,7 +193,7 @@ export const DropdownMenuSubTrigger = forwardRef<
       : (
         <>
           {children}
-          {showChevron && (chevron ?? <ChevronRightIcon className={styles.menuShortcut} />)}
+          {showChevron && (chevron ?? <ChevronRightIcon className={cn(styles.menuShortcut, styles.menuChevron)} />)}
         </>
       )}
   </DropdownMenuPrimitive.SubTrigger>

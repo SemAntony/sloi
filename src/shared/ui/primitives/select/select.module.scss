@@ -114,7 +114,8 @@
   min-height: 2rem;
   border: 0;
   border-radius: calc(var(--sloi-radius-sm) - 1px);
-  padding: 0.35rem 0.55rem 0.35rem 1.8rem;
+  padding-block: 0.35rem;
+  padding-inline: 1.8rem 0.55rem;
   color: var(--sloi-text-primary);
   background: transparent;
   text-decoration: none;
@@ -145,7 +146,7 @@
 
 .selectItemIndicator {
   position: absolute;
-  left: 0.5rem;
+  inset-inline-start: 0.5rem;
   width: 1rem;
   display: inline-flex;
   align-items: center;

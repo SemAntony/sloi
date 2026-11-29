@@ -5,7 +5,7 @@
 
 .accordionItem[data-orientation='horizontal'] {
   border-bottom: 0;
-  border-right: 1px solid var(--sloi-border-primary);
+  border-inline-end: 1px solid var(--sloi-border-primary);
 }
 
 .accordionHeader {
@@ -22,7 +22,7 @@
   border: 0;
   color: var(--sloi-text-primary);
   font: inherit;
-  text-align: left;
+  text-align: start;
   padding: 0.9rem 0;
   cursor: pointer;
 }

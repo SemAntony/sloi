@@ -39,7 +39,7 @@
 
 .title {
   margin: 0;
-  padding-right: 2rem;
+  padding-inline-end: 2rem;
   font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 600;
@@ -60,7 +60,7 @@
 .closeButton {
   position: absolute;
   top: 0.875rem;
-  right: 0.875rem;
+  inset-inline-end: 0.875rem;
   width: 1.875rem;
   height: 1.875rem;
   border: 1px solid var(--sloi-border-primary);

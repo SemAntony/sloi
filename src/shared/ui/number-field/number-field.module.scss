@@ -50,7 +50,7 @@
 .stepper {
   display: inline-grid;
   grid-template-rows: 1fr 1fr;
-  border-left: 1px solid var(--sloi-field-border);
+  border-inline-start: 1px solid var(--sloi-field-border);
 }
 
 .stepButton {

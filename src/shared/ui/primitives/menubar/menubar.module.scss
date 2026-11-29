@@ -114,7 +114,7 @@
 }
 
 .menuInset {
-  padding-left: 1.75rem;
+  padding-inline-start: 1.75rem;
 }
 
 .menuLabel {
@@ -134,7 +134,7 @@
 
 .menuItemIndicatorSlot {
   position: absolute;
-  left: 0.45rem;
+  inset-inline-start: 0.45rem;
   display: inline-flex;
   width: 1rem;
   align-items: center;
@@ -151,9 +151,15 @@
 }
 
 .menuShortcut {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--sloi-text-muted);
   font-size: 0.75rem;
+}
+
+/* Стрелка подменю указывает «вперёд по тексту»: в RTL её нужно отразить.
+   Не `:dir(rtl)`: сборка (Lightning CSS) заменяет его на список `:lang(ar, he, ...)`, что неверно для `dir`. */
+:global([dir='rtl']) .menuChevron {
+  transform: scaleX(-1);
 }
 
 .menuArrow {

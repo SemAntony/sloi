@@ -193,7 +193,7 @@ export const ContextMenuSubTrigger = forwardRef<
       : (
         <>
           {children}
-          {showChevron && (chevron ?? <ChevronRightIcon className={styles.menuShortcut} />)}
+          {showChevron && (chevron ?? <ChevronRightIcon className={cn(styles.menuShortcut, styles.menuChevron)} />)}
         </>
       )}
   </ContextMenuPrimitive.SubTrigger>
