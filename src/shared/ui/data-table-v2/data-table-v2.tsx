@@ -35,6 +35,7 @@ import {
   type TableDensity
 } from '../table';
 import { cn } from '../../lib/cn/cn';
+import { getInlineDirectionSign, resolveInlineDirection, type InlineDirection } from '../../lib/direction/resolve-inline-direction';
 import { useRestorePersistedState } from '../../lib/persisted-state/use-restore-persisted-state';
 import styles from './data-table-v2.module.scss';
 
@@ -499,6 +500,7 @@ function DataTableInner<T extends object>(
     columnId: DataTableColumnId;
     startX: number;
     startWidth: number;
+    direction: InlineDirection;
   } | null>(null);
   const resizePointerMoveListenerRef = useRef<((event: PointerEvent) => void) | null>(null);
   const resizePointerUpListenerRef = useRef<(() => void) | null>(null);
@@ -1079,18 +1081,20 @@ function DataTableInner<T extends object>(
 
   const handleResizeKeyDown = (event: KeyboardEvent<HTMLButtonElement>, columnId: DataTableColumnId) => {
     const regularStep = event.shiftKey ? RESIZE_KEYBOARD_STEP_LARGE_PX : RESIZE_KEYBOARD_STEP_PX;
+    // Ручка стоит у inline-end заголовка: «вперёд по тексту» расширяет колонку (в RTL это стрелка влево).
+    const inlineSign = getInlineDirectionSign(resolveInlineDirection(event.currentTarget));
 
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       event.stopPropagation();
-      resizeColumnByDelta(columnId, -regularStep);
+      resizeColumnByDelta(columnId, -regularStep * inlineSign);
       return;
     }
 
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       event.stopPropagation();
-      resizeColumnByDelta(columnId, regularStep);
+      resizeColumnByDelta(columnId, regularStep * inlineSign);
       return;
     }
 
@@ -1143,7 +1147,8 @@ function DataTableInner<T extends object>(
     activeResizeRef.current = {
       columnId,
       startX: event.clientX,
-      startWidth: getResolvedColumnWidth(columnId)
+      startWidth: getResolvedColumnWidth(columnId),
+      direction: resolveInlineDirection(event.currentTarget)
     };
 
     if (typeof window !== 'undefined') {
@@ -1153,7 +1158,7 @@ function DataTableInner<T extends object>(
           return;
         }
 
-        const delta = nextEvent.clientX - activeResize.startX;
+        const delta = (nextEvent.clientX - activeResize.startX) * getInlineDirectionSign(activeResize.direction);
         const nextWidth = clamp(activeResize.startWidth + delta, normalizedMinColumnWidth, normalizedMaxColumnWidth);
         commitColumnSizes({
           ...activeColumnSizes,

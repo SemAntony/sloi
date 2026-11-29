@@ -157,13 +157,13 @@
 }
 
 .resizableHeader {
-  padding-right: var(--sloi-space-2);
+  padding-inline-end: var(--sloi-space-2);
 }
 
 .resizeHandle {
   position: absolute;
   top: 0;
-  right: calc(var(--sloi-space-2) * -1);
+  inset-inline-end: calc(var(--sloi-space-2) * -1);
   width: var(--sloi-size-control-sm);
   height: 100%;
   border: 0;
