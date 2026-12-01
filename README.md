@@ -152,10 +152,12 @@ import { Icon, IconArrowRight } from '@sloi/ui-kit';
 
 Пакет собирается как клиентский модуль (`'use client'` в начале `dist/index.js`). Компоненты рендерятся на сервере в HTML (SSR) и гидрируются, но:
 
-- Импортировать компоненты можно прямо в Server Component (проверено с `Button` и `Icon icon={IconArrowRight}`).
-- Из Server Component нельзя передавать функции в props: обработчики (`onClick`, `onChange`), `accessor`/`cell` в колонках таблиц, render-props. Такие места выносите в файл с `'use client'`.
-- Не-компонентные экспорты (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки.
+- Импортировать компоненты можно прямо в Server Component (проверено: `Button`, `Card`, `Badge`, `Field` + `Input`, `Select`, `Icon icon={IconArrowRight}`, `DataTableV2` со строковым `accessor`).
+- Из Server Component нельзя передавать функции в props: обработчики (`onClick`, `onChange`), `cell` и функциональный `accessor` в колонках таблиц, render-props. Такие места выносите в файл с `'use client'`.
+- Не-компонентные экспорты (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки, и чтение молча даёт пустой результат (`Object.keys` возвращает `[]`), без ошибки.
 - Статичные компоненты тоже попадают в клиентский бандл: «серверных» компонентов без JS пока нет.
+
+Подробности, тексты ошибок и решение по сборке: `docs/adoption/server-components.md`.
 
 ## Migration Notes: DataTable V2 Pinning
 
