@@ -325,9 +325,10 @@ export function buildAdoptionReport(options: BuildAdoptionReportOptions): Adopti
   return {
     schemaVersion: '1.0',
     generatedAt,
+    // Relative to the ui-kit root: the report is committed, absolute paths would leak a machine-specific layout.
     sources: {
-      uiKitRoot,
-      consumers
+      uiKitRoot: '.',
+      consumers: consumers.map((consumerPath) => path.relative(uiKitRoot, consumerPath) || '.')
     },
     metrics: {
       uiKit: uiKitAnalysis.metrics,

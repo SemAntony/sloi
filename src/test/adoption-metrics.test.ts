@@ -41,6 +41,16 @@ describe('adoption metrics script', () => {
     })
   })
 
+  it('records sources relative to the ui-kit root so the committed report has no machine-specific paths', () => {
+    const report = buildAdoptionReport({
+      uiKitRoot: fixtureUiKitRoot,
+      consumers: [fixtureConsumerRoot],
+      generatedAt: new Date('2026-03-30T00:00:00.000Z')
+    })
+
+    expect(report.sources).toEqual({ uiKitRoot: '.', consumers: ['../consumer-a'] })
+  })
+
   it('keeps a stable report contract shape', () => {
     const report = buildAdoptionReport({
       uiKitRoot: fixtureUiKitRoot,

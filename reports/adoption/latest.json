@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-04-06T09:15:17.167Z",
+  "generatedAt": "2026-12-01T22:02:59.948Z",
   "sources": {
-    "uiKitRoot": "/Users/sem/WebstormProjects/sloi-ui",
+    "uiKitRoot": ".",
     "consumers": [
-      "/Users/sem/WebstormProjects/sloi-ui/consumers/sloi-pilot",
-      "/Users/sem/WebstormProjects/sloi-ui/consumers/sloi-analytics",
-      "/Users/sem/WebstormProjects/sloi-ui/consumers/sloi-operations"
+      "consumers/sloi-pilot",
+      "consumers/sloi-analytics",
+      "consumers/sloi-operations"
     ]
   },
   "metrics": {
     "uiKit": {
-      "components_total": 56,
-      "components_with_stories": 56,
-      "components_with_tests": 18,
-      "components_with_a11y_tests": 18,
-      "tokens_total": 97,
-      "tokens_used_in_ui": 80
+      "components_total": 57,
+      "components_with_stories": 57,
+      "components_with_tests": 27,
+      "components_with_a11y_tests": 20,
+      "tokens_total": 108,
+      "tokens_used_in_ui": 91
     },
     "consumers": {
       "imports_by_component": {

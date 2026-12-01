@@ -87,6 +87,8 @@
     "tokens:build": "pnpm --filter @sloi/tokens run build",
     "adoption:metrics": "node --experimental-strip-types scripts/adoption-metrics.ts",
     "adoption:metrics:ci": "node --experimental-strip-types scripts/adoption-metrics.ts --out reports/adoption/latest.json --consumers consumers/sloi-pilot consumers/sloi-analytics consumers/sloi-operations",
+    "foundations:baseline": "node --experimental-strip-types scripts/foundations-baseline.ts --write",
+    "foundations:baseline:check": "node --experimental-strip-types scripts/foundations-baseline.ts --check",
     "clean": "rm -rf dist",
     "tokens:contrast": "pnpm --filter @sloi/tokens run contrast",
     "changeset": "changeset",

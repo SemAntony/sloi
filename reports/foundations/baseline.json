@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "icons": {
+    "total": 68,
+    "byCategory": {
+      "actions": 14,
+      "navigation": 14,
+      "status": 10,
+      "data": 12,
+      "system": 18
+    },
+    "duplicates": []
+  },
+  "palette": {
+    "families": 22,
+    "shades": 11,
+    "primitiveTokens": 242
+  },
+  "colorTokens": {
+    "total": 61,
+    "darkOverrides": 51,
+    "darkOnly": []
+  },
+  "nonColorTokens": {
+    "total": 47,
+    "groups": {
+      "font": 19,
+      "motion": 12,
+      "radius": 3,
+      "size": 3,
+      "space": 10
+    }
+  },
+  "tokensTotal": 108,
+  "dtcg": {
+    "groups": {
+      "font": 19,
+      "motion": 12,
+      "radius": 3,
+      "size": 3,
+      "space": 10
+    },
+    "matchesCss": true,
+    "missingInCss": [],
+    "missingInDtcg": []
+  }
+}

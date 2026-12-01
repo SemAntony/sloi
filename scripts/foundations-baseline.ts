@@ -1,0 +1,256 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+// ROADMAP I1: one reproducible baseline for icons and design tokens. Everything is computed from the sources
+// (icons.ts, palette.css, colors.css, tokens.css, DTCG foundation.json); documents only embed generated numbers.
+
+const ICONS_PATH = 'src/shared/ui/icon/icons.ts'
+const PALETTE_PATH = 'packages/tokens/src/palette.css'
+const COLORS_PATH = 'packages/tokens/src/colors.css'
+const TOKENS_PATH = 'packages/tokens/src/tokens.css'
+const FOUNDATION_PATH = 'packages/tokens/source/foundation.json'
+
+const BASELINE_OUT_PATH = 'reports/foundations/baseline.json'
+const DOCS_WITH_BASELINE_BLOCK = [
+  'docs/governance/iconography-color-token-policy.md',
+  'docs/governance/iconography-color-token-one-pager.md'
+]
+
+const BLOCK_START = '<!-- foundations-baseline:start -->'
+const BLOCK_END = '<!-- foundations-baseline:end -->'
+
+const TOKEN_DECLARATION_PATTERN = /^\s*(--sloi-[a-z0-9-]+)\s*:/gm
+const DARK_THEME_MARKER = "[data-theme='dark']"
+
+export type FoundationsBaseline = {
+  schemaVersion: '1.0'
+  icons: { total: number; byCategory: Record<string, number>; duplicates: string[] }
+  palette: { families: number; shades: number; primitiveTokens: number }
+  colorTokens: { total: number; darkOverrides: number; darkOnly: string[] }
+  nonColorTokens: { total: number; groups: Record<string, number> }
+  tokensTotal: number
+  dtcg: {
+    groups: Record<string, number>
+    matchesCss: boolean
+    missingInCss: string[]
+    missingInDtcg: string[]
+  }
+}
+
+const readText = (root: string, relativePath: string) => fs.readFileSync(path.join(root, relativePath), 'utf8')
+
+const sortedKeys = <T>(record: Record<string, T>) =>
+  Object.fromEntries(Object.entries(record).sort(([left], [right]) => left.localeCompare(right)))
+
+const extractDeclarations = (css: string) => {
+  const names = new Set<string>()
+  for (const match of css.matchAll(TOKEN_DECLARATION_PATTERN)) {
+    names.add(match[1]!)
+  }
+  return names
+}
+
+const parseIcons = (source: string): FoundationsBaseline['icons'] => {
+  const mapMatch = source.match(/ICON_LIBRARY:[^=]*=\s*\{([\s\S]*?)\};/)
+  if (!mapMatch) {
+    throw new Error('ICON_LIBRARY map was not found in icons.ts')
+  }
+
+  const byCategory: Record<string, number> = {}
+  const seen = new Set<string>()
+  const duplicates = new Set<string>()
+
+  for (const entry of mapMatch[1]!.matchAll(/(\w+)\s*:\s*(\w+)/g)) {
+    const [, category, variable] = entry
+    const arrayMatch = source.match(new RegExp(`const ${variable}\\b[^=]*=\\s*\\[([\\s\\S]*?)\\n?\\];`))
+    if (!arrayMatch) {
+      throw new Error(`Icon array "${variable}" for category "${category}" was not found in icons.ts`)
+    }
+
+    const names = [...arrayMatch[1]!.matchAll(/name:\s*'([^']+)'/g)].map((match) => match[1]!)
+    byCategory[category!] = names.length
+    for (const name of names) {
+      if (seen.has(name)) {
+        duplicates.add(name)
+      }
+      seen.add(name)
+    }
+  }
+
+  const total = Object.values(byCategory).reduce((sum, count) => sum + count, 0)
+  return { total, byCategory, duplicates: [...duplicates].sort() }
+}
+
+const parsePalette = (css: string): FoundationsBaseline['palette'] => {
+  const families = new Set<string>()
+  const shades = new Set<string>()
+  const tokens = new Set<string>()
+
+  for (const match of css.matchAll(/^\s*(--sloi-([a-z0-9-]+?)-(\d+))\s*:/gm)) {
+    tokens.add(match[1]!)
+    families.add(match[2]!)
+    shades.add(match[3]!)
+  }
+
+  return { families: families.size, shades: shades.size, primitiveTokens: tokens.size }
+}
+
+const parseColorTokens = (css: string): FoundationsBaseline['colorTokens'] => {
+  const darkStart = css.indexOf(DARK_THEME_MARKER)
+  const lightCss = darkStart === -1 ? css : css.slice(0, darkStart)
+  const darkCss = darkStart === -1 ? '' : css.slice(darkStart)
+
+  const light = extractDeclarations(lightCss)
+  const dark = extractDeclarations(darkCss)
+  const darkOnly = [...dark].filter((name) => !light.has(name)).sort()
+
+  return { total: new Set([...light, ...dark]).size, darkOverrides: dark.size, darkOnly }
+}
+
+const groupByFirstSegment = (names: Iterable<string>) => {
+  const groups: Record<string, number> = {}
+  for (const name of names) {
+    const group = name.replace(/^--sloi-/, '').split('-')[0]!
+    groups[group] = (groups[group] ?? 0) + 1
+  }
+  return sortedKeys(groups)
+}
+
+const collectDtcgLeaves = (node: unknown, trail: string[], leaves: string[]) => {
+  if (!node || typeof node !== 'object') {
+    return
+  }
+
+  if ('$value' in node) {
+    leaves.push(`--sloi-${trail.join('-')}`)
+    return
+  }
+
+  for (const [key, child] of Object.entries(node)) {
+    collectDtcgLeaves(child, [...trail, key], leaves)
+  }
+}
+
+const parseDtcg = (foundation: Record<string, unknown>, nonColorNames: Set<string>): FoundationsBaseline['dtcg'] => {
+  const groups: Record<string, number> = {}
+  const allLeaves = new Set<string>()
+
+  for (const [group, node] of Object.entries(foundation)) {
+    const leaves: string[] = []
+    collectDtcgLeaves(node, [group], leaves)
+    groups[group] = leaves.length
+    for (const leaf of leaves) {
+      allLeaves.add(leaf)
+    }
+  }
+
+  const missingInCss = [...allLeaves].filter((name) => !nonColorNames.has(name)).sort()
+  const missingInDtcg = [...nonColorNames].filter((name) => !allLeaves.has(name)).sort()
+
+  return {
+    groups: sortedKeys(groups),
+    matchesCss: missingInCss.length === 0 && missingInDtcg.length === 0,
+    missingInCss,
+    missingInDtcg
+  }
+}
+
+export function computeFoundationsBaseline(root: string): FoundationsBaseline {
+  const colorCss = readText(root, COLORS_PATH)
+  const colorNames = extractDeclarations(colorCss)
+  const nonColorNames = extractDeclarations(readText(root, TOKENS_PATH))
+  const foundation = JSON.parse(readText(root, FOUNDATION_PATH)) as Record<string, unknown>
+
+  return {
+    schemaVersion: '1.0',
+    icons: parseIcons(readText(root, ICONS_PATH)),
+    palette: parsePalette(readText(root, PALETTE_PATH)),
+    colorTokens: parseColorTokens(colorCss),
+    nonColorTokens: { total: nonColorNames.size, groups: groupByFirstSegment(nonColorNames) },
+    tokensTotal: new Set([...colorNames, ...nonColorNames]).size,
+    dtcg: parseDtcg(foundation, nonColorNames)
+  }
+}
+
+const formatGroups = (groups: Record<string, number>) =>
+  Object.entries(groups)
+    .map(([name, count]) => `${name} \`${count}\``)
+    .join(', ')
+
+export function renderBaselineMarkdownBlock(baseline: FoundationsBaseline): string {
+  return [
+    BLOCK_START,
+    `1. Palette: \`${baseline.palette.families}\` families x \`${baseline.palette.shades}\` shades (\`${baseline.palette.primitiveTokens}\` primitive tokens).`,
+    `2. Color tokens (\`${COLORS_PATH}\`): \`${baseline.colorTokens.total}\` unique semantic tokens, dark theme overrides: \`${baseline.colorTokens.darkOverrides}\`.`,
+    `3. Non-color tokens (\`${TOKENS_PATH}\`): \`${baseline.nonColorTokens.total}\` (${formatGroups(baseline.nonColorTokens.groups)}).`,
+    `4. All unique tokens: \`${baseline.tokensTotal}\`.`,
+    `5. Curated icons (\`${ICONS_PATH}\`): \`${baseline.icons.total}\` (${formatGroups(baseline.icons.byCategory)}).`,
+    '',
+    'Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.',
+    BLOCK_END
+  ].join('\n')
+}
+
+export function replaceBaselineBlock(document: string, block: string): string {
+  const start = document.indexOf(BLOCK_START)
+  const end = document.indexOf(BLOCK_END)
+  if (start === -1 || end === -1 || end < start) {
+    throw new Error(`Baseline block markers (${BLOCK_START} ... ${BLOCK_END}) were not found in the document`)
+  }
+
+  return document.slice(0, start) + block + document.slice(end + BLOCK_END.length)
+}
+
+export type RunCliResult = { stale: string[]; written: string[] }
+
+export function runCli(args = process.argv.slice(2), cwd = process.cwd()): RunCliResult {
+  const mode = args.includes('--write') ? 'write' : args.includes('--check') ? 'check' : 'print'
+  const baseline = computeFoundationsBaseline(cwd)
+  const serialized = `${JSON.stringify(baseline, null, 2)}\n`
+  const block = renderBaselineMarkdownBlock(baseline)
+  const result: RunCliResult = { stale: [], written: [] }
+
+  if (mode === 'print') {
+    process.stdout.write(serialized)
+    return result
+  }
+
+  const targets: Array<{ file: string; next: string }> = [{ file: BASELINE_OUT_PATH, next: serialized }]
+  for (const doc of DOCS_WITH_BASELINE_BLOCK) {
+    targets.push({ file: doc, next: replaceBaselineBlock(readText(cwd, doc), block) })
+  }
+
+  for (const { file, next } of targets) {
+    const absolute = path.join(cwd, file)
+    const current = fs.existsSync(absolute) ? fs.readFileSync(absolute, 'utf8') : null
+    if (current === next) {
+      continue
+    }
+
+    if (mode === 'check') {
+      result.stale.push(file)
+    } else {
+      fs.mkdirSync(path.dirname(absolute), { recursive: true })
+      fs.writeFileSync(absolute, next, 'utf8')
+      result.written.push(file)
+    }
+  }
+
+  return result
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const result = runCli()
+    if (result.stale.length > 0) {
+      console.error(`Foundations baseline is out of date: ${result.stale.join(', ')}. Run "pnpm foundations:baseline".`)
+      process.exitCode = 1
+    } else if (result.written.length > 0) {
+      console.info(`Foundations baseline updated: ${result.written.join(', ')}`)
+    }
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error))
+    process.exitCode = 1
+  }
+}

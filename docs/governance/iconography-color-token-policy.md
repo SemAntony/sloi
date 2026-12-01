@@ -13,18 +13,23 @@
 3. `src/app/styles/*` считается compatibility-слоем и не является canonical source для токенов.
 4. Любые изменения вне этих правил считаются governance-risk и требуют RFC.
 
-## 2) Baseline (as of 2026-04-06)
+## 2) Baseline
 
-1. Primitive palette: `22` color families x `11` shades = `242` palette tokens.
-2. Токены в `packages/tokens/src/colors.css` + `packages/tokens/src/tokens.css`:
-   - `97` unique tokens total.
-   - `50` unique color tokens.
-   - `47` non-color tokens.
-3. Dark theme overrides: `44` токена.
-4. Иконки в foundation-контракте:
-   - размеры: `sm | md | lg`;
-   - тоны: `current | primary | secondary | muted | info | success | warning | danger`.
-5. Curated icon exports в `src/shared/ui/icon/icons.ts`: `68` иконок (категории `actions`, `navigation`, `status`, `data`, `system`).
+Цифры считаются из исходников скриптом `scripts/foundations-baseline.ts` (источник: `reports/foundations/baseline.json`), руками не правятся; проверка актуальности: `pnpm foundations:baseline:check`.
+
+<!-- foundations-baseline:start -->
+1. Palette: `22` families x `11` shades (`242` primitive tokens).
+2. Color tokens (`packages/tokens/src/colors.css`): `61` unique semantic tokens, dark theme overrides: `51`.
+3. Non-color tokens (`packages/tokens/src/tokens.css`): `47` (font `19`, motion `12`, radius `3`, size `3`, space `10`).
+4. All unique tokens: `108`.
+5. Curated icons (`src/shared/ui/icon/icons.ts`): `68` (actions `14`, navigation `14`, status `10`, data `12`, system `18`).
+
+Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.
+<!-- foundations-baseline:end -->
+
+Иконки в foundation-контракте:
+- размеры: `sm | md | lg`;
+- тоны: `current | primary | secondary | muted | info | success | warning | danger`.
 
 ## 3) Iconography Policy
 
