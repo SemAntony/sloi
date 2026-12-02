@@ -7,8 +7,10 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpDown,
+  ArrowUpRight,
   BadgeCheck,
   Bell,
+  Boxes,
   Calendar,
   Check,
   CheckCircle,
@@ -17,6 +19,7 @@ import {
   ChevronRight,
   ChevronUp,
   CircleHelp,
+  CircleUserRound,
   Clipboard,
   Clock3,
   Columns3,
@@ -26,38 +29,52 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  File,
+  FileSpreadsheet,
   FileText,
   Filter,
   FolderOpen,
   GripVertical,
   Home,
+  Image,
+  Inbox,
   Info,
+  Languages,
   LayoutGrid,
   Link2,
   List,
   Loader2,
+  Lock,
   Mail,
   Menu,
+  MessagesSquare,
   Minus,
+  Monitor,
+  Moon,
   MoreHorizontal,
   MoreVertical,
   MoveLeft,
   MoveRight,
   PanelLeft,
   PanelRight,
+  Paperclip,
   PenSquare,
   Phone,
   Pin,
   PinOff,
+  Play,
   Plus,
   Redo2,
   RefreshCw,
+  Rocket,
   Save,
   Search,
   Settings,
   Share2,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
+  Sun,
   Table,
   Table2,
   Trash2,
@@ -78,8 +95,10 @@ export {
   ArrowRight as IconArrowRight,
   ArrowUp as IconArrowUp,
   ArrowUpDown as IconArrowUpDown,
+  ArrowUpRight as IconArrowUpRight,
   BadgeCheck as IconBadgeCheck,
   Bell as IconBell,
+  Boxes as IconBoxes,
   Calendar as IconCalendar,
   Check as IconCheck,
   CheckCircle as IconCheckCircle,
@@ -88,6 +107,7 @@ export {
   ChevronRight as IconChevronRight,
   ChevronUp as IconChevronUp,
   CircleHelp as IconCircleHelp,
+  CircleUserRound as IconCircleUserRound,
   Clipboard as IconClipboard,
   Clock3 as IconClock3,
   Columns3 as IconColumns3,
@@ -97,38 +117,52 @@ export {
   ExternalLink as IconExternalLink,
   Eye as IconEye,
   EyeOff as IconEyeOff,
+  File as IconFile,
+  FileSpreadsheet as IconFileSpreadsheet,
   FileText as IconFileText,
   Filter as IconFilter,
   FolderOpen as IconFolderOpen,
   GripVertical as IconGripVertical,
   Home as IconHome,
+  Image as IconImage,
+  Inbox as IconInbox,
   Info as IconInfo,
+  Languages as IconLanguages,
   LayoutGrid as IconLayoutGrid,
   Link2 as IconLink2,
   List as IconList,
   Loader2 as IconLoader2,
+  Lock as IconLock,
   Mail as IconMail,
   Menu as IconMenu,
+  MessagesSquare as IconMessagesSquare,
   Minus as IconMinus,
+  Monitor as IconMonitor,
+  Moon as IconMoon,
   MoreHorizontal as IconMoreHorizontal,
   MoreVertical as IconMoreVertical,
   MoveLeft as IconMoveLeft,
   MoveRight as IconMoveRight,
   PanelLeft as IconPanelLeft,
   PanelRight as IconPanelRight,
+  Paperclip as IconPaperclip,
   PenSquare as IconPenSquare,
   Phone as IconPhone,
   Pin as IconPin,
   PinOff as IconPinOff,
+  Play as IconPlay,
   Plus as IconPlus,
   Redo2 as IconRedo2,
   RefreshCw as IconRefreshCw,
+  Rocket as IconRocket,
   Save as IconSave,
   Search as IconSearch,
   Settings as IconSettings,
   Share2 as IconShare2,
   ShieldCheck as IconShieldCheck,
+  SlidersHorizontal as IconSlidersHorizontal,
   Sparkles as IconSparkles,
+  Sun as IconSun,
   Table as IconTable,
   Table2 as IconTable2,
   Trash2 as IconTrash2,
@@ -151,7 +185,9 @@ export const ICON_LIBRARY_CATEGORIES = [
   'navigation',
   'status',
   'data',
-  'system'
+  'system',
+  'files',
+  'communication'
 ] as const;
 
 export type IconLibraryCategory = (typeof ICON_LIBRARY_CATEGORIES)[number];
@@ -170,7 +206,8 @@ const actionIcons: ReadonlyArray<IconLibraryEntry> = [
   { name: 'IconDownload', icon: Download },
   { name: 'IconRefreshCw', icon: RefreshCw },
   { name: 'IconUndo2', icon: Undo2 },
-  { name: 'IconRedo2', icon: Redo2 }
+  { name: 'IconRedo2', icon: Redo2 },
+  { name: 'IconPlay', icon: Play }
 ];
 
 const navigationIcons: ReadonlyArray<IconLibraryEntry> = [
@@ -187,7 +224,8 @@ const navigationIcons: ReadonlyArray<IconLibraryEntry> = [
   { name: 'IconMoveRight', icon: MoveRight },
   { name: 'IconMenu', icon: Menu },
   { name: 'IconMoreHorizontal', icon: MoreHorizontal },
-  { name: 'IconMoreVertical', icon: MoreVertical }
+  { name: 'IconMoreVertical', icon: MoreVertical },
+  { name: 'IconArrowUpRight', icon: ArrowUpRight }
 ];
 
 const statusIcons: ReadonlyArray<IconLibraryEntry> = [
@@ -215,7 +253,8 @@ const dataIcons: ReadonlyArray<IconLibraryEntry> = [
   { name: 'IconList', icon: List },
   { name: 'IconPanelLeft', icon: PanelLeft },
   { name: 'IconPanelRight', icon: PanelRight },
-  { name: 'IconFilter', icon: Filter }
+  { name: 'IconFilter', icon: Filter },
+  { name: 'IconSlidersHorizontal', icon: SlidersHorizontal }
 ];
 
 const systemIcons: ReadonlyArray<IconLibraryEntry> = [
@@ -236,7 +275,27 @@ const systemIcons: ReadonlyArray<IconLibraryEntry> = [
   { name: 'IconHome', icon: Home },
   { name: 'IconShare2', icon: Share2 },
   { name: 'IconSparkles', icon: Sparkles },
-  { name: 'IconWandSparkles', icon: WandSparkles }
+  { name: 'IconWandSparkles', icon: WandSparkles },
+  { name: 'IconBoxes', icon: Boxes },
+  { name: 'IconCircleUserRound', icon: CircleUserRound },
+  { name: 'IconLanguages', icon: Languages },
+  { name: 'IconLock', icon: Lock },
+  { name: 'IconMonitor', icon: Monitor },
+  { name: 'IconMoon', icon: Moon },
+  { name: 'IconRocket', icon: Rocket },
+  { name: 'IconSun', icon: Sun }
+];
+
+const fileIcons: ReadonlyArray<IconLibraryEntry> = [
+  { name: 'IconPaperclip', icon: Paperclip },
+  { name: 'IconFile', icon: File },
+  { name: 'IconFileSpreadsheet', icon: FileSpreadsheet },
+  { name: 'IconImage', icon: Image }
+];
+
+const communicationIcons: ReadonlyArray<IconLibraryEntry> = [
+  { name: 'IconInbox', icon: Inbox },
+  { name: 'IconMessagesSquare', icon: MessagesSquare }
 ];
 
 export const ICON_LIBRARY: Record<IconLibraryCategory, ReadonlyArray<IconLibraryEntry>> = {
@@ -244,7 +303,9 @@ export const ICON_LIBRARY: Record<IconLibraryCategory, ReadonlyArray<IconLibrary
   navigation: navigationIcons,
   status: statusIcons,
   data: dataIcons,
-  system: systemIcons
+  system: systemIcons,
+  files: fileIcons,
+  communication: communicationIcons
 };
 
 export const ICON_LIBRARY_FLAT = ICON_LIBRARY_CATEGORIES.flatMap((category) => ICON_LIBRARY[category]);

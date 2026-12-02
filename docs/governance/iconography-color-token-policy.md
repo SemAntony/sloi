@@ -22,7 +22,7 @@
 2. Color tokens (`packages/tokens/src/colors.css`): `61` unique semantic tokens, dark theme overrides: `51`.
 3. Non-color tokens (`packages/tokens/src/tokens.css`): `47` (font `19`, motion `12`, radius `3`, size `3`, space `10`).
 4. All unique tokens: `108`.
-5. Curated icons (`src/shared/ui/icon/icons.ts`): `68` (actions `14`, navigation `14`, status `10`, data `12`, system `18`).
+5. Curated icons (`src/shared/ui/icon/icons.ts`): `85` (actions `15`, navigation `15`, status `10`, data `13`, system `26`, files `4`, communication `2`).
 
 Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.
 <!-- foundations-baseline:end -->

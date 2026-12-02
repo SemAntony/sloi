@@ -197,7 +197,8 @@ describe('committed baseline', () => {
 
     for (const doc of [
       'docs/governance/iconography-color-token-policy.md',
-      'docs/governance/iconography-color-token-one-pager.md'
+      'docs/governance/iconography-color-token-one-pager.md',
+      'docs/governance/icon-use-case-evidence.md'
     ]) {
       const content = fs.readFileSync(path.join(repoRoot, doc), 'utf8')
 

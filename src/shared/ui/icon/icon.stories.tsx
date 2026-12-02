@@ -28,7 +28,9 @@ const categoryLabelMap = {
   navigation: 'Navigation',
   status: 'Status',
   data: 'Data & layout',
-  system: 'System & forms'
+  system: 'System & forms',
+  files: 'Files',
+  communication: 'Communication'
 } as const;
 
 export const Catalog: Story = {

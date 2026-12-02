@@ -14,7 +14,8 @@ const FOUNDATION_PATH = 'packages/tokens/source/foundation.json'
 const BASELINE_OUT_PATH = 'reports/foundations/baseline.json'
 const DOCS_WITH_BASELINE_BLOCK = [
   'docs/governance/iconography-color-token-policy.md',
-  'docs/governance/iconography-color-token-one-pager.md'
+  'docs/governance/iconography-color-token-one-pager.md',
+  'docs/governance/icon-use-case-evidence.md'
 ]
 
 const BLOCK_START = '<!-- foundations-baseline:start -->'

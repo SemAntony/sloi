@@ -1,13 +1,15 @@
 {
   "schemaVersion": "1.0",
   "icons": {
-    "total": 68,
+    "total": 85,
     "byCategory": {
-      "actions": 14,
-      "navigation": 14,
+      "actions": 15,
+      "navigation": 15,
       "status": 10,
-      "data": 12,
-      "system": 18
+      "data": 13,
+      "system": 26,
+      "files": 4,
+      "communication": 2
     },
     "duplicates": []
   },
