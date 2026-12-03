@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { ICON_CATALOG, getIconCatalogEntriesByCategory } from './icon-catalog';
+import * as icons from './icons';
 import {
   ICON_LIBRARY,
+  ICON_LIBRARY_FLAT,
   ICON_LIBRARY_CATEGORIES,
   ICON_LIBRARY_COUNT,
   IconArrowUpRight,
@@ -69,16 +72,39 @@ describe('Icon curated library', () => {
     expect(BASELINE_ICON_NAMES.filter((name) => !names.has(name))).toEqual([]);
   });
 
-  it('keeps the baseline categories and adds files and communication', () => {
+  it('keeps the baseline categories first and appends forms, files and communication', () => {
     expect(ICON_LIBRARY_CATEGORIES).toEqual([
       'actions',
       'navigation',
       'status',
       'data',
       'system',
+      'forms',
       'files',
       'communication'
     ]);
+  });
+
+  it('derives the library from the server-readable catalog (same names, categories and RTL flags)', () => {
+    for (const category of ICON_LIBRARY_CATEGORIES) {
+      expect(
+        ICON_LIBRARY[category].map(({ name, mirrorInRtl }) => ({ name, mirrorInRtl })),
+        `${category} differs from the catalog`
+      ).toEqual(
+        getIconCatalogEntriesByCategory(category).map(({ name, mirrorInRtl }) => ({ name, mirrorInRtl }))
+      );
+    }
+  });
+
+  it('binds a component and a public Icon* alias to every catalog entry', () => {
+    const exported = icons as Record<string, unknown>;
+
+    for (const { name } of ICON_CATALOG) {
+      expect(exported[name], `${name} is not exported from icons.ts`).toBeDefined();
+    }
+    for (const entry of ICON_LIBRARY_FLAT) {
+      expect(exported[entry.name]).toBe(entry.icon);
+    }
   });
 
   it('adds the icons backed by consumer and component scenarios, each in exactly one category', () => {

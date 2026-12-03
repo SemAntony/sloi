@@ -17,7 +17,7 @@
 2. Color tokens (`packages/tokens/src/colors.css`): `61` unique semantic tokens, dark theme overrides: `51`.
 3. Non-color tokens (`packages/tokens/src/tokens.css`): `47` (font `19`, motion `12`, radius `3`, size `3`, space `10`).
 4. All unique tokens: `108`.
-5. Curated icons (`src/shared/ui/icon/icons.ts`): `85` (actions `15`, navigation `15`, status `10`, data `13`, system `26`, files `4`, communication `2`).
+5. Curated icons (`src/shared/ui/icon/icon-catalog.ts`): `85` (actions `17`, navigation `17`, status `10`, data `13`, system `14`, forms `3`, files `6`, communication `5`).
 
 Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.
 <!-- foundations-baseline:end -->
@@ -31,6 +31,7 @@
 | `status` | Feedback/status semantics in UI states | info/success/warning/error/loading indicators in alerts/toasts/states | [Icon catalog story](../../src/shared/ui/icon/icon.stories.tsx), [States examples](../../src/shared/ui/patterns/states-examples.stories.tsx) |
 | `data` | DataTableV2 enterprise features | sort/filter/columns/pin/resize visual affordances | [DataTable V2 roadmap](../backlog/data-table-v2-roadmap.md), [Column pinning checklist](../backlog/data-table-v2-checklist-column-pinning.md), [Column resize checklist](../backlog/data-table-v2-checklist-column-resize.md) |
 | `system` | Consumer integration screens | search/settings/user/notification/form/system actions in pilot + real track consumers | [sloi-pilot](../../consumers/sloi-pilot/src/app.tsx), [sloi-analytics](../../consumers/sloi-analytics/src/app.tsx), [sloi-operations](../../consumers/sloi-operations/src/app.tsx) |
+| `forms` | Поля форм (`DatePicker`, `PasswordToggleField`) | выбор даты, показать и скрыть пароль | [DatePicker](../../src/shared/ui/date-picker/date-picker.tsx), [PasswordToggleField](../../src/shared/ui/primitives/password-toggle-field/password-toggle-field.tsx) |
 | `files` | `FileUploader` и вложения | выбор файла, тип файла (документ, таблица, изображение), вложение | [FileUploader](../../src/shared/ui/file-uploader/file-uploader.tsx), [Icon catalog story](../../src/shared/ui/icon/icon.stories.tsx) |
 | `communication` | `EmptyState` и сценарии обратной связи | пустые состояния («нет сообщений»), обсуждения и комментарии | [EmptyState](../../src/shared/ui/empty-state/empty-state.tsx), [Icon catalog story](../../src/shared/ui/icon/icon.stories.tsx) |
 
@@ -45,6 +46,7 @@
 | `2026-12-02` | `+IconPaperclip`, `+IconFile`, `+IconFileSpreadsheet`, `+IconImage` (новая категория `files`) | [Фаза 6, I2](../backlog/icons-and-tokens-plan.md) | `FileUploader`: вложение, тип файла (документ, таблица, изображение) | Design System Core | `done` |
 | `2026-12-02` | `+IconInbox`, `+IconMessagesSquare` (новая категория `communication`) | [Фаза 6, I2](../backlog/icons-and-tokens-plan.md) | `EmptyState` («нет сообщений»); `MessagesSquare` из списка кандидатов плана, потребитель пока не подтверждён, пересмотреть при отсутствии использования | Design System Core | `done` |
 | `2026-12-02` | `+IconSlidersHorizontal`, `+IconLock` | [Фаза 6, I2](../backlog/icons-and-tokens-plan.md) | `FilterBar` (расширенные фильтры); `OneTimePasswordField` и `PasswordToggleField` (безопасность, доступ) | Design System Core | `done` |
+| `2026-12-02` | Перераспределение основных категорий без добавления и удаления иконок: `Share2`, `Link2` в `actions`; `Home`, `ExternalLink` в `navigation`; `Calendar`, `Eye`, `EyeOff` в новую `forms`; `FileText`, `FolderOpen` в `files`; `Mail`, `Phone`, `Bell` в `communication` | [Фаза 6, I3](../backlog/icons-and-tokens-plan.md) | Потолки категорий плана (system 12–14: было 26, стало 14; actions 16–18; navigation 16–18); метаданные ведёт `src/shared/ui/icon/icon-catalog.ts` | Design System Core | `done` |
 
 ## 4) Entry template (copy-paste)
 

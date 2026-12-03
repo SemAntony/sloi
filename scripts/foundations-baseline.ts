@@ -3,9 +3,9 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 // ROADMAP I1: one reproducible baseline for icons and design tokens. Everything is computed from the sources
-// (icons.ts, palette.css, colors.css, tokens.css, DTCG foundation.json); documents only embed generated numbers.
+// (icon-catalog.ts, palette.css, colors.css, tokens.css, DTCG foundation.json); documents only embed generated numbers.
 
-const ICONS_PATH = 'src/shared/ui/icon/icons.ts'
+const ICONS_PATH = 'src/shared/ui/icon/icon-catalog.ts'
 const PALETTE_PATH = 'packages/tokens/src/palette.css'
 const COLORS_PATH = 'packages/tokens/src/colors.css'
 const TOKENS_PATH = 'packages/tokens/src/tokens.css'
@@ -53,30 +53,31 @@ const extractDeclarations = (css: string) => {
 }
 
 const parseIcons = (source: string): FoundationsBaseline['icons'] => {
-  const mapMatch = source.match(/ICON_LIBRARY:[^=]*=\s*\{([\s\S]*?)\};/)
-  if (!mapMatch) {
-    throw new Error('ICON_LIBRARY map was not found in icons.ts')
+  const categoriesMatch = source.match(/ICON_CATALOG_CATEGORIES\s*=\s*\[([\s\S]*?)\]\s*as const/)
+  if (!categoriesMatch) {
+    throw new Error('ICON_CATALOG_CATEGORIES was not found in icon-catalog.ts')
   }
 
+  // Declared categories keep their order and are reported even when empty.
   const byCategory: Record<string, number> = {}
+  for (const match of categoriesMatch[1]!.matchAll(/'([^']+)'/g)) {
+    byCategory[match[1]!] = 0
+  }
+
   const seen = new Set<string>()
   const duplicates = new Set<string>()
 
-  for (const entry of mapMatch[1]!.matchAll(/(\w+)\s*:\s*(\w+)/g)) {
-    const [, category, variable] = entry
-    const arrayMatch = source.match(new RegExp(`const ${variable}\\b[^=]*=\\s*\\[([\\s\\S]*?)\\n?\\];`))
-    if (!arrayMatch) {
-      throw new Error(`Icon array "${variable}" for category "${category}" was not found in icons.ts`)
+  for (const match of source.matchAll(/\bentry\(\s*'(Icon[A-Za-z0-9]+)'\s*,\s*'([^']+)'/g)) {
+    const [, name, category] = match
+    if (!(category! in byCategory)) {
+      throw new Error(`Icon "${name}" uses the undeclared category "${category}" in icon-catalog.ts`)
     }
 
-    const names = [...arrayMatch[1]!.matchAll(/name:\s*'([^']+)'/g)].map((match) => match[1]!)
-    byCategory[category!] = names.length
-    for (const name of names) {
-      if (seen.has(name)) {
-        duplicates.add(name)
-      }
-      seen.add(name)
+    byCategory[category!] = byCategory[category!]! + 1
+    if (seen.has(name!)) {
+      duplicates.add(name!)
     }
+    seen.add(name!)
   }
 
   const total = Object.values(byCategory).reduce((sum, count) => sum + count, 0)

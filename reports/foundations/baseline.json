@@ -3,13 +3,14 @@
   "icons": {
     "total": 85,
     "byCategory": {
-      "actions": 15,
-      "navigation": 15,
+      "actions": 17,
+      "navigation": 17,
       "status": 10,
       "data": 13,
-      "system": 26,
-      "files": 4,
-      "communication": 2
+      "system": 14,
+      "forms": 3,
+      "files": 6,
+      "communication": 5
     },
     "duplicates": []
   },

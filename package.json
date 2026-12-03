@@ -59,6 +59,16 @@
         "default": "./dist/data-table-v2.cjs"
       }
     },
+    "./icon-catalog": {
+      "import": {
+        "types": "./dist/icon-catalog.d.ts",
+        "default": "./dist/icon-catalog.js"
+      },
+      "require": {
+        "types": "./dist/icon-catalog.d.cts",
+        "default": "./dist/icon-catalog.cjs"
+      }
+    },
     "./styles.css": "./dist/style.css",
     "./base.css": "./dist/base.css"
   },

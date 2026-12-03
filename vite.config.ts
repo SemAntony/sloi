@@ -35,7 +35,9 @@ export default defineConfig({
       entry: {
         index: resolve(__dirname, 'src/index.ts'),
         'date-picker': resolve(__dirname, 'src/date-picker.ts'),
-        'data-table-v2': resolve(__dirname, 'src/data-table-v2.ts')
+        'data-table-v2': resolve(__dirname, 'src/data-table-v2.ts'),
+        // Server-readable data without a client directive (docs/architecture/EXPORT-SUBPATHS.md, criterion 2.1.3).
+        'icon-catalog': resolve(__dirname, 'src/icon-catalog.ts')
       },
       name: 'SloiUI',
       formats: ['es', 'cjs'],

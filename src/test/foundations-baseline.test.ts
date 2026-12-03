@@ -32,24 +32,23 @@ afterEach(() => {
   }
 })
 
+// Mirrors the structure of src/shared/ui/icon/icon-catalog.ts, the single source of truth for the icon set.
 const iconsSource = (extra = '') => `
-const actionIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconPlus', icon: Plus },
-  { name: 'IconMinus', icon: Minus }
-];
+export const ICON_CATALOG_CATEGORIES = [
+  'actions',
+  'status',
+  'files'
+] as const;
 
-const statusIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconCheck', icon: Check }${extra}
-];
-
-export const ICON_LIBRARY: Record<IconLibraryCategory, ReadonlyArray<IconLibraryEntry>> = {
-  actions: actionIcons,
-  status: statusIcons
-};
+export const ICON_CATALOG = [
+  entry('IconPlus', 'actions'),
+  entry('IconMinus', 'actions', false),
+  entry('IconCheck', 'status', true)${extra}
+] as const;
 `
 
 const baseFiles = (): Record<string, string> => ({
-  'src/shared/ui/icon/icons.ts': iconsSource(),
+  'src/shared/ui/icon/icon-catalog.ts': iconsSource(),
   'packages/tokens/src/palette.css': `:root {
   --sloi-blue-1: #f0f8ff;
   --sloi-blue-2: #e0f0ff;
@@ -84,18 +83,18 @@ const baseFiles = (): Record<string, string> => ({
 })
 
 describe('computeFoundationsBaseline', () => {
-  it('counts icons per category from the ICON_LIBRARY map', () => {
+  it('counts icons per category from the icon catalog, keeping empty categories', () => {
     const baseline = computeFoundationsBaseline(makeRepo(baseFiles()))
 
     expect(baseline.icons).toEqual({
       total: 3,
-      byCategory: { actions: 2, status: 1 },
+      byCategory: { actions: 2, status: 1, files: 0 },
       duplicates: []
     })
   })
 
   it('reports an icon name that appears in more than one category', () => {
-    const files = { ...baseFiles(), 'src/shared/ui/icon/icons.ts': iconsSource(",\n  { name: 'IconPlus', icon: Plus }") }
+    const files = { ...baseFiles(), 'src/shared/ui/icon/icon-catalog.ts': iconsSource(",\n  entry('IconPlus', 'status')") }
     const baseline = computeFoundationsBaseline(makeRepo(files))
 
     expect(baseline.icons.total).toBe(4)

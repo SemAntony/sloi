@@ -3,7 +3,7 @@
 // Список входов совпадает с build.lib.entry в vite.config.ts и с `exports` в package.json.
 import { copyFileSync, existsSync } from 'node:fs';
 
-const entries = ['index', 'date-picker', 'data-table-v2'];
+const entries = ['index', 'date-picker', 'data-table-v2', 'icon-catalog'];
 
 for (const name of entries) {
   const source = `dist/${name}.d.ts`;

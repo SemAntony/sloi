@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-22T16:03:23.485Z",
+  "generatedAt": "2026-12-03T08:52:55.779Z",
   "passed": true,
   "checks": {
     "bundle": {
@@ -9,14 +9,14 @@
         {
           "id": "react-esm",
           "relativePath": "dist/index.js",
-          "sizeBytes": 81499,
+          "sizeBytes": 82242,
           "maxBytes": 100000,
           "passed": true
         },
         {
           "id": "react-cjs",
           "relativePath": "dist/index.cjs",
-          "sizeBytes": 75072,
+          "sizeBytes": 76911,
           "maxBytes": 92000,
           "passed": true
         },
@@ -37,28 +37,42 @@
         {
           "id": "data-table-v2-esm",
           "relativePath": "dist/data-table-v2.js",
-          "sizeBytes": 48105,
+          "sizeBytes": 48076,
           "maxBytes": 60000,
           "passed": true
         },
         {
           "id": "data-table-v2-cjs",
           "relativePath": "dist/data-table-v2.cjs",
-          "sizeBytes": 40023,
+          "sizeBytes": 40351,
           "maxBytes": 50000,
+          "passed": true
+        },
+        {
+          "id": "icon-catalog-esm",
+          "relativePath": "dist/icon-catalog.js",
+          "sizeBytes": 3213,
+          "maxBytes": 5000,
+          "passed": true
+        },
+        {
+          "id": "icon-catalog-cjs",
+          "relativePath": "dist/icon-catalog.cjs",
+          "sizeBytes": 3274,
+          "maxBytes": 5000,
           "passed": true
         },
         {
           "id": "ui-styles",
           "relativePath": "dist/style.css",
-          "sizeBytes": 118577,
+          "sizeBytes": 119253,
           "maxBytes": 130000,
           "passed": true
         }
       ],
       "headlessSourceTotal": {
         "relativePath": "packages/headless-core/src",
-        "sizeBytes": 13196,
+        "sizeBytes": 13861,
         "maxBytes": 25000,
         "passed": true
       }

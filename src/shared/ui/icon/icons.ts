@@ -86,6 +86,7 @@ import {
   X,
   XCircle
 } from 'lucide-react';
+import { ICON_CATALOG, ICON_CATALOG_CATEGORIES, type IconCatalogName } from './icon-catalog';
 
 export {
   AlertCircle as IconAlertCircle,
@@ -178,134 +179,123 @@ export {
 export type IconLibraryEntry = {
   name: string;
   icon: LucideIcon;
+  /** Flip horizontally in right-to-left layouts (see `IconCatalogEntry.mirrorInRtl`). */
+  mirrorInRtl: boolean;
 };
 
-export const ICON_LIBRARY_CATEGORIES = [
-  'actions',
-  'navigation',
-  'status',
-  'data',
-  'system',
-  'files',
-  'communication'
-] as const;
+// The catalog (`icon-catalog.ts`) is the source of truth for names, categories and RTL flags; this map only binds
+// names to Lucide components. `satisfies` makes TypeScript fail when the two drift apart (missing or extra name).
+const ICON_COMPONENTS = {
+  IconAlertCircle: AlertCircle,
+  IconAlertTriangle: AlertTriangle,
+  IconArrowDown: ArrowDown,
+  IconArrowLeft: ArrowLeft,
+  IconArrowRight: ArrowRight,
+  IconArrowUp: ArrowUp,
+  IconArrowUpDown: ArrowUpDown,
+  IconArrowUpRight: ArrowUpRight,
+  IconBadgeCheck: BadgeCheck,
+  IconBell: Bell,
+  IconBoxes: Boxes,
+  IconCalendar: Calendar,
+  IconCheck: Check,
+  IconCheckCircle: CheckCircle,
+  IconChevronDown: ChevronDown,
+  IconChevronLeft: ChevronLeft,
+  IconChevronRight: ChevronRight,
+  IconChevronUp: ChevronUp,
+  IconCircleHelp: CircleHelp,
+  IconCircleUserRound: CircleUserRound,
+  IconClipboard: Clipboard,
+  IconClock3: Clock3,
+  IconColumns3: Columns3,
+  IconColumns4: Columns4,
+  IconCopy: Copy,
+  IconDownload: Download,
+  IconExternalLink: ExternalLink,
+  IconEye: Eye,
+  IconEyeOff: EyeOff,
+  IconFile: File,
+  IconFileSpreadsheet: FileSpreadsheet,
+  IconFileText: FileText,
+  IconFilter: Filter,
+  IconFolderOpen: FolderOpen,
+  IconGripVertical: GripVertical,
+  IconHome: Home,
+  IconImage: Image,
+  IconInbox: Inbox,
+  IconInfo: Info,
+  IconLanguages: Languages,
+  IconLayoutGrid: LayoutGrid,
+  IconLink2: Link2,
+  IconList: List,
+  IconLoader2: Loader2,
+  IconLock: Lock,
+  IconMail: Mail,
+  IconMenu: Menu,
+  IconMessagesSquare: MessagesSquare,
+  IconMinus: Minus,
+  IconMonitor: Monitor,
+  IconMoon: Moon,
+  IconMoreHorizontal: MoreHorizontal,
+  IconMoreVertical: MoreVertical,
+  IconMoveLeft: MoveLeft,
+  IconMoveRight: MoveRight,
+  IconPanelLeft: PanelLeft,
+  IconPanelRight: PanelRight,
+  IconPaperclip: Paperclip,
+  IconPenSquare: PenSquare,
+  IconPhone: Phone,
+  IconPin: Pin,
+  IconPinOff: PinOff,
+  IconPlay: Play,
+  IconPlus: Plus,
+  IconRedo2: Redo2,
+  IconRefreshCw: RefreshCw,
+  IconRocket: Rocket,
+  IconSave: Save,
+  IconSearch: Search,
+  IconSettings: Settings,
+  IconShare2: Share2,
+  IconShieldCheck: ShieldCheck,
+  IconSlidersHorizontal: SlidersHorizontal,
+  IconSparkles: Sparkles,
+  IconSun: Sun,
+  IconTable: Table,
+  IconTable2: Table2,
+  IconTrash2: Trash2,
+  IconUndo2: Undo2,
+  IconUpload: Upload,
+  IconUser: User,
+  IconUsers: Users,
+  IconWandSparkles: WandSparkles,
+  IconX: X,
+  IconXCircle: XCircle
+} as const satisfies Record<IconCatalogName, LucideIcon>;
+
+export const ICON_LIBRARY_CATEGORIES = ICON_CATALOG_CATEGORIES;
 
 export type IconLibraryCategory = (typeof ICON_LIBRARY_CATEGORIES)[number];
 
-const actionIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconPlus', icon: Plus },
-  { name: 'IconMinus', icon: Minus },
-  { name: 'IconCheck', icon: Check },
-  { name: 'IconX', icon: X },
-  { name: 'IconPenSquare', icon: PenSquare },
-  { name: 'IconTrash2', icon: Trash2 },
-  { name: 'IconSave', icon: Save },
-  { name: 'IconCopy', icon: Copy },
-  { name: 'IconClipboard', icon: Clipboard },
-  { name: 'IconUpload', icon: Upload },
-  { name: 'IconDownload', icon: Download },
-  { name: 'IconRefreshCw', icon: RefreshCw },
-  { name: 'IconUndo2', icon: Undo2 },
-  { name: 'IconRedo2', icon: Redo2 },
-  { name: 'IconPlay', icon: Play }
-];
+const toLibraryEntries = (category: IconLibraryCategory): ReadonlyArray<IconLibraryEntry> =>
+  ICON_CATALOG.filter((entry) => entry.category === category).map(
+    (entry): IconLibraryEntry => ({
+      name: entry.name,
+      icon: ICON_COMPONENTS[entry.name],
+      mirrorInRtl: entry.mirrorInRtl
+    })
+  );
 
-const navigationIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconChevronLeft', icon: ChevronLeft },
-  { name: 'IconChevronRight', icon: ChevronRight },
-  { name: 'IconChevronUp', icon: ChevronUp },
-  { name: 'IconChevronDown', icon: ChevronDown },
-  { name: 'IconArrowLeft', icon: ArrowLeft },
-  { name: 'IconArrowRight', icon: ArrowRight },
-  { name: 'IconArrowUp', icon: ArrowUp },
-  { name: 'IconArrowDown', icon: ArrowDown },
-  { name: 'IconArrowUpDown', icon: ArrowUpDown },
-  { name: 'IconMoveLeft', icon: MoveLeft },
-  { name: 'IconMoveRight', icon: MoveRight },
-  { name: 'IconMenu', icon: Menu },
-  { name: 'IconMoreHorizontal', icon: MoreHorizontal },
-  { name: 'IconMoreVertical', icon: MoreVertical },
-  { name: 'IconArrowUpRight', icon: ArrowUpRight }
-];
-
-const statusIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconInfo', icon: Info },
-  { name: 'IconCircleHelp', icon: CircleHelp },
-  { name: 'IconAlertCircle', icon: AlertCircle },
-  { name: 'IconAlertTriangle', icon: AlertTriangle },
-  { name: 'IconCheckCircle', icon: CheckCircle },
-  { name: 'IconXCircle', icon: XCircle },
-  { name: 'IconLoader2', icon: Loader2 },
-  { name: 'IconClock3', icon: Clock3 },
-  { name: 'IconBadgeCheck', icon: BadgeCheck },
-  { name: 'IconShieldCheck', icon: ShieldCheck }
-];
-
-const dataIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconColumns3', icon: Columns3 },
-  { name: 'IconColumns4', icon: Columns4 },
-  { name: 'IconTable', icon: Table },
-  { name: 'IconTable2', icon: Table2 },
-  { name: 'IconPin', icon: Pin },
-  { name: 'IconPinOff', icon: PinOff },
-  { name: 'IconGripVertical', icon: GripVertical },
-  { name: 'IconLayoutGrid', icon: LayoutGrid },
-  { name: 'IconList', icon: List },
-  { name: 'IconPanelLeft', icon: PanelLeft },
-  { name: 'IconPanelRight', icon: PanelRight },
-  { name: 'IconFilter', icon: Filter },
-  { name: 'IconSlidersHorizontal', icon: SlidersHorizontal }
-];
-
-const systemIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconSearch', icon: Search },
-  { name: 'IconSettings', icon: Settings },
-  { name: 'IconUser', icon: User },
-  { name: 'IconUsers', icon: Users },
-  { name: 'IconBell', icon: Bell },
-  { name: 'IconMail', icon: Mail },
-  { name: 'IconPhone', icon: Phone },
-  { name: 'IconCalendar', icon: Calendar },
-  { name: 'IconEye', icon: Eye },
-  { name: 'IconEyeOff', icon: EyeOff },
-  { name: 'IconLink2', icon: Link2 },
-  { name: 'IconExternalLink', icon: ExternalLink },
-  { name: 'IconFolderOpen', icon: FolderOpen },
-  { name: 'IconFileText', icon: FileText },
-  { name: 'IconHome', icon: Home },
-  { name: 'IconShare2', icon: Share2 },
-  { name: 'IconSparkles', icon: Sparkles },
-  { name: 'IconWandSparkles', icon: WandSparkles },
-  { name: 'IconBoxes', icon: Boxes },
-  { name: 'IconCircleUserRound', icon: CircleUserRound },
-  { name: 'IconLanguages', icon: Languages },
-  { name: 'IconLock', icon: Lock },
-  { name: 'IconMonitor', icon: Monitor },
-  { name: 'IconMoon', icon: Moon },
-  { name: 'IconRocket', icon: Rocket },
-  { name: 'IconSun', icon: Sun }
-];
-
-const fileIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconPaperclip', icon: Paperclip },
-  { name: 'IconFile', icon: File },
-  { name: 'IconFileSpreadsheet', icon: FileSpreadsheet },
-  { name: 'IconImage', icon: Image }
-];
-
-const communicationIcons: ReadonlyArray<IconLibraryEntry> = [
-  { name: 'IconInbox', icon: Inbox },
-  { name: 'IconMessagesSquare', icon: MessagesSquare }
-];
-
+// Keys are spelled out so that adding a category to the catalog is a compile error until it is handled here.
 export const ICON_LIBRARY: Record<IconLibraryCategory, ReadonlyArray<IconLibraryEntry>> = {
-  actions: actionIcons,
-  navigation: navigationIcons,
-  status: statusIcons,
-  data: dataIcons,
-  system: systemIcons,
-  files: fileIcons,
-  communication: communicationIcons
+  actions: toLibraryEntries('actions'),
+  navigation: toLibraryEntries('navigation'),
+  status: toLibraryEntries('status'),
+  data: toLibraryEntries('data'),
+  system: toLibraryEntries('system'),
+  forms: toLibraryEntries('forms'),
+  files: toLibraryEntries('files'),
+  communication: toLibraryEntries('communication')
 };
 
 export const ICON_LIBRARY_FLAT = ICON_LIBRARY_CATEGORIES.flatMap((category) => ICON_LIBRARY[category]);

@@ -154,7 +154,7 @@ import { Icon, IconArrowRight } from '@sloi/ui-kit';
 
 - Импортировать компоненты можно прямо в Server Component (проверено: `Button`, `Card`, `Badge`, `Field` + `Input`, `Select`, `Icon icon={IconArrowRight}`, `DataTableV2` со строковым `accessor`).
 - Из Server Component нельзя передавать функции в props: обработчики (`onClick`, `onChange`), `cell` и функциональный `accessor` в колонках таблиц, render-props. Такие места выносите в файл с `'use client'`.
-- Не-компонентные экспорты (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки, и чтение молча даёт пустой результат (`Object.keys` возвращает `[]`), без ошибки.
+- Не-компонентные экспорты корня (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки, и чтение молча даёт пустой результат (`Object.keys` возвращает `[]`), без ошибки. Каталог иконок для сервера: `import { ICON_CATALOG, getIconCatalogEntry } from '@sloi/ui-kit/icon-catalog'` (имена, категории, признак `mirrorInRtl`).
 - Статичные компоненты тоже попадают в клиентский бандл: «серверных» компонентов без JS пока нет.
 
 Подробности, тексты ошибок и решение по сборке: `docs/adoption/server-components.md`.

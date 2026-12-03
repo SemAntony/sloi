@@ -2,9 +2,11 @@
 // Gate после сборки (docs/architecture/EXPORT-SUBPATHS.md, раздел 2.5):
 // 1. `exports` не ссылается на файлы, которых нет в dist/;
 // 2. публичные .d.ts не импортируют типы тяжёлых зависимостей;
-// 3. каждая JS-точка входа начинается с 'use client' (контракт для Server Components, ROADMAP D43);
+// 3. каждая JS-точка входа начинается с 'use client' (контракт для Server Components, ROADMAP D43),
+//    кроме server-safe подпутей (чистые данные, граф импортов только из относительных чанков без директивы, ROADMAP I3);
 // 4. в бандле нет dev-рантайма JSX (`jsxDEV`).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 // При выносе нового heavy-компонента (правило 2.2, зависимость не торчит в API) добавить пакет сюда.
 const HEAVY_DEPENDENCIES = ['react-day-picker', 'date-fns', '@date-fns/tz'];
@@ -37,12 +39,59 @@ for (const file of readdirSync('dist').filter((name) => /\.d\.c?ts$/.test(name))
 
 // Every runtime entry must be a client module, otherwise Next.js App Router would try to run client-only
 // code (hooks, effects) inside a Server Component.
-const jsEntries = new Set(collectPaths(pkg.exports).filter((path) => /\.(c?js|mjs)$/.test(path)));
+const isJsFile = (path) => /\.(c?js|mjs)$/.test(path);
+const jsEntries = new Set(collectPaths(pkg.exports).filter(isJsFile));
 const USE_CLIENT_DIRECTIVE = /^\s*['"]use client['"]/;
+
+// Subpaths that carry plain data and must stay readable from Server Components (ROADMAP I3,
+// docs/architecture/EXPORT-SUBPATHS.md, criterion 2.1.3). The whole import graph of such an entry may consist only
+// of relative dist chunks without a client directive: any bare import (react, lucide-react, ...) or a client chunk
+// would pull client-only code into the server graph.
+const SERVER_SAFE_SUBPATHS = ['./icon-catalog'];
+const serverSafeEntries = new Set(
+  SERVER_SAFE_SUBPATHS.flatMap((subpath) => collectPaths(pkg.exports[subpath] ?? {})).filter(isJsFile)
+);
+const MODULE_SPECIFIER = /(?:\bfrom|\bimport|\brequire\s*\()\s*\(?\s*["']([^"']+)["']/g;
+
+const verifyServerSafeGraph = (entryPath) => {
+  const visited = new Set();
+  const queue = [entryPath];
+
+  while (queue.length > 0) {
+    const current = queue.pop();
+    if (visited.has(current) || !existsSync(current)) continue;
+    visited.add(current);
+
+    const content = readFileSync(current, 'utf8');
+    if (USE_CLIENT_DIRECTIVE.test(content.slice(0, 200))) {
+      errors.push(`${current}: входит в граф server-safe точки ${entryPath}, но помечен 'use client'`);
+    }
+
+    for (const match of content.matchAll(MODULE_SPECIFIER)) {
+      const specifier = match[1];
+      if (!specifier.startsWith('./')) {
+        errors.push(`${current}: server-safe граф (${entryPath}) импортирует '${specifier}', разрешены только относительные чанки`);
+        continue;
+      }
+      queue.push(`${dirname(current)}/${specifier.slice(2)}`);
+    }
+  }
+};
+
 for (const path of jsEntries) {
-  if (existsSync(path) && !USE_CLIENT_DIRECTIVE.test(readFileSync(path, 'utf8').slice(0, 200))) {
+  if (!existsSync(path)) continue;
+
+  if (serverSafeEntries.has(path)) {
+    verifyServerSafeGraph(path);
+    continue;
+  }
+
+  if (!USE_CLIENT_DIRECTIVE.test(readFileSync(path, 'utf8').slice(0, 200))) {
     errors.push(`${path}: в начале файла нет директивы 'use client' (Server Components не смогут его импортировать)`);
   }
+}
+for (const subpath of SERVER_SAFE_SUBPATHS) {
+  if (!pkg.exports[subpath]) errors.push(`exports не содержит server-safe подпуть ${subpath}`);
 }
 
 // A bundle built with NODE_ENV=test/development contains the dev JSX runtime (`jsxDEV`), which does not exist
