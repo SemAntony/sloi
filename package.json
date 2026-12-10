@@ -69,6 +69,16 @@
         "default": "./dist/icon-catalog.cjs"
       }
     },
+    "./icons/brands": {
+      "import": {
+        "types": "./dist/icons-brands.d.ts",
+        "default": "./dist/icons-brands.js"
+      },
+      "require": {
+        "types": "./dist/icons-brands.d.cts",
+        "default": "./dist/icons-brands.cjs"
+      }
+    },
     "./styles.css": "./dist/style.css",
     "./base.css": "./dist/base.css"
   },
@@ -97,6 +107,7 @@
     "tokens:build": "pnpm --filter @sloi/tokens run build",
     "adoption:metrics": "node --experimental-strip-types scripts/adoption-metrics.ts",
     "adoption:metrics:ci": "node --experimental-strip-types scripts/adoption-metrics.ts --out reports/adoption/latest.json --consumers consumers/sloi-pilot consumers/sloi-analytics consumers/sloi-operations",
+    "brands:sync": "node scripts/sync-brand-icons.mjs",
     "foundations:baseline": "node --experimental-strip-types scripts/foundations-baseline.ts --write",
     "foundations:baseline:check": "node --experimental-strip-types scripts/foundations-baseline.ts --check",
     "clean": "rm -rf dist",

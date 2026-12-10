@@ -24,6 +24,7 @@
 - [Iconography and color token policy](./governance/iconography-color-token-policy.md)
 - [Icon use-case evidence registry](./governance/icon-use-case-evidence.md)
 - [Icon accessibility contract](./governance/icon-a11y-contract.md)
+- [Brand icons policy](./governance/brand-icons-policy.md)
 - [Public API semver contract](./governance/public-api-semver-contract.md)
 - [Headless core boundary](./governance/headless-core-boundary.md)
 - [Thin wrappers contract](./governance/wrapper-thin-contract.md) (заморожено)

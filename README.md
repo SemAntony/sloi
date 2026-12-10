@@ -148,6 +148,21 @@ import { Icon, IconArrowRight } from '@sloi/ui-kit';
 
 Имён без префикса (`ArrowRight`) в пакете нет: в Next.js App Router такой импорт не падает на сборке, а превращается в `undefined` и даёт `Element type is invalid … Check the render method of Icon`. Полный список: `ICON_LIBRARY`.
 
+#### Брендовые иконки (опционально)
+
+Знаки брендов лежат в отдельном подпути и в корень не входят: `@sloi/ui-kit/icons/brands` (клиентский модуль, `Brand*` и `BrandIcon`). Сейчас 11 знаков: Facebook, Instagram, YouTube, TikTok, WhatsApp, X, Telegram, Reddit, Discord, GitHub, Slack.
+
+```tsx
+import { Icon } from '@sloi/ui-kit';
+import { BrandIcon, BrandGitHub } from '@sloi/ui-kit/icons/brands';
+
+<BrandIcon brand='BrandGitHub' />; // currentColor, как обычная иконка
+<BrandIcon brand='BrandSlack' variant='brand' />; // официальные цвета владельца
+<Icon icon={BrandGitHub} />; // то же через Icon
+```
+
+Знаки это товарные знаки их владельцев: перед использованием прочитайте guidelines (ссылка у каждого знака в метаданных), не подразумевайте одобрение. TikTok запрещает перекрашивание, для него используйте `variant='brand'`. Метаданные (`BRAND_CATALOG`: название, цвет, ссылка на guidelines, источник) читаются на сервере из `@sloi/ui-kit/icon-catalog`. Политика и правила добавления знаков: `docs/governance/brand-icons-policy.md`.
+
 ### Next.js App Router (Server Components)
 
 Пакет собирается как клиентский модуль (`'use client'` в начале `dist/index.js`). Компоненты рендерятся на сервере в HTML (SSR) и гидрируются, но:

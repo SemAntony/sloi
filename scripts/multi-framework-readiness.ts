@@ -113,6 +113,10 @@ const BUNDLE_BUDGETS: BundleBudgetEntry[] = [
   // Server-readable catalog (plain data, grows with the icon set): 85 icons measured at 3.2 KB esm / 3.3 KB cjs.
   { id: 'icon-catalog-esm', relativePath: 'dist/icon-catalog.js', maxBytes: 5_000, chunkPrefix: 'icon-catalog' },
   { id: 'icon-catalog-cjs', relativePath: 'dist/icon-catalog.cjs', maxBytes: 5_000, chunkPrefix: 'icon-catalog' },
+  // Opt-in brand marks, glyph paths are inlined in the entry: 11 brands measured at 12 357 esm / 11 753 cjs (about 1 KB
+  // per brand). The cap is a deliberate checkpoint: raise it together with the brand set (plan ceiling is 30-45 brands).
+  { id: 'icons-brands-esm', relativePath: 'dist/icons-brands.js', maxBytes: 16_000 },
+  { id: 'icons-brands-cjs', relativePath: 'dist/icons-brands.cjs', maxBytes: 15_000 },
   { id: 'ui-styles', relativePath: 'dist/style.css', maxBytes: 130_000 }
 ];
 

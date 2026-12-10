@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T08:52:55.779Z",
+  "generatedAt": "2026-12-10T12:52:27.610Z",
   "passed": true,
   "checks": {
     "bundle": {
@@ -9,63 +9,77 @@
         {
           "id": "react-esm",
           "relativePath": "dist/index.js",
-          "sizeBytes": 82242,
+          "sizeBytes": 82301,
           "maxBytes": 100000,
           "passed": true
         },
         {
           "id": "react-cjs",
           "relativePath": "dist/index.cjs",
-          "sizeBytes": 76911,
+          "sizeBytes": 76977,
           "maxBytes": 92000,
           "passed": true
         },
         {
           "id": "date-picker-esm",
           "relativePath": "dist/date-picker.js",
-          "sizeBytes": 3649,
+          "sizeBytes": 3684,
           "maxBytes": 5000,
           "passed": true
         },
         {
           "id": "date-picker-cjs",
           "relativePath": "dist/date-picker.cjs",
-          "sizeBytes": 2781,
+          "sizeBytes": 2812,
           "maxBytes": 4000,
           "passed": true
         },
         {
           "id": "data-table-v2-esm",
           "relativePath": "dist/data-table-v2.js",
-          "sizeBytes": 48076,
+          "sizeBytes": 46091,
           "maxBytes": 60000,
           "passed": true
         },
         {
           "id": "data-table-v2-cjs",
           "relativePath": "dist/data-table-v2.cjs",
-          "sizeBytes": 40351,
+          "sizeBytes": 37885,
           "maxBytes": 50000,
           "passed": true
         },
         {
           "id": "icon-catalog-esm",
           "relativePath": "dist/icon-catalog.js",
-          "sizeBytes": 3213,
+          "sizeBytes": 3397,
           "maxBytes": 5000,
           "passed": true
         },
         {
           "id": "icon-catalog-cjs",
           "relativePath": "dist/icon-catalog.cjs",
-          "sizeBytes": 3274,
+          "sizeBytes": 3407,
           "maxBytes": 5000,
+          "passed": true
+        },
+        {
+          "id": "icons-brands-esm",
+          "relativePath": "dist/icons-brands.js",
+          "sizeBytes": 12357,
+          "maxBytes": 16000,
+          "passed": true
+        },
+        {
+          "id": "icons-brands-cjs",
+          "relativePath": "dist/icons-brands.cjs",
+          "sizeBytes": 11753,
+          "maxBytes": 15000,
           "passed": true
         },
         {
           "id": "ui-styles",
           "relativePath": "dist/style.css",
-          "sizeBytes": 119253,
+          "sizeBytes": 119298,
           "maxBytes": 130000,
           "passed": true
         }

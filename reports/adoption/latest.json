@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T08:53:45.859Z",
+  "generatedAt": "2026-12-10T12:52:31.691Z",
   "sources": {
     "uiKitRoot": ".",
     "consumers": [
@@ -11,9 +11,9 @@
   },
   "metrics": {
     "uiKit": {
-      "components_total": 57,
-      "components_with_stories": 57,
-      "components_with_tests": 27,
+      "components_total": 58,
+      "components_with_stories": 58,
+      "components_with_tests": 28,
       "components_with_a11y_tests": 20,
       "tokens_total": 108,
       "tokens_used_in_ui": 91

@@ -37,7 +37,9 @@ export default defineConfig({
         'date-picker': resolve(__dirname, 'src/date-picker.ts'),
         'data-table-v2': resolve(__dirname, 'src/data-table-v2.ts'),
         // Server-readable data without a client directive (docs/architecture/EXPORT-SUBPATHS.md, criterion 2.1.3).
-        'icon-catalog': resolve(__dirname, 'src/icon-catalog.ts')
+        'icon-catalog': resolve(__dirname, 'src/icon-catalog.ts'),
+        // Opt-in brand marks (client module, ROADMAP I4): kept out of the root so the glyph data is only paid for on use.
+        'icons-brands': resolve(__dirname, 'src/icons-brands.ts')
       },
       name: 'SloiUI',
       formats: ['es', 'cjs'],

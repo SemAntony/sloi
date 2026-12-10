@@ -4,6 +4,7 @@ import * as root from './index';
 import * as dataTableV2 from './data-table-v2';
 import * as datePicker from './date-picker';
 import * as iconCatalog from './icon-catalog';
+import * as iconsBrands from './icons-brands';
 
 // Корневые DatePicker/DataTableV2 (@deprecated) обязаны оставаться тем же компонентом,
 // что и в подпутях: иначе импорт из разных мест даст два разных типа в React-дереве.
@@ -29,5 +30,25 @@ describe('package entries', () => {
   it('does not re-export the server-readable catalog from the client root', () => {
     expect('ICON_CATALOG' in root).toBe(false);
     expect('getIconCatalogEntry' in root).toBe(false);
+  });
+
+  // Brand marks are opt-in: they live in their own subpath so that consumers who never use them do not pay for
+  // the glyph data, and the brand metadata is readable on the server through the icon-catalog subpath.
+  it('icons/brands subpath exposes one component per catalogued brand', () => {
+    const exported = iconsBrands as Record<string, unknown>;
+
+    expect(iconCatalog.BRAND_CATALOG_COUNT).toBeGreaterThan(0);
+    for (const entry of iconCatalog.BRAND_CATALOG) {
+      expect(typeof exported[entry.name], entry.name).toBe('object');
+    }
+    expect(typeof iconsBrands.BrandIcon).toBe('object');
+  });
+
+  it('does not re-export brand marks or brand metadata from the client root', () => {
+    const rootExports = root as Record<string, unknown>;
+
+    expect('BrandIcon' in rootExports).toBe(false);
+    expect('BrandGitHub' in rootExports).toBe(false);
+    expect('BRAND_CATALOG' in rootExports).toBe(false);
   });
 });
