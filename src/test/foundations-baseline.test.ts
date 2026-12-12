@@ -104,7 +104,25 @@ describe('computeFoundationsBaseline', () => {
   it('counts palette families, shades and primitive tokens', () => {
     const baseline = computeFoundationsBaseline(makeRepo(baseFiles()))
 
-    expect(baseline.palette).toEqual({ families: 2, shades: 2, primitiveTokens: 4 })
+    expect(baseline.palette).toEqual({
+      families: 2,
+      shades: 2,
+      primitiveTokens: 4,
+      referencedSteps: 3,
+      referencedFamilies: 2,
+      unreferencedFamilies: []
+    })
+  })
+
+  it('reports palette families and steps that no semantic color references', () => {
+    const files = baseFiles()
+    files['packages/tokens/src/palette.css'] += '\n:root {\n  --sloi-red-1: #fff0f0;\n  --sloi-red-2: #ffe0e0;\n}'
+    const baseline = computeFoundationsBaseline(makeRepo(files))
+
+    expect(baseline.palette.primitiveTokens).toBe(6)
+    expect(baseline.palette.referencedSteps).toBe(3)
+    expect(baseline.palette.referencedFamilies).toBe(2)
+    expect(baseline.palette.unreferencedFamilies).toEqual(['red'])
   })
 
   it('splits color tokens into light declarations and dark overrides', () => {

@@ -27,7 +27,15 @@ const DARK_THEME_MARKER = "[data-theme='dark']"
 export type FoundationsBaseline = {
   schemaVersion: '1.0'
   icons: { total: number; byCategory: Record<string, number>; duplicates: string[] }
-  palette: { families: number; shades: number; primitiveTokens: number }
+  palette: {
+    families: number
+    shades: number
+    primitiveTokens: number
+    // ROADMAP I5: palette steps that semantic colors (colors.css) actually reference through var(), including color-mix.
+    referencedSteps: number
+    referencedFamilies: number
+    unreferencedFamilies: string[]
+  }
   colorTokens: { total: number; darkOverrides: number; darkOnly: string[] }
   nonColorTokens: { total: number; groups: Record<string, number> }
   tokensTotal: number
@@ -84,18 +92,38 @@ const parseIcons = (source: string): FoundationsBaseline['icons'] => {
   return { total, byCategory, duplicates: [...duplicates].sort() }
 }
 
-const parsePalette = (css: string): FoundationsBaseline['palette'] => {
+const parsePalette = (paletteCss: string, colorCss: string): FoundationsBaseline['palette'] => {
   const families = new Set<string>()
   const shades = new Set<string>()
-  const tokens = new Set<string>()
+  const tokens = new Map<string, string>()
 
-  for (const match of css.matchAll(/^\s*(--sloi-([a-z0-9-]+?)-(\d+))\s*:/gm)) {
-    tokens.add(match[1]!)
+  for (const match of paletteCss.matchAll(/^\s*(--sloi-([a-z0-9-]+?)-(\d+))\s*:/gm)) {
+    tokens.set(match[1]!, match[2]!)
     families.add(match[2]!)
     shades.add(match[3]!)
   }
 
-  return { families: families.size, shades: shades.size, primitiveTokens: tokens.size }
+  const referenced = new Set<string>()
+  for (const match of colorCss.matchAll(/var\(\s*(--sloi-[a-z0-9-]+)\s*\)/g)) {
+    if (tokens.has(match[1]!)) {
+      referenced.add(match[1]!)
+    }
+  }
+
+  const referencedFamilies = new Set([...referenced].map((token) => tokens.get(token)!))
+  const unreferencedFamilies = [...families]
+    .filter((family) => !referencedFamilies.has(family))
+    .map((family) => family.replace(/^palette-/, ''))
+    .sort()
+
+  return {
+    families: families.size,
+    shades: shades.size,
+    primitiveTokens: tokens.size,
+    referencedSteps: referenced.size,
+    referencedFamilies: referencedFamilies.size,
+    unreferencedFamilies
+  }
 }
 
 const parseColorTokens = (css: string): FoundationsBaseline['colorTokens'] => {
@@ -167,7 +195,7 @@ export function computeFoundationsBaseline(root: string): FoundationsBaseline {
   return {
     schemaVersion: '1.0',
     icons: parseIcons(readText(root, ICONS_PATH)),
-    palette: parsePalette(readText(root, PALETTE_PATH)),
+    palette: parsePalette(readText(root, PALETTE_PATH), colorCss),
     colorTokens: parseColorTokens(colorCss),
     nonColorTokens: { total: nonColorNames.size, groups: groupByFirstSegment(nonColorNames) },
     tokensTotal: new Set([...colorNames, ...nonColorNames]).size,
@@ -183,7 +211,7 @@ const formatGroups = (groups: Record<string, number>) =>
 export function renderBaselineMarkdownBlock(baseline: FoundationsBaseline): string {
   return [
     BLOCK_START,
-    `1. Palette: \`${baseline.palette.families}\` families x \`${baseline.palette.shades}\` shades (\`${baseline.palette.primitiveTokens}\` primitive tokens).`,
+    `1. Palette: \`${baseline.palette.families}\` families x \`${baseline.palette.shades}\` shades (\`${baseline.palette.primitiveTokens}\` primitive tokens); semantic colors reference \`${baseline.palette.referencedSteps}\` steps in \`${baseline.palette.referencedFamilies}\` families.`,
     `2. Color tokens (\`${COLORS_PATH}\`): \`${baseline.colorTokens.total}\` unique semantic tokens, dark theme overrides: \`${baseline.colorTokens.darkOverrides}\`.`,
     `3. Non-color tokens (\`${TOKENS_PATH}\`): \`${baseline.nonColorTokens.total}\` (${formatGroups(baseline.nonColorTokens.groups)}).`,
     `4. All unique tokens: \`${baseline.tokensTotal}\`.`,

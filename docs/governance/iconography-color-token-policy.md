@@ -18,7 +18,7 @@
 Цифры считаются из исходников скриптом `scripts/foundations-baseline.ts` (источник: `reports/foundations/baseline.json`), руками не правятся; проверка актуальности: `pnpm foundations:baseline:check`.
 
 <!-- foundations-baseline:start -->
-1. Palette: `22` families x `11` shades (`242` primitive tokens).
+1. Palette: `22` families x `11` shades (`242` primitive tokens); semantic colors reference `50` steps in `12` families.
 2. Color tokens (`packages/tokens/src/colors.css`): `61` unique semantic tokens, dark theme overrides: `51`.
 3. Non-color tokens (`packages/tokens/src/tokens.css`): `47` (font `19`, motion `12`, radius `3`, size `3`, space `10`).
 4. All unique tokens: `108`.

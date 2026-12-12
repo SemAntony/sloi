@@ -17,7 +17,21 @@
   "palette": {
     "families": 22,
     "shades": 11,
-    "primitiveTokens": 242
+    "primitiveTokens": 242,
+    "referencedSteps": 50,
+    "referencedFamilies": 12,
+    "unreferencedFamilies": [
+      "emerald",
+      "indigo",
+      "lime",
+      "orange",
+      "pink",
+      "purple",
+      "sky",
+      "stone",
+      "teal",
+      "yellow"
+    ]
   },
   "colorTokens": {
     "total": 61,
