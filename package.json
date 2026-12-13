@@ -112,6 +112,7 @@
     "foundations:baseline:check": "node --experimental-strip-types scripts/foundations-baseline.ts --check",
     "clean": "rm -rf dist",
     "tokens:contrast": "pnpm --filter @sloi/tokens run contrast",
+    "tokens:presets-contrast": "pnpm --filter @sloi/tokens run presets-contrast",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"

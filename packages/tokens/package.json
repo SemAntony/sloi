@@ -27,7 +27,8 @@
   },
   "scripts": {
     "build": "node ./scripts/build-tokens.mjs",
-    "contrast": "node ./scripts/check-contrast.mjs"
+    "contrast": "node ./scripts/check-contrast.mjs",
+    "presets-contrast": "node ./scripts/preset-contrast.mjs"
   },
   "devDependencies": {
     "style-dictionary": "5.8.0"
