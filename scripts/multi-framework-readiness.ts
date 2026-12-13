@@ -19,6 +19,11 @@ type BundleBudgetEntry = {
    * (общие чанки вроде `popover-*` в бюджет конкретного входа не входят).
    */
   chunkPrefix?: string;
+  /**
+   * Бюджет на каждый файл каталога `relativePath`, подходящий под регулярное выражение (пресеты):
+   * учитывается самый большой. Нет ни одного файла, значит бюджет не пройден.
+   */
+  eachFileMatching?: string;
 };
 
 type RuntimeStatus = 'planned' | 'in-progress' | 'validated';
@@ -117,6 +122,9 @@ const BUNDLE_BUDGETS: BundleBudgetEntry[] = [
   // per brand). The cap is a deliberate checkpoint: raise it together with the brand set (plan ceiling is 30-45 brands).
   { id: 'icons-brands-esm', relativePath: 'dist/icons-brands.js', maxBytes: 16_000 },
   { id: 'icons-brands-cjs', relativePath: 'dist/icons-brands.cjs', maxBytes: 15_000 },
+  // Presets data-accent / data-gray (ROADMAP I6): one file per family, largest measured at 2 404 B (accent) and 3 922 B (gray).
+  { id: 'presets-accent-file', relativePath: 'dist/presets', eachFileMatching: '^accent-[a-z]+\\.css$', maxBytes: 3_000 },
+  { id: 'presets-gray-file', relativePath: 'dist/presets', eachFileMatching: '^gray-[a-z]+\\.css$', maxBytes: 4_800 },
   { id: 'ui-styles', relativePath: 'dist/style.css', maxBytes: 130_000 }
 ];
 
@@ -214,6 +222,14 @@ const runTsSmokeCheck = (root: string) => {
 const measureBundleEntryBytes = (root: string, entry: BundleBudgetEntry): number => {
   const absolutePath = resolveFromRoot(root, entry.relativePath);
   if (!existsSync(absolutePath)) return Number.POSITIVE_INFINITY;
+
+  if (entry.eachFileMatching) {
+    const pattern = new RegExp(entry.eachFileMatching);
+    const sizes = readdirSync(absolutePath)
+      .filter((name) => pattern.test(name))
+      .map((name) => statSync(path.join(absolutePath, name)).size);
+    return sizes.length === 0 ? Number.POSITIVE_INFINITY : Math.max(...sizes);
+  }
 
   let total = statSync(absolutePath).size;
   if (entry.chunkPrefix) {

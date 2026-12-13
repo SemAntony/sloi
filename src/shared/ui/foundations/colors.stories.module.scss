@@ -180,3 +180,39 @@
   border-color: var(--sloi-status-danger-border);
   background: var(--sloi-status-danger-bg);
 }
+
+.presetCard,
+.grayCard {
+  border: 1px solid var(--sloi-border-primary);
+  border-radius: var(--sloi-radius-sm);
+  background: var(--sloi-surface-base);
+  padding: var(--sloi-space-3);
+  display: grid;
+  gap: var(--sloi-space-2);
+}
+
+.grayCard {
+  background: var(--sloi-surface-elevated);
+  color: var(--sloi-text-primary);
+}
+
+.grayMeta {
+  color: var(--sloi-text-secondary);
+  font-size: var(--sloi-font-size-200);
+}
+
+.presetButton {
+  border: 0;
+  border-radius: var(--sloi-radius-sm);
+  background: var(--sloi-interactive-primary-bg);
+  color: var(--sloi-interactive-primary-text);
+  font: inherit;
+  padding: var(--sloi-space-2) var(--sloi-space-3);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--sloi-focus-ring);
+    outline-offset: 2px;
+  }
+}
+

@@ -80,7 +80,8 @@
       }
     },
     "./styles.css": "./dist/style.css",
-    "./base.css": "./dist/base.css"
+    "./base.css": "./dist/base.css",
+    "./presets/*.css": "./dist/presets/*.css"
   },
   "files": [
     "dist"

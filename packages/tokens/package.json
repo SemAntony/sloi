@@ -23,7 +23,8 @@
     "./css/colors.css": "./src/colors.css",
     "./css/tokens.css": "./src/tokens.css",
     "./css/typography.css": "./src/typography.css",
-    "./css/base.css": "./src/base.css"
+    "./css/base.css": "./src/base.css",
+    "./css/presets/*.css": "./src/presets/*.css"
   },
   "scripts": {
     "build": "node ./scripts/build-tokens.mjs",

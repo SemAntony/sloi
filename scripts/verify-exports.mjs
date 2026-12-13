@@ -24,6 +24,14 @@ const collectPaths = (value, found = []) => {
 };
 
 for (const path of new Set(collectPaths(pkg.exports))) {
+  if (path.includes('*')) {
+    // Wildcard export (for example ./presets/*.css): the directory must exist and match at least one file.
+    const directory = dirname(path);
+    const [prefix, suffix] = path.slice(directory.length + 1).split('*');
+    const matched = existsSync(directory) && readdirSync(directory).some((name) => name.startsWith(prefix) && name.endsWith(suffix));
+    if (!matched) errors.push(`exports ссылается на ${path}, но под этот шаблон нет ни одного файла`);
+    continue;
+  }
   if (!existsSync(path)) errors.push(`exports ссылается на ${path}, но файла нет`);
 }
 

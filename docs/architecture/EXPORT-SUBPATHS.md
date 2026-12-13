@@ -5,6 +5,7 @@
 ## 1. Контекст и цифры
 
 Сейчас у пакета один вход `.` (`export * from './shared/ui'`) и два CSS: `./styles.css`, `./base.css`.
+Позже добавлены: `./presets/<accent|gray>-<семейство>.css` (22 необязательных CSS пресета data-accent / data-gray, ROADMAP I6; `exports` объявлен шаблоном `./presets/*.css`, `verify-exports` проверяет, что под шаблон есть файлы, бюджет каждого файла в `mf:validate`).
 Замер `dist/` (сборка от 2026-11-18):
 
 | Что | Raw | Gzip |

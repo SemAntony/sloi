@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// После vite build: CJS-типы и необязательный base-слой (@sloi/ui-kit/base.css).
+// После vite build: CJS-типы, необязательный base-слой (@sloi/ui-kit/base.css) и пресеты data-accent / data-gray
+// (@sloi/ui-kit/presets/<accent|gray>-<семейство>.css).
 // Список входов совпадает с build.lib.entry в vite.config.ts и с `exports` в package.json.
-import { copyFileSync, existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 
 const entries = ['index', 'date-picker', 'data-table-v2', 'icon-catalog', 'icons-brands'];
 
@@ -14,3 +15,13 @@ for (const name of entries) {
 }
 
 copyFileSync('packages/tokens/src/base.css', 'dist/base.css');
+
+const presetsSource = 'packages/tokens/src/presets';
+const presetFiles = readdirSync(presetsSource).filter((name) => /^(accent|gray)-[a-z]+\.css$/.test(name));
+if (presetFiles.length === 0) {
+  throw new Error(`post-build: в ${presetsSource} нет пресетов, выполните pnpm tokens:build`);
+}
+mkdirSync('dist/presets', { recursive: true });
+for (const name of presetFiles) {
+  copyFileSync(`${presetsSource}/${name}`, `dist/presets/${name}`);
+}
