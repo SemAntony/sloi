@@ -38,6 +38,9 @@
     "darkOverrides": 51,
     "darkOnly": []
   },
+  "roleScales": {
+    "total": 22
+  },
   "nonColorTokens": {
     "total": 47,
     "groups": {

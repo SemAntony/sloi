@@ -11,10 +11,11 @@
 
 ## 2) Layering contract
 
-1. `primitive -> semantic -> component usage`.
+1. `primitive -> role scale -> semantic -> component usage`.
 2. Компоненты в `src/shared/ui/*` используют только semantic tokens.
-3. Прямое использование `--sloi-palette-*` в компонентах запрещено.
+3. Прямое использование `--sloi-palette-*` и `--sloi-scale-*` в компонентах запрещено.
 4. Raw HEX в компонентных стилях запрещен.
+5. Шкалы ролей (ROADMAP I6a): `--sloi-scale-accent-1..11` (по умолчанию `blue`) и `--sloi-scale-gray-1..11` (по умолчанию `slate`), источник `packages/tokens/source/semantic/scales.json`, объявлены в `:root` и в dark не переопределяются. Семантические токены достигают `blue` и `slate` только через них (проверяет `src/test/token-scales.test.ts`), чтобы пресеты `data-accent` и `data-gray` (I6b) могли подменить 11 значений. Это отдельная группа токенов: в бюджет семантических цветов и в `tokens_total` она не входит.
 
 ## 3) Semantic color domains
 

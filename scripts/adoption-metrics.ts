@@ -5,6 +5,10 @@ import { pathToFileURL } from 'node:url'
 const TOKEN_PATTERN = /--sloi-[a-z0-9-]+/gi
 const TOKEN_DECLARATION_PATTERN = /(--sloi-[a-z0-9-]+)\s*:/gi
 const TOKEN_USAGE_PATTERN = /var\(\s*(--sloi-[a-z0-9-]+)/gi
+// ROADMAP I6: role scales stay declared (consumers may override them, so they are not "unknown"), but they are a layer
+// between palette and semantic tokens, not tokens a component picks, so they are left out of the usage ratio.
+const ROLE_SCALE_PREFIX = '--sloi-scale-'
+const isRoleScale = (token: string) => token.startsWith(ROLE_SCALE_PREFIX)
 const COMPONENT_IMPORT_PATTERN = /import\s+([\s\S]*?)\s+from\s+['"]@sloi\/ui-kit['"]/g
 
 const IGNORED_DIRECTORIES = new Set(['node_modules', '.git', 'dist', 'storybook-static', '.next'])
@@ -265,8 +269,8 @@ export function analyzeUiKit(uiKitRoot: string): UiKitAnalysis {
       components_with_stories: componentsWithStories,
       components_with_tests: componentsWithTests,
       components_with_a11y_tests: componentsWithA11yTests,
-      tokens_total: declaredTokens.length,
-      tokens_used_in_ui: usedTokenSet.size
+      tokens_total: declaredTokens.filter((token) => !isRoleScale(token)).length,
+      tokens_used_in_ui: [...usedTokenSet].filter((token) => !isRoleScale(token)).length
     },
     declaredTokens
   }

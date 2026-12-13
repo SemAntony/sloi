@@ -21,7 +21,7 @@
 1. Palette: `22` families x `11` shades (`242` primitive tokens); semantic colors reference `50` steps in `12` families.
 2. Color tokens (`packages/tokens/src/colors.css`): `61` unique semantic tokens, dark theme overrides: `51`.
 3. Non-color tokens (`packages/tokens/src/tokens.css`): `47` (font `19`, motion `12`, radius `3`, size `3`, space `10`).
-4. All unique tokens: `108`.
+4. All unique tokens: `108`, plus `22` role scale tokens `--sloi-scale-*` (a layer between palette and semantic tokens, counted separately).
 5. Curated icons (`src/shared/ui/icon/icon-catalog.ts`): `85` (actions `17`, navigation `17`, status `10`, data `13`, system `14`, forms `3`, files `6`, communication `5`).
 
 Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.

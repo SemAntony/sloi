@@ -1,26 +1,26 @@
 {
   "surface": {
     "canvas": {
-      "$value": "{palette.slate.11}"
+      "$value": "{scale.gray.11}"
     },
     "base": {
-      "$value": "{palette.slate.10}"
+      "$value": "{scale.gray.10}"
     },
     "elevated": {
-      "$value": "{palette.slate.9}"
+      "$value": "{scale.gray.9}"
     },
     "overlay": {
       "$type": "color",
       "$value": "#223044",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-slate-8) 72%, var(--sloi-palette-slate-11))"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-gray-8) 72%, var(--sloi-scale-gray-11))"
       }
     },
     "floating": {
-      "$value": "{palette.slate.9}"
+      "$value": "{scale.gray.9}"
     },
     "floating-border": {
-      "$value": "{palette.slate.7}"
+      "$value": "{scale.gray.7}"
     }
   },
   "text": {
@@ -34,37 +34,37 @@
       "$value": "{palette.gray.4}"
     },
     "on-primary": {
-      "$value": "{palette.slate.11}"
+      "$value": "{scale.gray.11}"
     }
   },
   "border": {
     "primary": {
-      "$value": "{palette.slate.8}"
+      "$value": "{scale.gray.8}"
     },
     "strong": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     }
   },
   "focus": {
     "ring": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     }
   },
   "interactive": {
     "primary-bg": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     },
     "primary-bg-hover": {
-      "$value": "{palette.blue.4}"
+      "$value": "{scale.accent.4}"
     },
     "primary-bg-active": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "primary-shadow": {
       "$type": "color",
       "$value": "#112453ad",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-11) 68%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-11) 68%, transparent)"
       }
     },
     "secondary-bg": {
@@ -77,19 +77,19 @@
       "$value": "{border.primary}"
     },
     "secondary-border-hover": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     },
     "secondary-text-hover": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "ghost-text": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "ghost-bg-hover": {
       "$type": "color",
       "$value": "#0080fb4d",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-6) 30%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-6) 30%, transparent)"
       }
     }
   },
@@ -98,10 +98,10 @@
       "$value": "{surface.elevated}"
     },
     "border": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     },
     "border-hover": {
-      "$value": "{palette.slate.5}"
+      "$value": "{scale.gray.5}"
     },
     "border-focus": {
       "$value": "{focus.ring}"
@@ -115,10 +115,10 @@
   },
   "skeleton": {
     "base": {
-      "$value": "{palette.slate.8}"
+      "$value": "{scale.gray.8}"
     },
     "highlight": {
-      "$value": "{palette.slate.7}"
+      "$value": "{scale.gray.7}"
     }
   },
   "status": {
@@ -181,7 +181,7 @@
       "$type": "color",
       "$value": "#010617bd",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-slate-11) 74%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-gray-11) 74%, transparent)"
       }
     }
   },
@@ -208,7 +208,7 @@
         }
       },
       "$extensions": {
-        "sloi.css": "0 24px 56px -30px color-mix(in srgb, var(--sloi-palette-slate-11) 72%, transparent)"
+        "sloi.css": "0 24px 56px -30px color-mix(in srgb, var(--sloi-scale-gray-11) 72%, transparent)"
       }
     }
   }

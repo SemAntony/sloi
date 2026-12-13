@@ -37,6 +37,8 @@ export type FoundationsBaseline = {
     unreferencedFamilies: string[]
   }
   colorTokens: { total: number; darkOverrides: number; darkOnly: string[] }
+  // ROADMAP I6: role scales (--sloi-scale-accent-N / --sloi-scale-gray-N) are switchable by presets and are not semantic colors.
+  roleScales: { total: number }
   nonColorTokens: { total: number; groups: Record<string, number> }
   tokensTotal: number
   dtcg: {
@@ -103,10 +105,19 @@ const parsePalette = (paletteCss: string, colorCss: string): FoundationsBaseline
     shades.add(match[3]!)
   }
 
+  // Role scales (--sloi-scale-*) alias palette steps; count a step only when a semantic token uses it,
+  // so the scale declarations themselves do not mark every step of the default families as referenced.
+  const scaleDeclaration = /^\s*(--sloi-scale-[a-z0-9-]+)\s*:\s*var\(\s*(--sloi-[a-z0-9-]+)\s*\)\s*;/gm
+  const scaleTarget = new Map<string, string>()
+  for (const match of colorCss.matchAll(scaleDeclaration)) {
+    scaleTarget.set(match[1]!, match[2]!)
+  }
+
   const referenced = new Set<string>()
-  for (const match of colorCss.matchAll(/var\(\s*(--sloi-[a-z0-9-]+)\s*\)/g)) {
-    if (tokens.has(match[1]!)) {
-      referenced.add(match[1]!)
+  for (const match of colorCss.replace(scaleDeclaration, '').matchAll(/var\(\s*(--sloi-[a-z0-9-]+)\s*\)/g)) {
+    const token = scaleTarget.get(match[1]!) ?? match[1]!
+    if (tokens.has(token)) {
+      referenced.add(token)
     }
   }
 
@@ -126,13 +137,16 @@ const parsePalette = (paletteCss: string, colorCss: string): FoundationsBaseline
   }
 }
 
+const ROLE_SCALE_PREFIX = '--sloi-scale-'
+
 const parseColorTokens = (css: string): FoundationsBaseline['colorTokens'] => {
   const darkStart = css.indexOf(DARK_THEME_MARKER)
   const lightCss = darkStart === -1 ? css : css.slice(0, darkStart)
   const darkCss = darkStart === -1 ? '' : css.slice(darkStart)
 
-  const light = extractDeclarations(lightCss)
-  const dark = extractDeclarations(darkCss)
+  const withoutScales = (names: Set<string>) => new Set([...names].filter((name) => !name.startsWith(ROLE_SCALE_PREFIX)))
+  const light = withoutScales(extractDeclarations(lightCss))
+  const dark = withoutScales(extractDeclarations(darkCss))
   const darkOnly = [...dark].filter((name) => !light.has(name)).sort()
 
   return { total: new Set([...light, ...dark]).size, darkOverrides: dark.size, darkOnly }
@@ -197,8 +211,9 @@ export function computeFoundationsBaseline(root: string): FoundationsBaseline {
     icons: parseIcons(readText(root, ICONS_PATH)),
     palette: parsePalette(readText(root, PALETTE_PATH), colorCss),
     colorTokens: parseColorTokens(colorCss),
+    roleScales: { total: [...colorNames].filter((name) => name.startsWith(ROLE_SCALE_PREFIX)).length },
     nonColorTokens: { total: nonColorNames.size, groups: groupByFirstSegment(nonColorNames) },
-    tokensTotal: new Set([...colorNames, ...nonColorNames]).size,
+    tokensTotal: new Set([...colorNames].filter((name) => !name.startsWith(ROLE_SCALE_PREFIX)).concat([...nonColorNames])).size,
     dtcg: parseDtcg(foundation, nonColorNames)
   }
 }
@@ -214,7 +229,7 @@ export function renderBaselineMarkdownBlock(baseline: FoundationsBaseline): stri
     `1. Palette: \`${baseline.palette.families}\` families x \`${baseline.palette.shades}\` shades (\`${baseline.palette.primitiveTokens}\` primitive tokens); semantic colors reference \`${baseline.palette.referencedSteps}\` steps in \`${baseline.palette.referencedFamilies}\` families.`,
     `2. Color tokens (\`${COLORS_PATH}\`): \`${baseline.colorTokens.total}\` unique semantic tokens, dark theme overrides: \`${baseline.colorTokens.darkOverrides}\`.`,
     `3. Non-color tokens (\`${TOKENS_PATH}\`): \`${baseline.nonColorTokens.total}\` (${formatGroups(baseline.nonColorTokens.groups)}).`,
-    `4. All unique tokens: \`${baseline.tokensTotal}\`.`,
+    `4. All unique tokens: \`${baseline.tokensTotal}\`, plus \`${baseline.roleScales.total}\` role scale tokens \`--sloi-scale-*\` (a layer between palette and semantic tokens, counted separately).`,
     `5. Curated icons (\`${ICONS_PATH}\`): \`${baseline.icons.total}\` (${formatGroups(baseline.icons.byCategory)}).`,
     '',
     'Блок сгенерирован командой `pnpm foundations:baseline`, вручную не править.',

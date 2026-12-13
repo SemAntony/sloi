@@ -125,6 +125,21 @@ describe('computeFoundationsBaseline', () => {
     expect(baseline.palette.unreferencedFamilies).toEqual(['red'])
   })
 
+  it('counts role scales separately and resolves them to palette steps when measuring palette usage', () => {
+    const files = baseFiles()
+    files['packages/tokens/src/colors.css'] = files['packages/tokens/src/colors.css']!.replace(
+      ':root {\n',
+      ':root {\n  --sloi-scale-accent-1: var(--sloi-blue-1);\n  --sloi-scale-accent-2: var(--sloi-blue-2);\n  --sloi-focus-ring: var(--sloi-scale-accent-2);\n'
+    )
+    const baseline = computeFoundationsBaseline(makeRepo(files))
+
+    expect(baseline.roleScales).toEqual({ total: 2 })
+    expect(baseline.colorTokens.total).toBe(4)
+    // blue-1 is used by --sloi-border-primary, blue-2 only through the scale alias; gray-1 and gray-2 are used directly.
+    expect(baseline.palette.referencedSteps).toBe(4)
+    expect(baseline.palette.referencedFamilies).toBe(2)
+  })
+
   it('splits color tokens into light declarations and dark overrides', () => {
     const baseline = computeFoundationsBaseline(makeRepo(baseFiles()))
 

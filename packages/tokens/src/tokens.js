@@ -1356,6 +1356,78 @@ export const TOKENS = {
       }
     }
   },
+  "scale": {
+    "accent": {
+      "1": {
+        "$value": "{palette.blue.1}"
+      },
+      "2": {
+        "$value": "{palette.blue.2}"
+      },
+      "3": {
+        "$value": "{palette.blue.3}"
+      },
+      "4": {
+        "$value": "{palette.blue.4}"
+      },
+      "5": {
+        "$value": "{palette.blue.5}"
+      },
+      "6": {
+        "$value": "{palette.blue.6}"
+      },
+      "7": {
+        "$value": "{palette.blue.7}"
+      },
+      "8": {
+        "$value": "{palette.blue.8}"
+      },
+      "9": {
+        "$value": "{palette.blue.9}"
+      },
+      "10": {
+        "$value": "{palette.blue.10}"
+      },
+      "11": {
+        "$value": "{palette.blue.11}"
+      }
+    },
+    "gray": {
+      "1": {
+        "$value": "{palette.slate.1}"
+      },
+      "2": {
+        "$value": "{palette.slate.2}"
+      },
+      "3": {
+        "$value": "{palette.slate.3}"
+      },
+      "4": {
+        "$value": "{palette.slate.4}"
+      },
+      "5": {
+        "$value": "{palette.slate.5}"
+      },
+      "6": {
+        "$value": "{palette.slate.6}"
+      },
+      "7": {
+        "$value": "{palette.slate.7}"
+      },
+      "8": {
+        "$value": "{palette.slate.8}"
+      },
+      "9": {
+        "$value": "{palette.slate.9}"
+      },
+      "10": {
+        "$value": "{palette.slate.10}"
+      },
+      "11": {
+        "$value": "{palette.slate.11}"
+      }
+    }
+  },
   "surface": {
     "canvas": {
       "$value": "{palette.neutral.1}"
@@ -1377,15 +1449,15 @@ export const TOKENS = {
       "$value": "{palette.zinc.1}"
     },
     "floating-border": {
-      "$value": "{palette.slate.4}"
+      "$value": "{scale.gray.4}"
     }
   },
   "text": {
     "primary": {
-      "$value": "{palette.slate.11}"
+      "$value": "{scale.gray.11}"
     },
     "secondary": {
-      "$value": "{palette.slate.9}"
+      "$value": "{scale.gray.9}"
     },
     "muted": {
       "$value": "{palette.gray.8}"
@@ -1399,26 +1471,26 @@ export const TOKENS = {
   },
   "border": {
     "primary": {
-      "$value": "{palette.slate.4}"
+      "$value": "{scale.gray.4}"
     },
     "strong": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     }
   },
   "focus": {
     "ring": {
-      "$value": "{palette.blue.7}"
+      "$value": "{scale.accent.7}"
     }
   },
   "interactive": {
     "primary-bg": {
-      "$value": "{palette.blue.7}"
+      "$value": "{scale.accent.7}"
     },
     "primary-bg-hover": {
-      "$value": "{palette.blue.8}"
+      "$value": "{scale.accent.8}"
     },
     "primary-bg-active": {
-      "$value": "{palette.blue.9}"
+      "$value": "{scale.accent.9}"
     },
     "primary-text": {
       "$value": "{text.on-primary}"
@@ -1427,7 +1499,7 @@ export const TOKENS = {
       "$type": "color",
       "$value": "#103a8a7a",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-10) 48%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-10) 48%, transparent)"
       }
     },
     "danger-bg": {
@@ -1459,19 +1531,19 @@ export const TOKENS = {
       "$value": "{border.primary}"
     },
     "secondary-border-hover": {
-      "$value": "{palette.blue.6}"
+      "$value": "{scale.accent.6}"
     },
     "secondary-text-hover": {
-      "$value": "{palette.blue.8}"
+      "$value": "{scale.accent.8}"
     },
     "ghost-text": {
-      "$value": "{palette.blue.8}"
+      "$value": "{scale.accent.8}"
     },
     "ghost-bg-hover": {
       "$type": "color",
       "$value": "#badbfd6b",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-3) 42%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-3) 42%, transparent)"
       }
     }
   },
@@ -1480,10 +1552,10 @@ export const TOKENS = {
       "$value": "{surface.base}"
     },
     "border": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     },
     "border-hover": {
-      "$value": "{palette.slate.7}"
+      "$value": "{scale.gray.7}"
     },
     "border-focus": {
       "$value": "{focus.ring}"
@@ -1497,10 +1569,10 @@ export const TOKENS = {
   },
   "skeleton": {
     "base": {
-      "$value": "{palette.slate.4}"
+      "$value": "{scale.gray.4}"
     },
     "highlight": {
-      "$value": "{palette.slate.3}"
+      "$value": "{scale.gray.3}"
     }
   },
   "status": {
@@ -1572,7 +1644,7 @@ export const TOKENS = {
       "$type": "color",
       "$value": "#0106178a",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-slate-11) 54%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-gray-11) 54%, transparent)"
       }
     }
   },
@@ -1599,7 +1671,7 @@ export const TOKENS = {
         }
       },
       "$extensions": {
-        "sloi.css": "0 22px 50px -28px color-mix(in srgb, var(--sloi-palette-slate-10) 38%, transparent)"
+        "sloi.css": "0 22px 50px -28px color-mix(in srgb, var(--sloi-scale-gray-10) 38%, transparent)"
       }
     }
   }
@@ -1607,26 +1679,26 @@ export const TOKENS = {
 export const DARK_TOKENS = {
   "surface": {
     "canvas": {
-      "$value": "{palette.slate.11}"
+      "$value": "{scale.gray.11}"
     },
     "base": {
-      "$value": "{palette.slate.10}"
+      "$value": "{scale.gray.10}"
     },
     "elevated": {
-      "$value": "{palette.slate.9}"
+      "$value": "{scale.gray.9}"
     },
     "overlay": {
       "$type": "color",
       "$value": "#223044",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-slate-8) 72%, var(--sloi-palette-slate-11))"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-gray-8) 72%, var(--sloi-scale-gray-11))"
       }
     },
     "floating": {
-      "$value": "{palette.slate.9}"
+      "$value": "{scale.gray.9}"
     },
     "floating-border": {
-      "$value": "{palette.slate.7}"
+      "$value": "{scale.gray.7}"
     }
   },
   "text": {
@@ -1640,37 +1712,37 @@ export const DARK_TOKENS = {
       "$value": "{palette.gray.4}"
     },
     "on-primary": {
-      "$value": "{palette.slate.11}"
+      "$value": "{scale.gray.11}"
     }
   },
   "border": {
     "primary": {
-      "$value": "{palette.slate.8}"
+      "$value": "{scale.gray.8}"
     },
     "strong": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     }
   },
   "focus": {
     "ring": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     }
   },
   "interactive": {
     "primary-bg": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     },
     "primary-bg-hover": {
-      "$value": "{palette.blue.4}"
+      "$value": "{scale.accent.4}"
     },
     "primary-bg-active": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "primary-shadow": {
       "$type": "color",
       "$value": "#112453ad",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-11) 68%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-11) 68%, transparent)"
       }
     },
     "secondary-bg": {
@@ -1683,19 +1755,19 @@ export const DARK_TOKENS = {
       "$value": "{border.primary}"
     },
     "secondary-border-hover": {
-      "$value": "{palette.blue.5}"
+      "$value": "{scale.accent.5}"
     },
     "secondary-text-hover": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "ghost-text": {
-      "$value": "{palette.blue.3}"
+      "$value": "{scale.accent.3}"
     },
     "ghost-bg-hover": {
       "$type": "color",
       "$value": "#0080fb4d",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-blue-6) 30%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-accent-6) 30%, transparent)"
       }
     }
   },
@@ -1704,10 +1776,10 @@ export const DARK_TOKENS = {
       "$value": "{surface.elevated}"
     },
     "border": {
-      "$value": "{palette.slate.6}"
+      "$value": "{scale.gray.6}"
     },
     "border-hover": {
-      "$value": "{palette.slate.5}"
+      "$value": "{scale.gray.5}"
     },
     "border-focus": {
       "$value": "{focus.ring}"
@@ -1721,10 +1793,10 @@ export const DARK_TOKENS = {
   },
   "skeleton": {
     "base": {
-      "$value": "{palette.slate.8}"
+      "$value": "{scale.gray.8}"
     },
     "highlight": {
-      "$value": "{palette.slate.7}"
+      "$value": "{scale.gray.7}"
     }
   },
   "status": {
@@ -1787,7 +1859,7 @@ export const DARK_TOKENS = {
       "$type": "color",
       "$value": "#010617bd",
       "$extensions": {
-        "sloi.css": "color-mix(in srgb, var(--sloi-palette-slate-11) 74%, transparent)"
+        "sloi.css": "color-mix(in srgb, var(--sloi-scale-gray-11) 74%, transparent)"
       }
     }
   },
@@ -1814,7 +1886,7 @@ export const DARK_TOKENS = {
         }
       },
       "$extensions": {
-        "sloi.css": "0 24px 56px -30px color-mix(in srgb, var(--sloi-palette-slate-11) 72%, transparent)"
+        "sloi.css": "0 24px 56px -30px color-mix(in srgb, var(--sloi-scale-gray-11) 72%, transparent)"
       }
     }
   }
