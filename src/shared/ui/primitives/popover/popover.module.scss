@@ -15,16 +15,16 @@
 }
 
 .popoverContent {
-  z-index: 50;
+  z-index: var(--sloi-z-overlay);
   max-width: min(24rem, calc(100vw - 1rem));
   max-height: min(var(--radix-popover-content-available-height, 28rem), 28rem);
   overflow: auto;
-  padding: 0.75rem;
+  padding: var(--sloi-space-3);
   transform-origin: var(--radix-popover-content-transform-origin);
 }
 
 .popoverContent[data-state='open'] {
-  animation-duration: 180ms;
+  animation-duration: var(--sloi-motion-duration-xl);
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .popoverContent[data-state='closed'] {
-  animation: popover-fade-out 120ms ease-in;
+  animation: popover-fade-out var(--sloi-motion-duration-sm) ease-in;
 }
 
 .closeButton {
@@ -59,7 +59,7 @@
   background-color: var(--sloi-surface-base);
   color: var(--sloi-text-secondary);
   cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, color var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .closeButton:hover:not(:disabled) {

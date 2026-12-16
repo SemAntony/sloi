@@ -4,13 +4,13 @@
 
 .stack {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
 }
 
 .status {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
 }
 
 .contentList {
@@ -33,7 +33,7 @@
 
 .calloutLink {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   height: 100%;
   border: 1px solid var(--sloi-border-primary);
   border-radius: calc(var(--sloi-radius-md) - 2px);
@@ -42,7 +42,7 @@
     color-mix(in srgb, var(--sloi-interactive-primary-bg) 18%, var(--sloi-surface-floating)),
     var(--sloi-surface-floating)
   );
-  padding: 0.75rem;
+  padding: var(--sloi-space-3);
   color: var(--sloi-text-primary);
   text-decoration: none;
 }
@@ -68,7 +68,7 @@
 .calloutText {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
   line-height: 1.45;
 }
 
@@ -76,10 +76,10 @@
   display: grid;
   gap: 0.2rem;
   border-radius: calc(var(--sloi-radius-md) - 4px);
-  padding: 0.5rem 0.6rem;
+  padding: var(--sloi-space-2) 0.6rem;
   color: var(--sloi-text-primary);
   text-decoration: none;
-  transition: background-color 120ms ease;
+  transition: background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .listItemLink:hover {
@@ -87,7 +87,7 @@
 }
 
 .listItemHeading {
-  font-size: 0.875rem;
+  font-size: var(--sloi-font-size-200);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -148,6 +148,6 @@
 }
 
 .subViewport {
-  margin-top: 0.25rem;
+  margin-top: var(--sloi-space-1);
   min-width: 14rem;
 }

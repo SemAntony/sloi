@@ -1108,6 +1108,13 @@ export const TOKENS = {
         "value": 1,
         "unit": "rem"
       }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
     }
   },
   "size": {
@@ -1153,6 +1160,13 @@ export const TOKENS = {
         "$type": "dimension",
         "$value": {
           "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "150": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8125,
           "unit": "rem"
         }
       },
@@ -1354,6 +1368,20 @@ export const TOKENS = {
           "sloi.css": "ease-in"
         }
       }
+    }
+  },
+  "z": {
+    "overlay": {
+      "$type": "number",
+      "$value": 50
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 51
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 100
     }
   },
   "scale": {

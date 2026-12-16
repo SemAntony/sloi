@@ -6,7 +6,7 @@
 .meta {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
 }
 
 .panel {
@@ -16,5 +16,5 @@
   display: grid;
   place-items: center;
   position: relative;
-  padding: 0.75rem;
+  padding: var(--sloi-space-3);
 }

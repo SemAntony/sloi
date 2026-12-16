@@ -7,7 +7,7 @@
   border: 1px solid var(--sloi-field-border);
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-field-bg);
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, box-shadow var(--sloi-motion-duration-sm) ease;
 }
 
 .root:hover:not([data-invalid]) {
@@ -59,7 +59,7 @@
   color: var(--sloi-text-secondary);
   min-width: 2rem;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color var(--sloi-motion-duration-sm) ease, color var(--sloi-motion-duration-sm) ease;
 }
 
 .stepButton:hover:not(:disabled) {

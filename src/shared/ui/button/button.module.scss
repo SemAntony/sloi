@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   border: 1px solid transparent;
   border-radius: var(--sloi-radius-md);
   font-size: var(--sloi-font-size-label);
@@ -39,17 +39,17 @@
 
 .sizeSm {
   min-height: 2rem;
-  padding: 0.25rem 0.75rem;
+  padding: var(--sloi-space-1) var(--sloi-space-3);
 }
 
 .sizeMd {
   min-height: 2.5rem;
-  padding: 0.5rem 1rem;
+  padding: var(--sloi-space-2) var(--sloi-space-4);
 }
 
 .sizeLg {
   min-height: 3rem;
-  padding: 0.75rem 1.25rem;
+  padding: var(--sloi-space-3) var(--sloi-space-5);
 }
 
 .fullWidth {

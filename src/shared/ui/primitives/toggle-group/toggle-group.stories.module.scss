@@ -5,7 +5,7 @@
 
 .row {
   display: inline-flex;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
   flex-wrap: wrap;
 }
 
@@ -16,7 +16,7 @@
 .meta {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
 }
 
 .icon {

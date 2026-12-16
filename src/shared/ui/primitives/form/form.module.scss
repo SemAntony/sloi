@@ -14,7 +14,7 @@
   align-items: center;
   gap: 0.375rem;
   color: var(--sloi-text-primary);
-  font-size: 0.875rem;
+  font-size: var(--sloi-font-size-200);
   line-height: 1.2;
   font-weight: 600;
 }
@@ -30,9 +30,9 @@
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-surface-base);
   color: var(--sloi-text-primary);
-  padding: 0.5rem 0.75rem;
+  padding: var(--sloi-space-2) var(--sloi-space-3);
   font: inherit;
-  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, box-shadow var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .control::placeholder {
@@ -67,7 +67,7 @@
 .formMessage {
   min-height: 1rem;
   color: var(--sloi-status-danger-text);
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
 }
 
 .formSubmit {
@@ -80,11 +80,11 @@
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-interactive-secondary-bg);
   color: var(--sloi-interactive-secondary-text);
-  padding: 0.5rem 0.9rem;
+  padding: var(--sloi-space-2) 0.9rem;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, color var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .formSubmit:hover:not(:disabled) {

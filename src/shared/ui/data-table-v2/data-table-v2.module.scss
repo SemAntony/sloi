@@ -177,7 +177,7 @@
   display: inline-flex;
   width: 2px;
   height: 1.2rem;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   background: currentColor;
 }
 

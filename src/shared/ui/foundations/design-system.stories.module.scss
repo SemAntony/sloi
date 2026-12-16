@@ -43,7 +43,7 @@
   align-items: center;
   min-height: var(--sloi-size-control-sm);
   border: 1px solid var(--sloi-border-primary);
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   padding: 0 var(--sloi-space-3);
   background: var(--sloi-surface-elevated);
   font-size: var(--sloi-font-size-200);
@@ -127,7 +127,7 @@
 
 .spaceTrack {
   height: 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   background: color-mix(in srgb, var(--sloi-palette-blue-5) 14%, var(--sloi-surface-elevated));
   border: 1px solid color-mix(in srgb, var(--sloi-palette-blue-7) 22%, var(--sloi-border-primary));
 }

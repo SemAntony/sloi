@@ -8,7 +8,7 @@
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-field-bg);
   color: var(--sloi-text-primary);
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, box-shadow var(--sloi-motion-duration-sm) ease;
 }
 
 .root:hover:not([data-invalid]) {
@@ -55,7 +55,7 @@
   min-width: var(--sloi-size-control-sm);
   min-height: calc(var(--sloi-size-control-md) - 2px);
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color var(--sloi-motion-duration-sm) ease, color var(--sloi-motion-duration-sm) ease;
 }
 
 .clearButton:hover:not(:disabled) {

@@ -10,7 +10,7 @@
   font: inherit;
   font-size: var(--sloi-font-size-300);
   line-height: var(--sloi-font-line-normal);
-  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, box-shadow var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .phoneField::placeholder {

@@ -14,11 +14,11 @@
 }
 
 .overlay[data-state='open'] {
-  animation: sloi-fade-in 160ms ease;
+  animation: sloi-fade-in var(--sloi-motion-duration-lg) ease;
 }
 
 .overlay[data-state='closed'] {
-  animation: sloi-fade-out 140ms ease;
+  animation: sloi-fade-out var(--sloi-motion-duration-md) ease;
 }
 
 .dialogContent {
@@ -28,27 +28,27 @@
   width: min(34rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  padding: 1.25rem;
+  padding: var(--sloi-space-5);
   transform: translate(-50%, -50%);
 }
 
 .dialogContent[data-state='open'] {
-  animation: sloi-content-in 180ms ease;
+  animation: sloi-content-in var(--sloi-motion-duration-xl) ease;
 }
 
 .dialogContent[data-state='closed'] {
-  animation: sloi-content-out 140ms ease;
+  animation: sloi-content-out var(--sloi-motion-duration-md) ease;
 }
 
 .dialogTitle {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: var(--sloi-font-size-400);
   line-height: 1.35;
   font-weight: 600;
 }
 
 .dialogDescription {
-  margin: 0.5rem 0 0;
+  margin: var(--sloi-space-2) 0 0;
   color: var(--sloi-text-secondary);
   font-size: 0.9375rem;
   line-height: 1.4;
@@ -60,10 +60,10 @@
   justify-content: center;
   min-height: 2rem;
   border-radius: calc(var(--sloi-radius-sm) - 1px);
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem var(--sloi-space-3);
   font: inherit;
   cursor: pointer;
-  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease, color var(--sloi-motion-duration-sm) ease;
 }
 
 .baseButton:focus-visible {

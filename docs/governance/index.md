@@ -17,6 +17,7 @@
 - [Color foundations module](./color-foundations.md)
 - [Typography/Spacing/Motion foundations module](./typography-spacing-motion-foundations.md)
 - [Iconography and color token policy](./iconography-color-token-policy.md)
+- [Token and icon budgets](./token-budgets.md)
 - [Icon use-case evidence registry](./icon-use-case-evidence.md)
 - [Icon accessibility contract](./icon-a11y-contract.md)
 - [Brand icons policy](./brand-icons-policy.md)

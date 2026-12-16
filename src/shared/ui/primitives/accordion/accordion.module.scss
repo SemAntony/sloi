@@ -17,7 +17,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
   background: none;
   border: 0;
   color: var(--sloi-text-primary);
@@ -34,7 +34,7 @@
 
 .accordionChevron {
   color: var(--sloi-text-secondary);
-  transition: transform 140ms ease;
+  transition: transform var(--sloi-motion-duration-md) ease;
 }
 
 .accordionTrigger[data-state='open'] .accordionChevron {
@@ -43,28 +43,28 @@
 
 .accordionContent {
   overflow: hidden;
-  padding: 0 0 1rem;
+  padding: 0 0 var(--sloi-space-4);
   color: var(--sloi-text-secondary);
 }
 
 .accordionContent[data-orientation='vertical'][data-state='open'] {
-  animation: sloi-accordion-down 200ms ease;
+  animation: sloi-accordion-down var(--sloi-motion-duration-2xl) ease;
 }
 
 .accordionContent[data-orientation='vertical'][data-state='closed'] {
-  animation: sloi-accordion-up 180ms ease;
+  animation: sloi-accordion-up var(--sloi-motion-duration-xl) ease;
 }
 
 .accordionContent[data-orientation='horizontal'] {
-  padding: 0 1rem 0 0;
+  padding: 0 var(--sloi-space-4) 0 0;
 }
 
 .accordionContent[data-orientation='horizontal'][data-state='open'] {
-  animation: sloi-accordion-right 200ms ease;
+  animation: sloi-accordion-right var(--sloi-motion-duration-2xl) ease;
 }
 
 .accordionContent[data-orientation='horizontal'][data-state='closed'] {
-  animation: sloi-accordion-left 180ms ease;
+  animation: sloi-accordion-left var(--sloi-motion-duration-xl) ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

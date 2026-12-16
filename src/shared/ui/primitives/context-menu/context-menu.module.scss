@@ -24,18 +24,18 @@
     22rem
   );
   overflow: auto;
-  padding: 0.25rem;
+  padding: var(--sloi-space-1);
   transform-origin: var(--radix-context-menu-content-transform-origin);
 }
 
 .menuContent[data-state='open'],
 .menuSubContent[data-state='open'] {
-  animation: sloi-context-menu-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sloi-context-menu-in var(--sloi-motion-duration-md) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .menuContent[data-state='closed'],
 .menuSubContent[data-state='closed'] {
-  animation: sloi-context-menu-out 120ms ease-in;
+  animation: sloi-context-menu-out var(--sloi-motion-duration-sm) ease-in;
 }
 
 .menuItem,
@@ -45,12 +45,12 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   width: 100%;
   min-height: 2rem;
   border: 0;
   border-radius: calc(var(--sloi-radius-sm) - 1px);
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem var(--sloi-space-2);
   font: inherit;
   color: var(--sloi-text-primary);
   background: transparent;
@@ -87,9 +87,9 @@
 }
 
 .menuLabel {
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem var(--sloi-space-2);
   color: var(--sloi-text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -97,7 +97,7 @@
 
 .menuSeparator {
   height: 1px;
-  margin: 0.25rem;
+  margin: var(--sloi-space-1);
   background-color: var(--sloi-border-primary);
 }
 
@@ -122,7 +122,7 @@
 .menuShortcut {
   margin-inline-start: auto;
   color: var(--sloi-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
 }
 
 /* Стрелка подменю указывает «вперёд по тексту»: в RTL её нужно отразить.

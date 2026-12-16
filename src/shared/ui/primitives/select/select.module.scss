@@ -17,7 +17,7 @@
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-surface-base);
   color: var(--sloi-text-primary);
-  padding: 0 0.75rem;
+  padding: 0 var(--sloi-space-3);
   font: inherit;
   transition:
     border-color var(--sloi-motion-duration-sm) var(--sloi-motion-easing-standard),
@@ -60,10 +60,10 @@
 }
 
 .selectContent {
-  z-index: 50;
+  z-index: var(--sloi-z-overlay);
   min-width: 11rem;
   overflow: hidden;
-  padding: 0.25rem;
+  padding: var(--sloi-space-1);
   transform-origin: var(--radix-select-content-transform-origin, center);
 }
 
@@ -93,14 +93,14 @@
 }
 
 .selectViewport {
-  padding: 0.25rem;
+  padding: var(--sloi-space-1);
   max-height: min(var(--radix-select-content-available-height, 18rem), 18rem);
 }
 
 .selectLabel {
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem var(--sloi-space-2);
   color: var(--sloi-text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -165,7 +165,7 @@
 
 .selectSeparator {
   height: 1px;
-  margin: 0.25rem;
+  margin: var(--sloi-space-1);
   background-color: var(--sloi-border-primary);
 }
 

@@ -42,23 +42,25 @@
     "total": 22
   },
   "nonColorTokens": {
-    "total": 47,
+    "total": 52,
     "groups": {
-      "font": 19,
+      "font": 20,
       "motion": 12,
-      "radius": 3,
+      "radius": 4,
       "size": 3,
-      "space": 10
+      "space": 10,
+      "z": 3
     }
   },
-  "tokensTotal": 108,
+  "tokensTotal": 113,
   "dtcg": {
     "groups": {
-      "font": 19,
+      "font": 20,
       "motion": 12,
-      "radius": 3,
+      "radius": 4,
       "size": 3,
-      "space": 10
+      "space": 10,
+      "z": 3
     },
     "matchesCss": true,
     "missingInCss": [],

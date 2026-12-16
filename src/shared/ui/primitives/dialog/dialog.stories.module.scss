@@ -1,7 +1,7 @@
 .formGrid {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--sloi-space-3);
+  margin-top: var(--sloi-space-4);
 }
 
 .field {
@@ -14,7 +14,7 @@
 
 .label {
   color: var(--sloi-text-secondary);
-  font-size: 0.875rem;
+  font-size: var(--sloi-font-size-200);
 }
 
 .input {
@@ -34,9 +34,9 @@
 
 .footer {
   display: flex;
-  margin-top: 0.25rem;
+  margin-top: var(--sloi-space-1);
   justify-content: flex-end;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
 }
 
 .containerPanel {
@@ -63,5 +63,5 @@
 .status {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.875rem;
+  font-size: var(--sloi-font-size-200);
 }

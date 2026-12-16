@@ -7,7 +7,7 @@
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-field-bg);
   color: var(--sloi-text-primary);
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, box-shadow var(--sloi-motion-duration-sm) ease;
 }
 
 .root:hover:not([data-disabled]):not([data-invalid]) {

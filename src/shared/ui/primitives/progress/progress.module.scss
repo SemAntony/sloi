@@ -3,7 +3,7 @@
   width: 100%;
   height: 0.7rem;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   background-color: var(--sloi-surface-elevated);
   border: 1px solid color-mix(in srgb, var(--sloi-border-primary) 70%, transparent);
 }
@@ -16,7 +16,7 @@
     var(--sloi-interactive-primary-bg),
     var(--sloi-interactive-primary-bg-hover)
   );
-  transition: transform 240ms ease, background 200ms ease;
+  transition: transform var(--sloi-motion-duration-3xl) ease, background var(--sloi-motion-duration-2xl) ease;
 }
 
 .progressIndicator[data-state='complete'] {
