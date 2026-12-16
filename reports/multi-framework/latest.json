@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T19:00:20.633Z",
+  "generatedAt": "2026-12-16T11:49:45.829Z",
   "passed": true,
   "checks": {
     "bundle": {
@@ -79,21 +79,21 @@
         {
           "id": "presets-accent-file",
           "relativePath": "dist/presets",
-          "sizeBytes": 2404,
+          "sizeBytes": 2420,
           "maxBytes": 3000,
           "passed": true
         },
         {
           "id": "presets-gray-file",
           "relativePath": "dist/presets",
-          "sizeBytes": 3922,
+          "sizeBytes": 3938,
           "maxBytes": 4800,
           "passed": true
         },
         {
           "id": "ui-styles",
           "relativePath": "dist/style.css",
-          "sizeBytes": 120231,
+          "sizeBytes": 125290,
           "maxBytes": 130000,
           "passed": true
         }

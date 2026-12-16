@@ -97,6 +97,7 @@
     "storybook:build": "storybook build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "verify:layers": "node scripts/verify-layers.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "vitest run --config vitest.a11y.config.ts",

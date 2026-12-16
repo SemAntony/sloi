@@ -4,7 +4,8 @@
 // 2. публичные .d.ts не импортируют типы тяжёлых зависимостей;
 // 3. каждая JS-точка входа начинается с 'use client' (контракт для Server Components, ROADMAP D43),
 //    кроме server-safe подпутей (чистые данные, граф импортов только из относительных чанков без директивы, ROADMAP I3);
-// 4. в бандле нет dev-рантайма JSX (`jsxDEV`).
+// 4. в бандле нет dev-рантайма JSX (`jsxDEV`);
+// 5. весь CSS пакета (style.css, base.css, пресеты) целиком лежит в `@layer sloi` (ROADMAP D49).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -107,6 +108,24 @@ for (const subpath of SERVER_SAFE_SUBPATHS) {
 for (const file of readdirSync('dist').filter((name) => /\.(c?js|mjs)$/.test(name))) {
   if (readFileSync(`dist/${file}`, 'utf8').includes('jsxDEV')) {
     errors.push(`dist/${file}: в бандле dev-рантайм JSX (jsxDEV), собирайте с NODE_ENV=production`);
+  }
+}
+
+// D49: an unlayered file would beat every consumer rule that sits in a layer (Tailwind v4 utilities, for example)
+// and make the kit impossible to override with a plain class.
+const cssFiles = ['dist/style.css', 'dist/base.css'];
+const presetsDirectory = 'dist/presets';
+if (existsSync(presetsDirectory)) {
+  cssFiles.push(...readdirSync(presetsDirectory).filter((name) => name.endsWith('.css')).map((name) => `${presetsDirectory}/${name}`));
+}
+for (const file of cssFiles) {
+  if (!existsSync(file)) {
+    errors.push(`${file}: файла нет`);
+    continue;
+  }
+  const css = readFileSync(file, 'utf8').replace(/^\uFEFF?@charset\s+(?:"[^"]*"|'[^']*')\s*;\s*/, '');
+  if (!/^\s*@layer\s+sloi\s*\{/.test(css) || !css.trimEnd().endsWith('}')) {
+    errors.push(`${file}: CSS не обёрнут в @layer sloi (ROADMAP D49)`);
   }
 }
 

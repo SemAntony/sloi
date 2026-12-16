@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // После vite build: CJS-типы, необязательный base-слой (@sloi/ui-kit/base.css) и пресеты data-accent / data-gray
-// (@sloi/ui-kit/presets/<accent|gray>-<семейство>.css).
+// (@sloi/ui-kit/presets/<accent|gray>-<семейство>.css). Весь CSS пакета (style.css, base.css, пресеты) оборачивается
+// в `@layer sloi` (D49), чтобы потребитель перебивал его обычным классом.
 // Список входов совпадает с build.lib.entry в vite.config.ts и с `exports` в package.json.
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { wrapInLayer } from './layer-css.mjs';
 
 const entries = ['index', 'date-picker', 'data-table-v2', 'icon-catalog', 'icons-brands'];
 
@@ -24,4 +26,13 @@ if (presetFiles.length === 0) {
 mkdirSync('dist/presets', { recursive: true });
 for (const name of presetFiles) {
   copyFileSync(`${presetsSource}/${name}`, `dist/presets/${name}`);
+}
+
+// Слой добавляется после копирования: источники в packages/tokens/src остаются неслоёными (их использует @sloi/tokens).
+const layered = ['dist/style.css', 'dist/base.css', ...presetFiles.map((name) => `dist/presets/${name}`)];
+for (const path of layered) {
+  if (!existsSync(path)) {
+    throw new Error(`post-build: нет ${path}; vite build должен собрать dist/style.css`);
+  }
+  writeFileSync(path, wrapInLayer(readFileSync(path, 'utf8')));
 }
