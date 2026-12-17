@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // После vite build: CJS-типы, необязательный base-слой (@sloi/ui-kit/base.css) и пресеты data-accent / data-gray
-// (@sloi/ui-kit/presets/<accent|gray>-<семейство>.css). Весь CSS пакета (style.css, base.css, пресеты) оборачивается
-// в `@layer sloi` (D49), чтобы потребитель перебивал его обычным классом.
+// (@sloi/ui-kit/presets/<accent|gray>-<семейство>.css). Файлы по умолчанию остаются без слоя (это контракт 1.x),
+// а их копии в `@layer sloi` (D49) кладутся в dist/layered/ и подключаются через @sloi/ui-kit/layered/*.
 // Список входов совпадает с build.lib.entry в vite.config.ts и с `exports` в package.json.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { wrapInLayer } from './layer-css.mjs';
@@ -28,11 +28,16 @@ for (const name of presetFiles) {
   copyFileSync(`${presetsSource}/${name}`, `dist/presets/${name}`);
 }
 
-// Слой добавляется после копирования: источники в packages/tokens/src остаются неслоёными (их использует @sloi/tokens).
-const layered = ['dist/style.css', 'dist/base.css', ...presetFiles.map((name) => `dist/presets/${name}`)];
-for (const path of layered) {
-  if (!existsSync(path)) {
-    throw new Error(`post-build: нет ${path}; vite build должен собрать dist/style.css`);
+// Копии в слое: исходники и файлы по умолчанию остаются неслоёными (по умолчанию слой включит только major, ROADMAP D50).
+mkdirSync('dist/layered/presets', { recursive: true });
+const layeredCopies = [
+  ['dist/style.css', 'dist/layered/style.css'],
+  ['dist/base.css', 'dist/layered/base.css'],
+  ...presetFiles.map((name) => [`dist/presets/${name}`, `dist/layered/presets/${name}`]),
+];
+for (const [source, target] of layeredCopies) {
+  if (!existsSync(source)) {
+    throw new Error(`post-build: нет ${source}; vite build должен собрать dist/style.css`);
   }
-  writeFileSync(path, wrapInLayer(readFileSync(path, 'utf8')));
+  writeFileSync(target, wrapInLayer(readFileSync(source, 'utf8')));
 }

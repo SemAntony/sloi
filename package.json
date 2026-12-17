@@ -81,7 +81,10 @@
     },
     "./styles.css": "./dist/style.css",
     "./base.css": "./dist/base.css",
-    "./presets/*.css": "./dist/presets/*.css"
+    "./presets/*.css": "./dist/presets/*.css",
+    "./layered/styles.css": "./dist/layered/style.css",
+    "./layered/base.css": "./dist/layered/base.css",
+    "./layered/presets/*.css": "./dist/layered/presets/*.css"
   },
   "files": [
     "dist"

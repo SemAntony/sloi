@@ -41,6 +41,7 @@
 - [Breaking changes policy](./release/breaking-changes-policy.md)
 - [Release checklist](./release/release-checklist.md)
 - [Semver audit (2026-04-04)](./release/semver-audit-2026-04-04.md)
+- [Semver audit (2026-12-17)](./release/semver-audit-2026-12-17.md)
 - [CI quality gate workflow](../.github/workflows/quality-gate.yml)
 
 ## Adoption

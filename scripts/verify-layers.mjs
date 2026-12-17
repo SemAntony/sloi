@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium, firefox, webkit } from '@playwright/test';
 
-for (const path of ['dist/style.css', 'dist/base.css', 'dist/presets/accent-violet.css']) {
+for (const path of ['dist/style.css', 'dist/layered/style.css', 'dist/layered/base.css', 'dist/presets/accent-violet.css', 'dist/layered/presets/accent-violet.css']) {
   if (!existsSync(path)) {
     console.error(`verify-layers: нет ${path}, сначала выполните pnpm build`);
     process.exit(1);
@@ -14,12 +14,14 @@ for (const path of ['dist/style.css', 'dist/base.css', 'dist/presets/accent-viol
 }
 
 const unwrap = (css) => css.replace(/^@layer sloi \{\n/, '').replace(/\n\}\n$/, '\n');
-const layered = readFileSync('dist/style.css', 'utf8');
-const control = unwrap(layered);
-const base = readFileSync('dist/base.css', 'utf8');
-const violet = readFileSync('dist/presets/accent-violet.css', 'utf8');
-if (control === layered) {
-  console.error('verify-layers: dist/style.css не обёрнут в @layer sloi');
+const layered = readFileSync('dist/layered/style.css', 'utf8');
+const control = readFileSync('dist/style.css', 'utf8');
+const base = readFileSync('dist/layered/base.css', 'utf8');
+const violet = readFileSync('dist/layered/presets/accent-violet.css', 'utf8');
+const violetPlain = readFileSync('dist/presets/accent-violet.css', 'utf8');
+// Контроль без слоя это файл по умолчанию: слой не должен менять в нём ни одного правила.
+if (unwrap(layered).trim() !== control.trim() || unwrap(violet).trim() !== violetPlain.trim() || control.startsWith('@layer')) {
+  console.error('verify-layers: dist/layered/* должен быть ровно файлом по умолчанию внутри @layer sloi');
   process.exit(1);
 }
 
@@ -27,7 +29,7 @@ if (control === layered) {
 const sizeClass = layered.match(/\.(_sizeMd_[A-Za-z0-9]+_\d+)\{[^}]*padding:/)?.[1];
 const keyframes = layered.match(/@keyframes (_popover-slide-up_[A-Za-z0-9]+_\d+)/)?.[1];
 if (!sizeClass || !keyframes) {
-  console.error('verify-layers: в dist/style.css не нашлись Button size md или popover-slide-up, обновите селекторы проверки');
+  console.error('verify-layers: в dist/layered/style.css не нашлись Button size md или popover-slide-up, обновите селекторы проверки');
   process.exit(1);
 }
 
@@ -67,11 +69,11 @@ async function verify(browserType, name) {
   const defaultAccent = await accent(layered, violet, '');
   const violetLight = await accent(layered, violet, 'data-accent="violet"');
   check('data-accent="violet" меняет шкалу акцента', violetLight !== '' && violetLight !== defaultAccent, true);
-  check('пресет со слоем == без слоя (светлая тема)', violetLight, await accent(control, unwrap(violet), 'data-accent="violet"'));
+  check('пресет со слоем == без слоя (светлая тема)', violetLight, await accent(control, violetPlain, 'data-accent="violet"'));
   check(
     'пресет со слоем == без слоя (тёмная тема)',
     await accent(layered, violet, 'data-accent="violet" data-theme="dark"'),
-    await accent(control, unwrap(violet), 'data-accent="violet" data-theme="dark"')
+    await accent(control, violetPlain, 'data-accent="violet" data-theme="dark"')
   );
 
   // Токены, base.css и @keyframes внутри слоя.
