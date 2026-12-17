@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "icons": {
+    "total": 85,
+    "byCategory": {
+      "actions": 17,
+      "navigation": 17,
+      "status": 10,
+      "data": 13,
+      "system": 14,
+      "forms": 3,
+      "files": 6,
+      "communication": 5
+    },
+    "duplicates": []
+  },
+  "palette": {
+    "families": 22,
+    "shades": 11,
+    "primitiveTokens": 242,
+    "referencedSteps": 50,
+    "referencedFamilies": 12,
+    "unreferencedFamilies": [
+      "emerald",
+      "indigo",
+      "lime",
+      "orange",
+      "pink",
+      "purple",
+      "sky",
+      "stone",
+      "teal",
+      "yellow"
+    ]
+  },
+  "colorTokens": {
+    "total": 61,
+    "darkOverrides": 51,
+    "darkOnly": []
+  },
+  "roleScales": {
+    "total": 22
+  },
+  "nonColorTokens": {
+    "total": 52,
+    "groups": {
+      "font": 20,
+      "motion": 12,
+      "radius": 4,
+      "size": 3,
+      "space": 10,
+      "z": 3
+    }
+  },
+  "tokensTotal": 113,
+  "dtcg": {
+    "groups": {
+      "font": 20,
+      "motion": 12,
+      "radius": 4,
+      "size": 3,
+      "space": 10,
+      "z": 3
+    },
+    "matchesCss": true,
+    "missingInCss": [],
+    "missingInDtcg": []
+  }
+}

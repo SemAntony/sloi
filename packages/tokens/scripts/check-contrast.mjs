@@ -230,7 +230,7 @@ export function runChecks(themes, config) {
   const covered = new Set(pairs.flatMap((p) => [p.fg, p.bg, p.over].filter(Boolean)));
   const exempt = new Set((config.exemptions ?? []).map((e) => e.token));
   const uncovered = Object.keys(themes.light ?? {}).filter((token) => {
-    if (token.startsWith('--sloi-palette-') || covered.has(token) || exempt.has(token)) {
+    if (token.startsWith('--sloi-palette-') || token.startsWith('--sloi-scale-') || covered.has(token) || exempt.has(token)) {
       return false;
     }
     try {

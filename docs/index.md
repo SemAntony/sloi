@@ -24,6 +24,7 @@
 - [Iconography and color token policy](./governance/iconography-color-token-policy.md)
 - [Icon use-case evidence registry](./governance/icon-use-case-evidence.md)
 - [Icon accessibility contract](./governance/icon-a11y-contract.md)
+- [Brand icons policy](./governance/brand-icons-policy.md)
 - [Public API semver contract](./governance/public-api-semver-contract.md)
 - [Headless core boundary](./governance/headless-core-boundary.md)
 - [Thin wrappers contract](./governance/wrapper-thin-contract.md) (заморожено)
@@ -40,6 +41,7 @@
 - [Breaking changes policy](./release/breaking-changes-policy.md)
 - [Release checklist](./release/release-checklist.md)
 - [Semver audit (2026-04-04)](./release/semver-audit-2026-04-04.md)
+- [Semver audit (2026-12-17)](./release/semver-audit-2026-12-17.md)
 - [CI quality gate workflow](../.github/workflows/quality-gate.yml)
 
 ## Adoption

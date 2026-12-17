@@ -67,7 +67,7 @@
   min-height: 2rem;
   border: 1px solid var(--sloi-border-primary);
   border-radius: var(--sloi-radius-sm);
-  padding: 0.125rem 0.5rem;
+  padding: 0.125rem var(--sloi-space-2);
   background-color: var(--sloi-surface-base);
   color: var(--sloi-text-primary);
 }

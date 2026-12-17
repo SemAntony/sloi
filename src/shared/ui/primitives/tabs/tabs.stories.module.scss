@@ -15,7 +15,7 @@
   border: 1px solid var(--sloi-border-primary);
   border-radius: var(--sloi-radius-md);
   background-color: var(--sloi-surface-base);
-  padding: 0.75rem 0.85rem;
+  padding: var(--sloi-space-3) 0.85rem;
   min-height: 4.75rem; /* одинаковая высота панелей: layout «centered» не перецентрирует story при смене вкладки */
 }
 
@@ -28,5 +28,5 @@
 
 .status {
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
 }

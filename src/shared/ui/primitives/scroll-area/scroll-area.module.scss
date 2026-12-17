@@ -17,7 +17,7 @@
   padding: 2px;
   background: color-mix(in srgb, var(--sloi-surface-elevated) 78%, transparent);
   opacity: 1;
-  transition: opacity 150ms ease, background-color 150ms ease;
+  transition: opacity var(--sloi-motion-duration-md) ease, background-color var(--sloi-motion-duration-md) ease;
 }
 
 .scrollAreaScrollbar[data-state='hidden'] {
@@ -46,10 +46,10 @@
   flex: 1;
   min-width: 18px;
   min-height: 18px;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   border: 1px solid color-mix(in srgb, var(--sloi-border-strong) 88%, transparent);
   background-color: color-mix(in srgb, var(--sloi-border-strong) 86%, transparent);
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color var(--sloi-motion-duration-sm) ease, border-color var(--sloi-motion-duration-sm) ease;
 }
 
 .scrollAreaThumb[data-state='visible'] {

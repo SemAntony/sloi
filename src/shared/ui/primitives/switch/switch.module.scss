@@ -2,12 +2,12 @@
   width: 2.4rem;
   height: 1.4rem;
   border: 1px solid var(--sloi-field-border);
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   background-color: var(--sloi-surface-base);
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color var(--sloi-motion-duration-sm) ease, border-color var(--sloi-motion-duration-sm) ease;
 }
 
 .switchRoot[data-state='checked'] {
@@ -29,16 +29,21 @@
   display: block;
   width: 1rem;
   height: 1rem;
-  margin-left: 0.18rem;
-  border-radius: 999px;
+  margin-inline-start: 0.18rem;
+  border-radius: var(--sloi-radius-full);
   background-color: var(--sloi-text-secondary);
   transform: translateX(0);
-  transition: transform 120ms ease, background-color 120ms ease;
+  transition: transform var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .switchThumb[data-state='checked'] {
   transform: translateX(0.95rem);
   background-color: var(--sloi-interactive-primary-bg);
+}
+
+/* В RTL флажок стартует справа, поэтому сдвигается влево (`:dir(rtl)` не используем, см. menuChevron). */
+:global([dir='rtl']) .switchThumb[data-state='checked'] {
+  transform: translateX(-0.95rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

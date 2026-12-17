@@ -14,7 +14,7 @@
   place-items: center;
   text-align: center;
   cursor: pointer;
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: border-color var(--sloi-motion-duration-sm) ease, background-color var(--sloi-motion-duration-sm) ease;
 }
 
 .dropzone:hover:not([data-disabled='true']) {

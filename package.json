@@ -1,6 +1,6 @@
 {
   "name": "@sloi/ui-kit",
-  "version": "1.1.0-rc.0",
+  "version": "1.1.0",
   "description": "Sloi UI kit component library",
   "license": "MIT",
   "author": "Smbat Antonian",
@@ -59,8 +59,32 @@
         "default": "./dist/data-table-v2.cjs"
       }
     },
+    "./icon-catalog": {
+      "import": {
+        "types": "./dist/icon-catalog.d.ts",
+        "default": "./dist/icon-catalog.js"
+      },
+      "require": {
+        "types": "./dist/icon-catalog.d.cts",
+        "default": "./dist/icon-catalog.cjs"
+      }
+    },
+    "./icons/brands": {
+      "import": {
+        "types": "./dist/icons-brands.d.ts",
+        "default": "./dist/icons-brands.js"
+      },
+      "require": {
+        "types": "./dist/icons-brands.d.cts",
+        "default": "./dist/icons-brands.cjs"
+      }
+    },
     "./styles.css": "./dist/style.css",
-    "./base.css": "./dist/base.css"
+    "./base.css": "./dist/base.css",
+    "./presets/*.css": "./dist/presets/*.css",
+    "./layered/styles.css": "./dist/layered/style.css",
+    "./layered/base.css": "./dist/layered/base.css",
+    "./layered/presets/*.css": "./dist/layered/presets/*.css"
   },
   "files": [
     "dist"
@@ -76,6 +100,7 @@
     "storybook:build": "storybook build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "verify:layers": "node scripts/verify-layers.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "vitest run --config vitest.a11y.config.ts",
@@ -87,8 +112,12 @@
     "tokens:build": "pnpm --filter @sloi/tokens run build",
     "adoption:metrics": "node --experimental-strip-types scripts/adoption-metrics.ts",
     "adoption:metrics:ci": "node --experimental-strip-types scripts/adoption-metrics.ts --out reports/adoption/latest.json --consumers consumers/sloi-pilot consumers/sloi-analytics consumers/sloi-operations",
+    "brands:sync": "node scripts/sync-brand-icons.mjs",
+    "foundations:baseline": "node --experimental-strip-types scripts/foundations-baseline.ts --write",
+    "foundations:baseline:check": "node --experimental-strip-types scripts/foundations-baseline.ts --check",
     "clean": "rm -rf dist",
     "tokens:contrast": "pnpm --filter @sloi/tokens run contrast",
+    "tokens:presets-contrast": "pnpm --filter @sloi/tokens run presets-contrast",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"

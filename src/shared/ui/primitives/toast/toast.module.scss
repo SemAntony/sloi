@@ -7,10 +7,10 @@
   max-height: calc(100vh - 2rem);
   list-style: none;
   display: grid;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   margin: 0;
   padding: 0;
-  z-index: 100;
+  z-index: var(--sloi-z-toast);
   outline: none;
 }
 
@@ -24,17 +24,17 @@
   grid-template-columns: 1fr auto;
   align-items: start;
   gap: 0.35rem 0.55rem;
-  padding: 0.75rem;
+  padding: var(--sloi-space-3);
   user-select: none;
   touch-action: none;
 }
 
 .toastRoot[data-state='open'] {
-  animation: sloi-toast-in 200ms ease;
+  animation: sloi-toast-in var(--sloi-motion-duration-2xl) ease;
 }
 
 .toastRoot[data-state='closed'] {
-  animation: sloi-toast-out 160ms ease;
+  animation: sloi-toast-out var(--sloi-motion-duration-lg) ease;
 }
 
 .toastRoot[data-swipe='move'] {
@@ -46,23 +46,23 @@
 
 .toastRoot[data-swipe='cancel'] {
   transform: translate(0, 0);
-  transition: transform 150ms ease-out;
+  transition: transform var(--sloi-motion-duration-md) ease-out;
 }
 
 .toastRoot[data-swipe='end'][data-swipe-direction='right'] {
-  animation: sloi-toast-swipe-right 160ms ease-out;
+  animation: sloi-toast-swipe-right var(--sloi-motion-duration-lg) ease-out;
 }
 
 .toastRoot[data-swipe='end'][data-swipe-direction='left'] {
-  animation: sloi-toast-swipe-left 160ms ease-out;
+  animation: sloi-toast-swipe-left var(--sloi-motion-duration-lg) ease-out;
 }
 
 .toastRoot[data-swipe='end'][data-swipe-direction='up'] {
-  animation: sloi-toast-swipe-up 160ms ease-out;
+  animation: sloi-toast-swipe-up var(--sloi-motion-duration-lg) ease-out;
 }
 
 .toastRoot[data-swipe='end'][data-swipe-direction='down'] {
-  animation: sloi-toast-swipe-down 160ms ease-out;
+  animation: sloi-toast-swipe-down var(--sloi-motion-duration-lg) ease-out;
 }
 
 .toastTitle {

@@ -17,7 +17,7 @@
 
 .navigationMenuSub {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
 }
 
 .navigationMenuList {
@@ -25,7 +25,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem;
+  padding: var(--sloi-space-1);
   margin: 0;
   border: 1px solid var(--sloi-border-primary);
   border-radius: var(--sloi-radius-md);
@@ -48,7 +48,7 @@
   align-items: center;
   justify-content: center;
   min-height: 2rem;
-  padding: 0.375rem 0.75rem;
+  padding: 0.375rem var(--sloi-space-3);
   border-radius: calc(var(--sloi-radius-sm) - 1px);
   color: var(--sloi-text-primary);
   text-decoration: none;
@@ -79,23 +79,23 @@
 }
 
 .navigationMenuContent[data-motion='from-start'] {
-  animation: sloi-navigation-menu-in-from-left 220ms ease;
+  animation: sloi-navigation-menu-in-from-left var(--sloi-motion-duration-2xl) ease;
 }
 
 .navigationMenuContent[data-motion='from-end'] {
-  animation: sloi-navigation-menu-in-from-right 220ms ease;
+  animation: sloi-navigation-menu-in-from-right var(--sloi-motion-duration-2xl) ease;
 }
 
 .navigationMenuContent[data-motion='to-start'] {
-  animation: sloi-navigation-menu-out-to-left 180ms ease;
+  animation: sloi-navigation-menu-out-to-left var(--sloi-motion-duration-xl) ease;
 }
 
 .navigationMenuContent[data-motion='to-end'] {
-  animation: sloi-navigation-menu-out-to-right 180ms ease;
+  animation: sloi-navigation-menu-out-to-right var(--sloi-motion-duration-xl) ease;
 }
 
 .navigationMenuContent[data-state='open']:not([data-motion]) {
-  animation: sloi-fade-in 140ms ease;
+  animation: sloi-fade-in var(--sloi-motion-duration-md) ease;
 }
 
 .navigationMenuTrigger:focus-visible,
@@ -113,7 +113,7 @@
 
 .triggerChevron {
   color: var(--sloi-text-muted);
-  transition: transform 160ms ease, color 120ms ease;
+  transition: transform var(--sloi-motion-duration-lg) ease, color var(--sloi-motion-duration-sm) ease;
 }
 
 .navigationMenuTrigger[data-state='open'] .triggerChevron {
@@ -138,11 +138,11 @@
 }
 
 .navigationMenuIndicator[data-state='visible'] {
-  animation: sloi-fade-in 140ms ease;
+  animation: sloi-fade-in var(--sloi-motion-duration-md) ease;
 }
 
 .navigationMenuIndicator[data-state='hidden'] {
-  animation: sloi-fade-out 140ms ease;
+  animation: sloi-fade-out var(--sloi-motion-duration-md) ease;
 }
 
 .navigationMenuIndicator::after {
@@ -177,11 +177,11 @@
 }
 
 .navigationMenuViewport[data-state='open'] {
-  animation: sloi-scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sloi-scale-in var(--sloi-motion-duration-xl) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .navigationMenuViewport[data-state='closed'] {
-  animation: sloi-scale-out 150ms ease-in;
+  animation: sloi-scale-out var(--sloi-motion-duration-md) ease-in;
 }
 
 @keyframes sloi-fade-in {

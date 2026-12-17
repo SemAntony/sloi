@@ -35,6 +35,8 @@ import {
   type TableDensity
 } from '../table';
 import { cn } from '../../lib/cn/cn';
+import { getInlineDirectionSign, resolveInlineDirection, type InlineDirection } from '../../lib/direction/resolve-inline-direction';
+import { useRestorePersistedState } from '../../lib/persisted-state/use-restore-persisted-state';
 import styles from './data-table-v2.module.scss';
 
 type SortDirection = 'asc' | 'desc';
@@ -490,16 +492,20 @@ function DataTableInner<T extends object>(
       normalizedMaxColumnWidth
     )
   );
-  const restoredPersistedStateRef = useRef<string | null>(null);
+  // Последние значения, о которых родитель уже знает (ставят обработчики действий пользователя).
+  // Эффект уведомления сравнивает с ними, чтобы сообщить родителю только о нормализации, а не дублировать onChange.
+  const reportedPinnedColumnsRef = useRef(internalPinnedColumns);
+  const reportedColumnSizesRef = useRef(internalColumnSizes);
   const activeResizeRef = useRef<{
     columnId: DataTableColumnId;
     startX: number;
     startWidth: number;
+    direction: InlineDirection;
   } | null>(null);
   const resizePointerMoveListenerRef = useRef<((event: PointerEvent) => void) | null>(null);
   const resizePointerUpListenerRef = useRef<(() => void) | null>(null);
   const virtualViewportRef = useRef<HTMLDivElement | null>(null);
-  const focusedVirtualRowKeyRef = useRef<DataTableSelectionKey | null>(null);
+  const [focusedVirtualRowKey, setFocusedVirtualRowKey] = useState<DataTableSelectionKey | null>(null);
   const [virtualScrollTop, setVirtualScrollTop] = useState(0);
   const [virtualViewportHeight, setVirtualViewportHeight] = useState(DEFAULT_VIRTUAL_VIEWPORT_HEIGHT_PX);
 
@@ -564,6 +570,14 @@ function DataTableInner<T extends object>(
     () => normalizeColumnSizes(activeColumnSizesRaw, allColumnIds, normalizedMinColumnWidth, normalizedMaxColumnWidth),
     [activeColumnSizesRaw, allColumnIds, normalizedMaxColumnWidth, normalizedMinColumnWidth]
   );
+  // Неуправляемое состояние чистится от устаревших id и зажимается в границы прямо в рендере
+  // (вместо setState в эффекте). Родителя об этом уведомляют эффекты ниже.
+  if (!isPinnedColumnsControlled && !arePinnedColumnsEqual(activePinnedColumns, internalPinnedColumns)) {
+    setInternalPinnedColumns(activePinnedColumns);
+  }
+  if (!isColumnSizesControlled && !areColumnSizesEqual(activeColumnSizes, internalColumnSizes)) {
+    setInternalColumnSizes(activeColumnSizes);
+  }
   const columnByIdMap = useMemo(
     () => new Map(columns.map((column) => [column.id, column])),
     [columns]
@@ -684,58 +698,37 @@ function DataTableInner<T extends object>(
     return sortedData.slice(start, start + activePageSize);
   }, [activePageSize, currentPage, isServerMode, showPagination, sortedData]);
 
-  useEffect(() => {
-    if (!persistStateKey || typeof window === 'undefined') {
-      return;
-    }
-
-    if (restoredPersistedStateRef.current === persistStateKey) {
-      return;
-    }
-
-    restoredPersistedStateRef.current = persistStateKey;
-
+  // Восстановление сохранённого состояния: один раз на ключ, во время рендера (useSyncExternalStore внутри
+  // хука делает его безопасным для SSR/гидратации), без эффекта и кадра со значениями по умолчанию.
+  const { restore: persistedRestore, isRestored: isPersistedStateRestored } =
+    useRestorePersistedState(persistStateKey);
+  if (persistedRestore?.raw) {
     try {
-      const rawState = window.localStorage.getItem(persistStateKey);
-      if (!rawState) {
-        return;
-      }
+      const parsedState = JSON.parse(persistedRestore.raw) as DataTablePersistedState;
+      if (parsedState?.version === 'v1') {
+        if (!isSortControlled && parsedState.sort) {
+          setInternalSort(parsedState.sort);
+        }
 
-      const parsedState = JSON.parse(rawState) as DataTablePersistedState;
-      if (parsedState?.version !== 'v1') {
-        return;
-      }
+        if (!isPageControlled && typeof parsedState.page === 'number' && Number.isFinite(parsedState.page)) {
+          setInternalPage(Math.max(1, Math.floor(parsedState.page)));
+        }
 
-      if (!isSortControlled && parsedState.sort) {
-        setInternalSort(parsedState.sort);
-      }
+        if (!isPageSizeControlled && typeof parsedState.pageSize === 'number' && Number.isFinite(parsedState.pageSize)) {
+          setInternalPageSize(Math.max(1, Math.floor(parsedState.pageSize)));
+        }
 
-      if (!isPageControlled && typeof parsedState.page === 'number' && Number.isFinite(parsedState.page)) {
-        setInternalPage(Math.max(1, Math.floor(parsedState.page)));
-      }
-
-      if (!isPageSizeControlled && typeof parsedState.pageSize === 'number' && Number.isFinite(parsedState.pageSize)) {
-        setInternalPageSize(Math.max(1, Math.floor(parsedState.pageSize)));
-      }
-
-      if (!isColumnVisibilityControlled && columnVisibility) {
-        setInternalVisibleColumnIds(normalizeVisibleColumnIds(parsedState.visibleColumnIds));
+        if (!isColumnVisibilityControlled && columnVisibility) {
+          setInternalVisibleColumnIds(normalizeVisibleColumnIds(parsedState.visibleColumnIds));
+        }
       }
     } catch {
       // Ignore malformed persisted state and fall back to default runtime state.
     }
-  }, [
-    columnVisibility,
-    isColumnVisibilityControlled,
-    isPageControlled,
-    isPageSizeControlled,
-    isSortControlled,
-    normalizeVisibleColumnIds,
-    persistStateKey
-  ]);
+  }
 
   useEffect(() => {
-    if (!persistStateKey || typeof window === 'undefined') {
+    if (!persistStateKey || typeof window === 'undefined' || !isPersistedStateRestored) {
       return;
     }
 
@@ -752,7 +745,15 @@ function DataTableInner<T extends object>(
     } catch {
       // Ignore persistence failures (private mode, quota, unavailable storage).
     }
-  }, [activePageSize, activeSort, activeVisibleColumnIds, columnVisibility, currentPage, persistStateKey]);
+  }, [
+    activePageSize,
+    activeSort,
+    activeVisibleColumnIds,
+    columnVisibility,
+    currentPage,
+    isPersistedStateRestored,
+    persistStateKey
+  ]);
 
   const selectionRows = useMemo(() => {
     const rowsForSelection = isServerMode ? data : sortedData;
@@ -810,18 +811,28 @@ function DataTableInner<T extends object>(
   const displayRowIndexByKey = useMemo(() => {
     return new Map(displayRows.map((rowItem, index) => [rowItem.key, index]));
   }, [displayRows]);
+  // Сброс виртуализации (скролл, высота вьюпорта, фокус) при её отключении и очистка фокуса, если строки
+  // уже нет в выдаче: вычисляется во время рендера, без эффекта и лишнего кадра со старыми значениями.
+  if (!shouldVirtualizeRows) {
+    if (virtualScrollTop !== 0) {
+      setVirtualScrollTop(0);
+    }
+    if (virtualViewportHeight !== DEFAULT_VIRTUAL_VIEWPORT_HEIGHT_PX) {
+      setVirtualViewportHeight(DEFAULT_VIRTUAL_VIEWPORT_HEIGHT_PX);
+    }
+    if (focusedVirtualRowKey !== null) {
+      setFocusedVirtualRowKey(null);
+    }
+  } else if (focusedVirtualRowKey !== null && !displayRowIndexByKey.has(focusedVirtualRowKey)) {
+    setFocusedVirtualRowKey(null);
+  }
   const focusedVirtualRowIndex = useMemo(() => {
-    if (!shouldVirtualizeRows) {
+    if (!shouldVirtualizeRows || focusedVirtualRowKey === null) {
       return undefined;
     }
 
-    const focusedKey = focusedVirtualRowKeyRef.current;
-    if (!focusedKey) {
-      return undefined;
-    }
-
-    return displayRowIndexByKey.get(focusedKey);
-  }, [displayRowIndexByKey, shouldVirtualizeRows]);
+    return displayRowIndexByKey.get(focusedVirtualRowKey);
+  }, [displayRowIndexByKey, focusedVirtualRowKey, shouldVirtualizeRows]);
   const virtualWindow = useMemo(() => {
     if (!shouldVirtualizeRows) {
       return null;
@@ -863,7 +874,7 @@ function DataTableInner<T extends object>(
       return;
     }
 
-    focusedVirtualRowKeyRef.current = rowSelectionKey;
+    setFocusedVirtualRowKey(rowSelectionKey);
   };
 
   const selectableDisplayKeys = useMemo(() => {
@@ -999,6 +1010,7 @@ function DataTableInner<T extends object>(
     }
 
     if (!isPinnedColumnsControlled) {
+      reportedPinnedColumnsRef.current = normalizedPinnedColumns;
       setInternalPinnedColumns(normalizedPinnedColumns);
     }
 
@@ -1037,6 +1049,7 @@ function DataTableInner<T extends object>(
     }
 
     if (!isColumnSizesControlled) {
+      reportedColumnSizesRef.current = normalizedSizes;
       setInternalColumnSizes(normalizedSizes);
     }
 
@@ -1068,18 +1081,20 @@ function DataTableInner<T extends object>(
 
   const handleResizeKeyDown = (event: KeyboardEvent<HTMLButtonElement>, columnId: DataTableColumnId) => {
     const regularStep = event.shiftKey ? RESIZE_KEYBOARD_STEP_LARGE_PX : RESIZE_KEYBOARD_STEP_PX;
+    // Ручка стоит у inline-end заголовка: «вперёд по тексту» расширяет колонку (в RTL это стрелка влево).
+    const inlineSign = getInlineDirectionSign(resolveInlineDirection(event.currentTarget));
 
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       event.stopPropagation();
-      resizeColumnByDelta(columnId, -regularStep);
+      resizeColumnByDelta(columnId, -regularStep * inlineSign);
       return;
     }
 
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       event.stopPropagation();
-      resizeColumnByDelta(columnId, regularStep);
+      resizeColumnByDelta(columnId, regularStep * inlineSign);
       return;
     }
 
@@ -1132,7 +1147,8 @@ function DataTableInner<T extends object>(
     activeResizeRef.current = {
       columnId,
       startX: event.clientX,
-      startWidth: getResolvedColumnWidth(columnId)
+      startWidth: getResolvedColumnWidth(columnId),
+      direction: resolveInlineDirection(event.currentTarget)
     };
 
     if (typeof window !== 'undefined') {
@@ -1142,7 +1158,7 @@ function DataTableInner<T extends object>(
           return;
         }
 
-        const delta = nextEvent.clientX - activeResize.startX;
+        const delta = (nextEvent.clientX - activeResize.startX) * getInlineDirectionSign(activeResize.direction);
         const nextWidth = clamp(activeResize.startWidth + delta, normalizedMinColumnWidth, normalizedMaxColumnWidth);
         commitColumnSizes({
           ...activeColumnSizes,
@@ -1175,9 +1191,6 @@ function DataTableInner<T extends object>(
 
   useEffect(() => {
     if (!shouldVirtualizeRows) {
-      setVirtualScrollTop(0);
-      setVirtualViewportHeight(DEFAULT_VIRTUAL_VIEWPORT_HEIGHT_PX);
-      focusedVirtualRowKeyRef.current = null;
       return;
     }
 
@@ -1206,57 +1219,25 @@ function DataTableInner<T extends object>(
     }
   }, [displayRows.length, normalizedVirtualRowHeight, shouldVirtualizeRows]);
 
+  // Уведомление родителя о нормализации неуправляемого состояния (смена columns или границ ширины).
+  // Состояние уже исправлено в рендере, здесь только побочный эффект (колбэк), без setState.
   useEffect(() => {
-    if (!focusedVirtualRowKeyRef.current) {
+    if (isPinnedColumnsControlled || reportedPinnedColumnsRef.current === internalPinnedColumns) {
       return;
     }
 
-    if (displayRowIndexByKey.has(focusedVirtualRowKeyRef.current)) {
-      return;
-    }
-
-    focusedVirtualRowKeyRef.current = null;
-  }, [displayRowIndexByKey]);
-
-  useEffect(() => {
-    if (isPinnedColumnsControlled) {
-      return;
-    }
-
-    const normalized = normalizePinnedColumns(internalPinnedColumns, allColumnIds);
-    if (arePinnedColumnsEqual(normalized, internalPinnedColumns)) {
-      return;
-    }
-
-    setInternalPinnedColumns(normalized);
-    onPinnedColumnsChange?.(normalized);
-  }, [allColumnIds, internalPinnedColumns, isPinnedColumnsControlled, onPinnedColumnsChange]);
+    reportedPinnedColumnsRef.current = internalPinnedColumns;
+    onPinnedColumnsChange?.(internalPinnedColumns);
+  }, [internalPinnedColumns, isPinnedColumnsControlled, onPinnedColumnsChange]);
 
   useEffect(() => {
-    if (isColumnSizesControlled) {
+    if (isColumnSizesControlled || reportedColumnSizesRef.current === internalColumnSizes) {
       return;
     }
 
-    const normalized = normalizeColumnSizes(
-      internalColumnSizes,
-      allColumnIds,
-      normalizedMinColumnWidth,
-      normalizedMaxColumnWidth
-    );
-    if (areColumnSizesEqual(normalized, internalColumnSizes)) {
-      return;
-    }
-
-    setInternalColumnSizes(normalized);
-    onColumnSizesChange?.(normalized);
-  }, [
-    allColumnIds,
-    internalColumnSizes,
-    isColumnSizesControlled,
-    normalizedMaxColumnWidth,
-    normalizedMinColumnWidth,
-    onColumnSizesChange
-  ]);
+    reportedColumnSizesRef.current = internalColumnSizes;
+    onColumnSizesChange?.(internalColumnSizes);
+  }, [internalColumnSizes, isColumnSizesControlled, onColumnSizesChange]);
 
   useEffect(() => {
     return () => {

@@ -16,18 +16,18 @@
 
 .label {
   color: var(--sloi-text-primary);
-  font-size: 0.875rem;
+  font-size: var(--sloi-font-size-200);
 }
 
 .stack {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
 }
 
 .status {
   margin: 0;
   color: var(--sloi-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--sloi-font-size-150);
 }
 
 .customIndicator {

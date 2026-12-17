@@ -10,10 +10,10 @@
   color: var(--sloi-interactive-primary-text);
   cursor: pointer;
   transition:
-    background-color 120ms ease,
-    border-color 120ms ease,
-    box-shadow 120ms ease,
-    opacity 120ms ease;
+    background-color var(--sloi-motion-duration-sm) ease,
+    border-color var(--sloi-motion-duration-sm) ease,
+    box-shadow var(--sloi-motion-duration-sm) ease,
+    opacity var(--sloi-motion-duration-sm) ease;
 }
 
 .checkboxRoot:hover:not([data-disabled]) {
@@ -52,7 +52,7 @@
 
 .checkboxCheckIcon,
 .checkboxIndeterminateIcon {
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
   line-height: 1;
 }
 

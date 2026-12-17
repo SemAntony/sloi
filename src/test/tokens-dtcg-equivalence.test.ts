@@ -71,7 +71,8 @@ describe('tokens: DTCG source и артефакты в src (A2c/A2d)', () => {
       }
     };
     walk(doc, []);
-    expect(leaves.size).toBe(242 + 47 + 61);
+    // palette 242 + foundation 52 (I7: +radius.full, +font.size.150, +z.overlay/modal/toast) + role scales 22 (I6a) + light semantic 61
+    expect(leaves.size).toBe(242 + 52 + 22 + 61);
 
     for (const [tokenPath, token] of leaves) {
       const isAlias = typeof token.$value === 'string' && /^\{.+\}$/.test(token.$value);

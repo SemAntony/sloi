@@ -3,7 +3,14 @@ import type { Preview } from '@storybook/react';
 import '@sloi/tokens/css/styles.css';
 import '@sloi/tokens/css/base.css';
 
+// Every accent and gray preset is loaded; the toolbar picks which one is set on <html> (data-accent / data-gray).
+import.meta.glob('../packages/tokens/src/presets/*.css', { eager: true });
+
 type Theme = 'light' | 'dark';
+
+const ACCENTS = ['amber', 'blue', 'cyan', 'emerald', 'fuchsia', 'green', 'indigo', 'lime', 'orange', 'pink', 'purple', 'red', 'rose', 'sky', 'teal', 'violet', 'yellow'];
+const GRAYS = ['gray', 'neutral', 'slate', 'stone', 'zinc'];
+const DEFAULT_PRESET = 'default';
 
 const THEMES: Theme[] = ['light', 'dark'];
 
@@ -21,10 +28,30 @@ const preview: Preview = {
           { value: 'dark', title: 'Dark', icon: 'moon' }
         ]
       }
+    },
+    accent: {
+      description: 'Акцентный пресет (data-accent на <html>)',
+      toolbar: {
+        title: 'Accent',
+        icon: 'paintbrush',
+        dynamicTitle: true,
+        items: [{ value: DEFAULT_PRESET, title: 'Accent: default (blue)' }, ...ACCENTS.map((name) => ({ value: name, title: name }))]
+      }
+    },
+    gray: {
+      description: 'Нейтральный пресет (data-gray на <html>)',
+      toolbar: {
+        title: 'Gray',
+        icon: 'contrast',
+        dynamicTitle: true,
+        items: [{ value: DEFAULT_PRESET, title: 'Gray: default' }, ...GRAYS.map((name) => ({ value: name, title: name }))]
+      }
     }
   },
   initialGlobals: {
-    theme: 'light'
+    theme: 'light',
+    accent: DEFAULT_PRESET,
+    gray: DEFAULT_PRESET
   },
   parameters: {
     controls: {
@@ -67,6 +94,17 @@ const preview: Preview = {
       useEffect(() => {
         document.documentElement.dataset.theme = theme;
       }, [theme]);
+
+      const accent = ACCENTS.includes(globals.accent as string) ? (globals.accent as string) : undefined;
+      const gray = GRAYS.includes(globals.gray as string) ? (globals.gray as string) : undefined;
+
+      useEffect(() => {
+        const root = document.documentElement;
+        if (accent) root.dataset.accent = accent;
+        else delete root.dataset.accent;
+        if (gray) root.dataset.gray = gray;
+        else delete root.dataset.gray;
+      }, [accent, gray]);
 
       // В docs-режиме превью лежит на светлом фоне Storybook, поэтому даём ему фон и цвет текста темы.
       if (viewMode === 'docs') {

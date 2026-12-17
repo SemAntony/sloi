@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   min-height: 2rem;
   border: 1px solid var(--sloi-border-primary);
   border-radius: var(--sloi-radius-md);
@@ -20,8 +20,8 @@
   background-color: var(--sloi-surface-base);
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
+    border-color var(--sloi-motion-duration-lg) ease,
+    background-color var(--sloi-motion-duration-lg) ease;
 }
 
 .collapsibleTrigger:hover:not([data-disabled]) {
@@ -39,7 +39,7 @@
 
 .collapsibleChevron {
   flex-shrink: 0;
-  transition: transform 160ms ease;
+  transition: transform var(--sloi-motion-duration-lg) ease;
 }
 
 .collapsibleTrigger[data-state='open'] .collapsibleChevron {
@@ -51,11 +51,11 @@
 }
 
 .collapsibleContent[data-state='open'] {
-  animation: sloi-collapsible-down 180ms ease-out;
+  animation: sloi-collapsible-down var(--sloi-motion-duration-xl) ease-out;
 }
 
 .collapsibleContent[data-state='closed'] {
-  animation: sloi-collapsible-up 180ms ease-out;
+  animation: sloi-collapsible-up var(--sloi-motion-duration-xl) ease-out;
 }
 
 @keyframes sloi-collapsible-down {

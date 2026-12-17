@@ -125,6 +125,28 @@ import '@sloi/tokens/css/styles.css';
 
 `Select` работает в двух режимах: неуправляемом (`defaultValue`, без `defaultValue` показывается плейсхолдер) и управляемом (`value` + `onValueChange`). Режим выбирается по наличию `value` и не должен меняться в течение жизни компонента. Чтобы сбросить управляемый `Select` к плейсхолдеру, передайте `value=''`, а не `undefined`: `undefined` вернул бы компонент к внутреннему состоянию.
 
+### Каскадный слой `sloi` (необязательный)
+
+Файлы по умолчанию (`styles.css`, `base.css`, `presets/*.css`) не используют слои. Для приложений, где свои стили или утилиты (например, Tailwind v4) должны перебивать kit простым классом, есть копии тех же правил внутри `@layer sloi`:
+
+```ts
+import '@sloi/ui-kit/layered/styles.css';
+import '@sloi/ui-kit/layered/base.css'; // необязательно
+import '@sloi/ui-kit/layered/presets/accent-violet.css'; // необязательно
+```
+
+Неслоёный CSS всегда сильнее слоёного, поэтому свой класс побеждает без повышения специфичности и без `!important`; `:root { --sloi-space-2: ... }` у потребителя тоже побеждает. Подключайте **только слоёные** варианты (не смешивайте со стандартными), иначе неслоёный файл перебьёт слоёные токены.
+
+Порядок слоёв объявите один раз в начале главной таблицы стилей, до импортов:
+
+```css
+@layer base, sloi, components, utilities;
+```
+
+Kit этот порядок не объявляет. Без строки порядок слоёв зависит от того, какой файл подключён первым, и, например, reset Tailwind (`@layer base`), подключённый после kit, окажется сильнее стилей компонентов. Глобальный reset без слоя (`button { padding: 0 }`) при слоёной сборке сильнее kit, положите его в `@layer base { ... }`.
+
+Требования: Chrome 99, Safari 15.4, Firefox 97 и новее; старые браузеры игнорируют блок целиком. Слой по умолчанию запланирован в 2.0.0 (ROADMAP D50). Проверка каскада в Chromium, Firefox и WebKit: `pnpm build && pnpm verify:layers`.
+
 ### Базовый слой (необязательный)
 
 `styles.css` содержит только стили компонентов и токены, глобальных стилей страницы в нём нет. В приложении без собственных глобальных стилей текст рисуется шрифтом браузера по умолчанию. Если нужны шрифт, цвет и фон страницы из токенов, подключите базовый слой после `styles.css`:
@@ -135,6 +157,22 @@ import '@sloi/ui-kit/base.css'; // или '@sloi/tokens/css/base.css' при р�
 ```
 
 Он задаёт `box-sizing`, `body` (шрифт, размер, цвет, фон из токенов), наследование шрифта у `button/input/select/textarea` и `color-scheme` для светлой и тёмной темы. Все селекторы обёрнуты в `:where()` (нулевая специфичность), поэтому свои глобальные стили перекрывают их без `!important`. Если у приложения уже есть свой reset и шрифты, файл подключать не нужно.
+
+### Пресеты акцента и нейтрального цвета (необязательные)
+
+По умолчанию акцент (основная кнопка, фокус, ссылки-действия) синий, а нейтральные цвета берутся из `slate`. Чтобы сменить их, подключите нужные файлы после `styles.css` и поставьте атрибут:
+
+```ts
+import '@sloi/ui-kit/styles.css';
+import '@sloi/ui-kit/presets/accent-violet.css';
+import '@sloi/ui-kit/presets/gray-stone.css';
+```
+
+```html
+<html data-accent="violet" data-gray="stone"> <!-- или на любом элементе: меняется только его поддерево -->
+```
+
+Доступно 17 акцентов (`amber`, `blue`, `cyan`, `emerald`, `fuchsia`, `green`, `indigo`, `lime`, `orange`, `pink`, `purple`, `red`, `rose`, `sky`, `teal`, `violet`, `yellow`) и 5 нейтральных (`gray`, `neutral`, `slate`, `stone`, `zinc`). Каждый файл небольшой (около 2.4 КБ для акцента и 3.9 КБ для нейтрального), подключайте только те, что используете. Работает вместе с `data-theme="dark"`, в том числе вложенно. Все комбинации проверены на контраст WCAG AA в обеих темах; у части ярких семейств в светлой теме основная кнопка на шаг темнее, чтобы текст на ней оставался читаемым. `data-gray="slate"` не равно теме по умолчанию: оттенок светлых поверхностей чуть другой. Подробности: `docs/governance/color-foundations.md`, раздел 8.
 
 ### Иконки
 
@@ -148,14 +186,31 @@ import { Icon, IconArrowRight } from '@sloi/ui-kit';
 
 Имён без префикса (`ArrowRight`) в пакете нет: в Next.js App Router такой импорт не падает на сборке, а превращается в `undefined` и даёт `Element type is invalid … Check the render method of Icon`. Полный список: `ICON_LIBRARY`.
 
+#### Брендовые иконки (опционально)
+
+Знаки брендов лежат в отдельном подпути и в корень не входят: `@sloi/ui-kit/icons/brands` (клиентский модуль, `Brand*` и `BrandIcon`). Сейчас 11 знаков: Facebook, Instagram, YouTube, TikTok, WhatsApp, X, Telegram, Reddit, Discord, GitHub, Slack.
+
+```tsx
+import { Icon } from '@sloi/ui-kit';
+import { BrandIcon, BrandGitHub } from '@sloi/ui-kit/icons/brands';
+
+<BrandIcon brand='BrandGitHub' />; // currentColor, как обычная иконка
+<BrandIcon brand='BrandSlack' variant='brand' />; // официальные цвета владельца
+<Icon icon={BrandGitHub} />; // то же через Icon
+```
+
+Знаки это товарные знаки их владельцев: перед использованием прочитайте guidelines (ссылка у каждого знака в метаданных), не подразумевайте одобрение. TikTok запрещает перекрашивание, для него используйте `variant='brand'`. Метаданные (`BRAND_CATALOG`: название, цвет, ссылка на guidelines, источник) читаются на сервере из `@sloi/ui-kit/icon-catalog`. Политика и правила добавления знаков: `docs/governance/brand-icons-policy.md`.
+
 ### Next.js App Router (Server Components)
 
 Пакет собирается как клиентский модуль (`'use client'` в начале `dist/index.js`). Компоненты рендерятся на сервере в HTML (SSR) и гидрируются, но:
 
-- Импортировать компоненты можно прямо в Server Component (проверено с `Button` и `Icon icon={IconArrowRight}`).
-- Из Server Component нельзя передавать функции в props: обработчики (`onClick`, `onChange`), `accessor`/`cell` в колонках таблиц, render-props. Такие места выносите в файл с `'use client'`.
-- Не-компонентные экспорты (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки.
+- Импортировать компоненты можно прямо в Server Component (проверено: `Button`, `Card`, `Badge`, `Field` + `Input`, `Select`, `Icon icon={IconArrowRight}`, `DataTableV2` со строковым `accessor`).
+- Из Server Component нельзя передавать функции в props: обработчики (`onClick`, `onChange`), `cell` и функциональный `accessor` в колонках таблиц, render-props. Такие места выносите в файл с `'use client'`.
+- Не-компонентные экспорты корня (`ICON_LIBRARY` и т.п.) в серверном коде читать нельзя: на сервере это клиентские ссылки, и чтение молча даёт пустой результат (`Object.keys` возвращает `[]`), без ошибки. Каталог иконок для сервера: `import { ICON_CATALOG, getIconCatalogEntry } from '@sloi/ui-kit/icon-catalog'` (имена, категории, признак `mirrorInRtl`).
 - Статичные компоненты тоже попадают в клиентский бандл: «серверных» компонентов без JS пока нет.
+
+Подробности, тексты ошибок и решение по сборке: `docs/adoption/server-components.md`.
 
 ## Migration Notes: DataTable V2 Pinning
 

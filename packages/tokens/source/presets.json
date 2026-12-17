@@ -1,0 +1,109 @@
+{
+  "$comment": "I6b: per-family light-theme adjustments for accent presets. The default step 7 (primary), 7 (focus ring) and 8 (ghost text) do not reach WCAG AA for these families with the default light text on primary. Values were found by pnpm tokens:presets-contrast (smallest shift that makes all required pairs pass for every gray preset); dark theme needs none. Only tokens that depend on the accent scale only may be listed here, never tokens that also depend on gray.",
+  "accent": {
+    "amber": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-focus-ring": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-ghost-text": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-secondary-text-hover": "var(--sloi-scale-accent-9)"
+      }
+    },
+    "cyan": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "emerald": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "fuchsia": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "green": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-interactive-ghost-text": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-secondary-text-hover": "var(--sloi-scale-accent-9)"
+      }
+    },
+    "lime": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-focus-ring": "var(--sloi-scale-accent-8)"
+      }
+    },
+    "orange": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-interactive-ghost-text": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-secondary-text-hover": "var(--sloi-scale-accent-9)"
+      }
+    },
+    "pink": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "red": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "rose": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-interactive-ghost-text": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-secondary-text-hover": "var(--sloi-scale-accent-9)"
+      }
+    },
+    "sky": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "teal": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)"
+      }
+    },
+    "yellow": {
+      "light": {
+        "--sloi-interactive-primary-bg": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-primary-bg-hover": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-primary-bg-active": "var(--sloi-scale-accent-10)",
+        "--sloi-focus-ring": "var(--sloi-scale-accent-8)",
+        "--sloi-interactive-ghost-text": "var(--sloi-scale-accent-9)",
+        "--sloi-interactive-secondary-text-hover": "var(--sloi-scale-accent-9)"
+      }
+    }
+  }
+}

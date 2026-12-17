@@ -23,7 +23,7 @@
 .shapeCircle {
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
 }
 
 .animated {

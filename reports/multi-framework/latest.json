@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-22T16:03:23.485Z",
+  "generatedAt": "2026-12-17T05:28:35.127Z",
   "passed": true,
   "checks": {
     "bundle": {
@@ -9,56 +9,98 @@
         {
           "id": "react-esm",
           "relativePath": "dist/index.js",
-          "sizeBytes": 81499,
+          "sizeBytes": 82301,
           "maxBytes": 100000,
           "passed": true
         },
         {
           "id": "react-cjs",
           "relativePath": "dist/index.cjs",
-          "sizeBytes": 75072,
+          "sizeBytes": 76977,
           "maxBytes": 92000,
           "passed": true
         },
         {
           "id": "date-picker-esm",
           "relativePath": "dist/date-picker.js",
-          "sizeBytes": 3649,
+          "sizeBytes": 3684,
           "maxBytes": 5000,
           "passed": true
         },
         {
           "id": "date-picker-cjs",
           "relativePath": "dist/date-picker.cjs",
-          "sizeBytes": 2781,
+          "sizeBytes": 2812,
           "maxBytes": 4000,
           "passed": true
         },
         {
           "id": "data-table-v2-esm",
           "relativePath": "dist/data-table-v2.js",
-          "sizeBytes": 48105,
+          "sizeBytes": 46091,
           "maxBytes": 60000,
           "passed": true
         },
         {
           "id": "data-table-v2-cjs",
           "relativePath": "dist/data-table-v2.cjs",
-          "sizeBytes": 40023,
+          "sizeBytes": 37885,
           "maxBytes": 50000,
+          "passed": true
+        },
+        {
+          "id": "icon-catalog-esm",
+          "relativePath": "dist/icon-catalog.js",
+          "sizeBytes": 3397,
+          "maxBytes": 5000,
+          "passed": true
+        },
+        {
+          "id": "icon-catalog-cjs",
+          "relativePath": "dist/icon-catalog.cjs",
+          "sizeBytes": 3407,
+          "maxBytes": 5000,
+          "passed": true
+        },
+        {
+          "id": "icons-brands-esm",
+          "relativePath": "dist/icons-brands.js",
+          "sizeBytes": 12357,
+          "maxBytes": 16000,
+          "passed": true
+        },
+        {
+          "id": "icons-brands-cjs",
+          "relativePath": "dist/icons-brands.cjs",
+          "sizeBytes": 11753,
+          "maxBytes": 15000,
+          "passed": true
+        },
+        {
+          "id": "presets-accent-file",
+          "relativePath": "dist/presets",
+          "sizeBytes": 2404,
+          "maxBytes": 3000,
+          "passed": true
+        },
+        {
+          "id": "presets-gray-file",
+          "relativePath": "dist/presets",
+          "sizeBytes": 3922,
+          "maxBytes": 4800,
           "passed": true
         },
         {
           "id": "ui-styles",
           "relativePath": "dist/style.css",
-          "sizeBytes": 118577,
+          "sizeBytes": 125448,
           "maxBytes": 130000,
           "passed": true
         }
       ],
       "headlessSourceTotal": {
         "relativePath": "packages/headless-core/src",
-        "sizeBytes": 13196,
+        "sizeBytes": 13861,
         "maxBytes": 25000,
         "passed": true
       }

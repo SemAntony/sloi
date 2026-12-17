@@ -115,3 +115,50 @@ export const SemanticAndPalette: Story = {
     </div>
   )
 };
+
+const accentPresets = [
+  'amber', 'blue', 'cyan', 'emerald', 'fuchsia', 'green', 'indigo', 'lime', 'orange',
+  'pink', 'purple', 'red', 'rose', 'sky', 'teal', 'violet', 'yellow'
+] as const;
+const grayPresets = ['gray', 'neutral', 'slate', 'stone', 'zinc'] as const;
+
+// The attribute is set on a wrapper, not on <html>: presets work on any subtree.
+export const AccentAndGrayPresets: Story = {
+  parameters: {
+    layout: 'fullscreen'
+  },
+  render: () => (
+    <div className={styles.layout}>
+      <section className={styles.section}>
+        <h2 className={styles.title}>Accent presets (data-accent)</h2>
+        <p className={styles.hint}>
+          Каждая плитка сама задаёт data-accent. Кнопка и рамка фокуса берут цвета из семантических токенов, поэтому
+          пресет меняет их без правок компонентов. Все 17 семейств проходят контраст AA в обеих темах.
+        </p>
+        <div className={styles.tokenGrid}>
+          {accentPresets.map((name) => (
+            <article key={name} className={styles.presetCard} data-accent={name}>
+              <button type="button" className={styles.presetButton}>
+                {name}
+              </button>
+              <code className={styles.tokenName}>{`data-accent="${name}"`}</code>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className={styles.section}>
+        <h2 className={styles.title}>Gray presets (data-gray)</h2>
+        <p className={styles.hint}>Поверхности, текст и границы берут оттенок выбранного нейтрального семейства.</p>
+        <div className={styles.tokenGrid}>
+          {grayPresets.map((name) => (
+            <article key={name} className={styles.grayCard} data-gray={name}>
+              <strong>{name}</strong>
+              <span className={styles.grayMeta}>Secondary text on a surface</span>
+              <code className={styles.tokenName}>{`data-gray="${name}"`}</code>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+};

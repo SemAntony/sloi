@@ -15,11 +15,13 @@
   --sloi-radius-sm: 0.5rem;
   --sloi-radius-md: 0.75rem;
   --sloi-radius-lg: 1rem;
+  --sloi-radius-full: 999px;
   --sloi-size-control-sm: 2rem;
   --sloi-size-control-md: 2.5rem;
   --sloi-size-control-lg: 3rem;
   --sloi-font-family-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --sloi-font-size-100: 0.75rem;
+  --sloi-font-size-150: 0.8125rem;
   --sloi-font-size-200: 0.875rem;
   --sloi-font-size-300: 1rem;
   --sloi-font-size-400: 1.125rem;
@@ -49,4 +51,7 @@
   --sloi-motion-easing-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
   --sloi-motion-easing-enter: ease-out;
   --sloi-motion-easing-exit: ease-in;
+  --sloi-z-overlay: 50;
+  --sloi-z-modal: 51;
+  --sloi-z-toast: 100;
 }

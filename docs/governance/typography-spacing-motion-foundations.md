@@ -24,15 +24,17 @@
    - `heading`: `sloi-text-heading-{lg|md|sm}`;
    - `body`: `sloi-text-body-{lg|md|sm}`;
    - `caption`: `sloi-text-caption`.
-3. Контролы (button/input/select) используют label pair: `--sloi-font-size-label` + `--sloi-font-line-label`.
-4. Цвет текста задается semantic tokens (`--sloi-text-primary|secondary|muted`), не raw color.
+3. Малый текст 13px это `--sloi-font-size-150`; остальные размеры берутся из шкалы `--sloi-font-size-{100..800}`, raw `rem` в `font-size` не пишем.
+4. Контролы (button/input/select) используют label pair: `--sloi-font-size-label` + `--sloi-font-line-label`.
+5. Цвет текста задается semantic tokens (`--sloi-text-primary|secondary|muted`), не raw color.
 
 ## 4) Spacing and layout contract
 
 1. Margin/padding/gap строятся на `--sloi-space-*` scale.
 2. Высота контролов берется из `--sloi-size-control-{sm|md|lg}`.
-3. Радиусы берутся из `--sloi-radius-{sm|md|lg}`.
-4. В новых компонентах избегаем ad-hoc spacing значений вне scale, если это не визуальная необходимость.
+3. Радиусы берутся из `--sloi-radius-{sm|md|lg}`; pill/круглая форма это `--sloi-radius-full` (не raw `999px`).
+4. Слои (z-index) берутся из `--sloi-z-{overlay|modal|toast}`: `overlay` (50) для плавающих слоёв и подложки диалога, `modal` (51) для содержимого диалога, `toast` (100) для уведомлений. Локальный порядок внутри компонента (sticky-колонки, шапка таблицы) остаётся raw-значением 1-10 и в шкалу не входит.
+5. В новых компонентах избегаем ad-hoc spacing значений вне scale, если это не визуальная необходимость.
 
 ## 5) Motion contract
 

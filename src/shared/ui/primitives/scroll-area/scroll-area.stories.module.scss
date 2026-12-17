@@ -23,16 +23,16 @@
 
 .canvas {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
   min-width: 44rem;
-  padding: 0.9rem 1rem;
+  padding: 0.9rem var(--sloi-space-4);
 }
 
 .canvasHeader {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--sloi-space-3);
 }
 
 .title {
@@ -42,14 +42,14 @@
 }
 
 .hint {
-  font-size: 0.75rem;
+  font-size: var(--sloi-font-size-100);
   color: var(--sloi-text-secondary);
 }
 
 .tagRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   min-width: 40rem;
 }
 
@@ -58,7 +58,7 @@
   align-items: center;
   min-height: 1.6rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--sloi-radius-full);
   border: 1px solid var(--sloi-border-primary);
   background-color: color-mix(in srgb, var(--sloi-surface-elevated) 65%, transparent);
   color: var(--sloi-text-secondary);
@@ -67,7 +67,7 @@
 }
 
 .listContent {
-  padding: 0.9rem 1rem;
+  padding: 0.9rem var(--sloi-space-4);
   display: grid;
   gap: 0.45rem;
 }
@@ -87,7 +87,7 @@
 .gridContent {
   display: grid;
   grid-template-columns: repeat(8, minmax(5rem, 1fr));
-  gap: 0.5rem;
+  gap: var(--sloi-space-2);
   min-width: 46rem;
   min-height: 16rem;
   padding: 0.9rem;
