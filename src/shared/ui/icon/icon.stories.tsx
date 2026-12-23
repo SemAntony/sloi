@@ -34,29 +34,51 @@ const categoryLabelMap = {
   communication: 'Communication'
 } as const;
 
+type Category = (typeof ICON_LIBRARY_CATEGORIES)[number];
+
+const renderCategory = (category: Category) => (
+  <section key={category} className={styles.catalogSection}>
+    <h3 className={styles.catalogTitle}>
+      {categoryLabelMap[category]} ({ICON_LIBRARY[category].length})
+    </h3>
+    <div className={styles.catalogGrid}>
+      {ICON_LIBRARY[category].map((entry) => (
+        <div key={entry.name} className={styles.catalogItem}>
+          <Icon icon={entry.icon} />
+          <code>{entry.name}</code>
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
+const categoryStory = (category: Category): Story => ({
+  name: categoryLabelMap[category],
+  tags: ['!autodocs'],
+  parameters: { layout: 'padded' },
+  render: () => <div className={styles.catalogLayout}>{renderCategory(category)}</div>
+});
+
 export const Catalog: Story = {
+  parameters: { layout: 'padded' },
   render: () => (
     <div className={styles.catalogLayout}>
       <p className={styles.catalogMeta}>
         Curated set: {ICON_LIBRARY_COUNT} icons.
       </p>
-
-      {ICON_LIBRARY_CATEGORIES.map((category) => (
-        <section key={category} className={styles.catalogSection}>
-          <h3 className={styles.catalogTitle}>{categoryLabelMap[category]}</h3>
-          <div className={styles.catalogGrid}>
-            {ICON_LIBRARY[category].map((entry) => (
-              <div key={entry.name} className={styles.catalogItem}>
-                <Icon icon={entry.icon} />
-                <code>{entry.name}</code>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+      {ICON_LIBRARY_CATEGORIES.map(renderCategory)}
     </div>
   )
 };
+
+export const Actions = categoryStory('actions');
+export const Navigation = categoryStory('navigation');
+export const Status = categoryStory('status');
+export const DataAndLayout = categoryStory('data');
+export const SystemAndSecurity = categoryStory('system');
+export const Forms = categoryStory('forms');
+export const Files = categoryStory('files');
+export const Communication = categoryStory('communication');
 
 export const Sizes: Story = {
   render: () => (
