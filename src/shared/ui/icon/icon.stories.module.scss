@@ -6,7 +6,7 @@
 }
 
 .catalogLayout {
-  width: min(64rem, 100%);
+  width: 100%;
   display: grid;
   gap: var(--sloi-space-4);
 }
@@ -28,12 +28,13 @@
 }
 
 .catalogGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--sloi-space-2);
 }
 
 .catalogItem {
+  flex: 0 0 13rem;
   display: inline-flex;
   align-items: center;
   gap: var(--sloi-space-2);
