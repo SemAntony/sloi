@@ -3,7 +3,7 @@ import { create } from 'storybook/theming/create';
 
 addons.setConfig({
   theme: create({
-    base: 'light',
+    base: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
     brandTitle: 'Sloi UI',
     brandImage: './logo.png',
     brandUrl: 'https://github.com/SemAntony/sloi',
