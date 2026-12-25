@@ -100,6 +100,7 @@
     "storybook:build": "storybook build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "docs:check": "node scripts/verify-docs.mjs --check",
     "verify:layers": "node scripts/verify-layers.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
