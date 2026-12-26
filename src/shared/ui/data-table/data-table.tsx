@@ -40,88 +40,342 @@ type SortAccessor<T> = keyof T | ((row: T) => SortValue);
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+/**
+ * Current sorting of a {@link DataTable}.
+ *
+ * ### Props
+ * - `columnId` - Id of the sorted column.
+ * - `direction` - `'asc'` or `'desc'`.
+ */
 export type DataTableSortState = {
+  /**
+   * Id of the sorted column.
+   */
   columnId: string;
+  /**
+   * `'asc'` or `'desc'`.
+   */
   direction: SortDirection;
 };
 
+/** Key of a selected row, the stringified `rowKey`. */
 export type DataTableSelectionKey = string;
+/** Id of a {@link DataTableColumn}. */
 export type DataTableColumnId = string;
 
+/**
+ * Column visibility settings of a {@link DataTable}.
+ *
+ * ### Props
+ * - `visibleColumnIds` - Visible column ids when controlled.
+ * - `defaultVisibleColumnIds` - Initially visible column ids. Defaults to all.
+ * - `onVisibleColumnIdsChange` - Called with the new visible ids.
+ * - `nonHideableColumnIds` - Columns the user cannot hide.
+ */
 export type DataTableColumnVisibility = {
+  /**
+   * Visible column ids when controlled.
+   */
   visibleColumnIds?: DataTableColumnId[];
+  /**
+   * Initially visible column ids. Defaults to all.
+   */
   defaultVisibleColumnIds?: DataTableColumnId[];
+  /**
+   * Called with the new visible ids.
+   */
   onVisibleColumnIdsChange?: (ids: DataTableColumnId[]) => void;
+  /**
+   * Columns the user cannot hide.
+   */
   nonHideableColumnIds?: DataTableColumnId[];
 };
 
+/**
+ * Selection state passed to `renderBulkActions`.
+ *
+ * ### Props
+ * - `selectedKeys` - Keys of the selected rows.
+ * - `selectedRows` - The selected rows.
+ * - `selectedCount` - Number of selected rows.
+ * - `clearSelection` - Clears the selection.
+ */
 export type DataTableRowSelectionContext<T> = {
+  /**
+   * Keys of the selected rows.
+   */
   selectedKeys: DataTableSelectionKey[];
+  /**
+   * The selected rows.
+   */
   selectedRows: T[];
+  /**
+   * Number of selected rows.
+   */
   selectedCount: number;
+  /**
+   * Clears the selection.
+   */
   clearSelection: () => void;
 };
 
+/**
+ * Row selection settings of a {@link DataTable}.
+ *
+ * ### Props
+ * - `selectedKeys` - Selected keys when controlled.
+ * - `defaultSelectedKeys` - Initially selected keys.
+ * - `onSelectedKeysChange` - Called with the new keys and their rows.
+ * - `getRowDisabled` - Returns `true` for rows that cannot be selected.
+ * - `showSelectAll` - Shows the select-all checkbox for the current page.
+ * - `renderBulkActions` - Renders actions for the selected rows.
+ */
 export interface DataTableRowSelection<T> {
+  /**
+   * Selected keys when controlled.
+   */
   selectedKeys?: Array<string | number>;
+  /**
+   * Initially selected keys.
+   */
   defaultSelectedKeys?: Array<string | number>;
+  /**
+   * Called with the new keys and their rows.
+   */
   onSelectedKeysChange?: (selectedKeys: DataTableSelectionKey[], selectedRows: T[]) => void;
+  /**
+   * Returns `true` for rows that cannot be selected.
+   */
   getRowDisabled?: (row: T, index: number) => boolean;
+  /**
+   * Shows the select-all checkbox for the current page.
+   * @default true
+   */
   showSelectAll?: boolean;
+  /**
+   * Renders actions for the selected rows.
+   */
   renderBulkActions?: (context: DataTableRowSelectionContext<T>) => ReactNode;
 }
 
+/**
+ * One column of a {@link DataTable}.
+ *
+ * ### Props
+ * - `id` - Unique id of the column.
+ * - `header` - Header content.
+ * - `accessor` - Property name or function that gives the cell content.
+ * - `cell` - Custom cell renderer; takes priority over `accessor`.
+ * - `sortable` - Lets the user sort by this column.
+ * - `sortAccessor` - Value used for sorting. Set it when the cell content is not plain text or a number.
+ * - `align` - Alignment of the header and cells.
+ * - `width` - Width of the column.
+ */
 export interface DataTableColumn<T> {
+  /**
+   * Unique id of the column.
+   */
   id: string;
+  /**
+   * Header content.
+   */
   header: ReactNode;
+  /**
+   * Property name or function that gives the cell content.
+   */
   accessor?: keyof T | ((row: T) => ReactNode);
+  /**
+   * Custom cell renderer; takes priority over `accessor`.
+   */
   cell?: (row: T) => ReactNode;
+  /**
+   * Lets the user sort by this column.
+   * @default false
+   */
   sortable?: boolean;
+  /**
+   * Value used for sorting. Set it when the cell content is not plain text or a number.
+   */
   sortAccessor?: SortAccessor<T>;
+  /**
+   * Alignment of the header and cells.
+   */
   align?: TableAlign;
+  /**
+   * Width of the column.
+   */
   width?: number | string;
 }
 
 interface DataTableCommonProps<T extends object>
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /**
+   * Rows. In server mode, the rows of the current page.
+   */
   data: T[];
+  /**
+   * Column definitions.
+   */
   columns: DataTableColumn<T>[];
+  /**
+   * Property name or function that gives a unique key of a row.
+   */
   rowKey: keyof T | ((row: T, index: number) => string | number);
+  /**
+   * Shows a loading row instead of data.
+   * @default false
+   */
   loading?: boolean;
+  /**
+   * Shown when there are no rows.
+   * @default 'No results found.'
+   */
   emptyMessage?: ReactNode;
+  /**
+   * Alternating row background.
+   * @default false
+   */
   striped?: boolean;
+  /**
+   * Sticky header.
+   * @default false
+   */
   stickyHeader?: boolean;
+  /**
+   * Row height.
+   * @default 'comfortable'
+   */
   density?: TableDensity;
+  /**
+   * Current page, from 1, when controlled.
+   */
   page?: number;
+  /**
+   * Initial page.
+   * @default 1
+   */
   defaultPage?: number;
+  /**
+   * Called with the new page.
+   */
   onPageChange?: (page: number) => void;
+  /**
+   * Rows per page when controlled.
+   */
   pageSize?: number;
+  /**
+   * Initial page size.
+   * @default 10
+   */
   defaultPageSize?: number;
+  /**
+   * Called with the new page size.
+   */
   onPageSizeChange?: (pageSize: number) => void;
+  /**
+   * Choices of the page size select.
+   * @default [10, 20, 50]
+   */
   pageSizeOptions?: number[];
+  /**
+   * Shows pagination. Without it client mode renders all rows.
+   * @default true
+   */
   showPagination?: boolean;
+  /**
+   * Shows the page size select.
+   * @default true
+   */
   showPageSizeSelector?: boolean;
-  /** Accessible name of the pagination <nav>; make it unique when several tables share a page. */
+  /**
+   * Accessible name of the pagination `<nav>`; make it unique when a page has several tables.
+   */
   paginationLabel?: string;
+  /**
+   * Sorting when controlled.
+   */
   sort?: DataTableSortState;
+  /**
+   * Initial sorting.
+   */
   defaultSort?: DataTableSortState;
+  /**
+   * Called with the new sorting, or `undefined` when it is removed.
+   */
   onSortChange?: (sort: DataTableSortState | undefined) => void;
+  /**
+   * Makes rows clickable. Stop propagation in interactive cells.
+   */
   onRowClick?: (row: T, index: number) => void;
+  /**
+   * Enables row checkboxes and bulk actions.
+   */
   rowSelection?: DataTableRowSelection<T>;
+  /**
+   * Enables the "Columns" menu.
+   */
   columnVisibility?: DataTableColumnVisibility;
+  /**
+   * `localStorage` key for sort, page, page size and visible columns.
+   */
   persistStateKey?: string;
 }
 
 type DataTableClientModeProps = {
+  /**
+   * `'client'` (default): the table sorts and paginates `data` itself.
+   */
   processingMode?: 'client';
+  /**
+   * Total number of rows; required in server mode.
+   */
   totalItems?: number;
 };
 
 type DataTableServerModeProps = {
+  /**
+   * `'server'`: the caller sorts and paginates.
+   */
   processingMode: 'server';
+  /**
+   * Total number of rows; required in server mode.
+   */
   totalItems: number;
 };
 
+/**
+ * Props of {@link DataTable}.
+ *
+ * ### Props
+ * - `data` - Rows. In server mode, the rows of the current page.
+ * - `columns` - Column definitions.
+ * - `rowKey` - Property name or function that gives a unique key of a row.
+ * - `loading` - Shows a loading row instead of data.
+ * - `emptyMessage` - Shown when there are no rows.
+ * - `striped` - Alternating row background.
+ * - `stickyHeader` - Sticky header.
+ * - `density` - Row height.
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Rows per page when controlled.
+ * - `defaultPageSize` - Initial page size.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPagination` - Shows pagination. Without it client mode renders all rows.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `paginationLabel` - Accessible name of the pagination `<nav>`; make it unique when a page has several tables.
+ * - `sort` - Sorting when controlled.
+ * - `defaultSort` - Initial sorting.
+ * - `onSortChange` - Called with the new sorting, or `undefined` when it is removed.
+ * - `onRowClick` - Makes rows clickable. Stop propagation in interactive cells.
+ * - `rowSelection` - Enables row checkboxes and bulk actions.
+ * - `columnVisibility` - Enables the "Columns" menu.
+ * - `persistStateKey` - `localStorage` key for sort, page, page size and visible columns.
+ * - `processingMode` - `'client'` (default) or `'server'`
+ * - `totalItems` - Total rows, required in server mode
+ * - Other `<div>` attributes
+ */
 export type DataTableProps<T extends object> = DataTableCommonProps<T> &
   (DataTableClientModeProps | DataTableServerModeProps);
 
@@ -371,8 +625,8 @@ function DataTableInner<T extends object>(
     return sortedData.slice(start, start + activePageSize);
   }, [activePageSize, currentPage, isServerMode, showPagination, sortedData]);
 
-  // Восстановление сохранённого состояния: один раз на ключ, во время рендера (useSyncExternalStore внутри
-  // хука делает его безопасным для SSR/гидратации), без эффекта и кадра со значениями по умолчанию.
+  // Restores persisted state once per key, during render; `useSyncExternalStore` inside the hook
+  // makes it safe for SSR and hydration and avoids a frame with default values.
   const { restore: persistedRestore, isRestored: isPersistedStateRestored } =
     useRestorePersistedState(persistStateKey);
   if (persistedRestore?.raw) {
@@ -796,4 +1050,59 @@ type DataTableComponent = <T extends object>(
 const DataTableBase = forwardRef(DataTableInner);
 DataTableBase.displayName = 'DataTable';
 
+/**
+ * `DataTable` renders rows from column definitions with sorting, pagination and selection.
+ *
+ * ## Features
+ * - Client or server processing
+ * - Sorting by header click: ascending, descending, none
+ * - Row selection with bulk actions, column visibility, state persistence
+ *
+ * ## Examples
+ * ```tsx
+ * <DataTable
+ *   data={users}
+ *   rowKey='id'
+ *   columns={[
+ *     { id: 'name', header: 'Name', accessor: 'name', sortable: true },
+ *     { id: 'age', header: 'Age', accessor: 'age', align: 'right' }
+ *   ]}
+ * />
+ * ```
+ *
+ * ### Props
+ * - `data` - Rows. In server mode, the rows of the current page.
+ * - `columns` - Column definitions.
+ * - `rowKey` - Property name or function that gives a unique key of a row.
+ * - `loading` - Shows a loading row instead of data.
+ * - `emptyMessage` - Shown when there are no rows.
+ * - `striped` - Alternating row background.
+ * - `stickyHeader` - Sticky header.
+ * - `density` - Row height.
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Rows per page when controlled.
+ * - `defaultPageSize` - Initial page size.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPagination` - Shows pagination. Without it client mode renders all rows.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `paginationLabel` - Accessible name of the pagination `<nav>`; make it unique when a page has several tables.
+ * - `sort` - Sorting when controlled.
+ * - `defaultSort` - Initial sorting.
+ * - `onSortChange` - Called with the new sorting, or `undefined` when it is removed.
+ * - `onRowClick` - Makes rows clickable. Stop propagation in interactive cells.
+ * - `rowSelection` - Enables row checkboxes and bulk actions.
+ * - `columnVisibility` - Enables the "Columns" menu.
+ * - `persistStateKey` - `localStorage` key for sort, page, page size and visible columns.
+ * - `processingMode` - `'client'` (default) or `'server'`
+ * - `totalItems` - Total rows, required in server mode
+ * - Other `<div>` attributes
+ *
+ * ### Returns
+ * - A `<div>` with the table and pagination; `ref` points to the `<div>`
+ *
+ * Known limitations: selection keeps only keys found in `data`, so in server mode it is lost between pages. With `onRowClick`, Enter and Space on a control inside a row trigger the row instead of the control.
+ */
 export const DataTable = DataTableBase as DataTableComponent;
