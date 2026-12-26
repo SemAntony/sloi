@@ -19,24 +19,83 @@ const sizeClassMap: Record<ButtonSize, string> = {
     lg: styles.sizeLg
 };
 
+/**
+ * Props of {@link Button}. Native `<button>` attributes are also accepted.
+ */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    /**
+     * Visual style: `'primary'`, `'secondary'`, `'ghost'` or `'danger'`.
+     * @default 'primary'
+     */
     variant?: ButtonVariant;
+    /**
+     * Control size: `'sm'`, `'md'` or `'lg'`.
+     * @default 'md'
+     */
     size?: ButtonSize;
+    /**
+     * Stretches the button to the width of its container.
+     * @default false
+     */
     fullWidth?: boolean;
+    /**
+     * Applies the button styles and behavior to the single child element, such as a link, instead of rendering a `<button>`.
+     * @default false
+     */
     asChild?: boolean;
+    /**
+     * Square layout for a button that shows only an icon. Give it an `aria-label`.
+     * @default false
+     */
     iconOnly?: boolean;
-    /** Декоративная иконка перед текстом (`aria-hidden`). Смысловую иконку передавайте в `children`. */
+    /**
+     * Decorative icon before the content (`aria-hidden`). Pass a meaningful icon as `children` instead.
+     */
     startIcon?: ReactNode;
-    /** Декоративная иконка после текста (`aria-hidden`). */
+    /**
+     * Decorative icon after the content (`aria-hidden`).
+     */
     endIcon?: ReactNode;
     /**
-     * Состояние загрузки: `aria-busy`, спиннер и блокировка кликов. Кнопка остаётся
-     * фокусируемой (`aria-disabled`, не `disabled`), чтобы фокус не терялся.
-     * При `iconOnly` содержимое скрыто, имя кнопки должно приходить из `aria-label`.
+     * Shows a spinner, sets `aria-busy` and `aria-disabled` and ignores clicks. The button stays focusable.
+     * With `iconOnly` the content is hidden, so the name must come from `aria-label`.
+     * @default false
      */
     loading?: boolean;
 }
 
+/**
+ * `Button` triggers an action. Use `asChild` with a link for navigation.
+ *
+ * ## Features
+ * - Four variants and three sizes
+ * - Loading state that blocks clicks and keeps focus
+ * - Decorative start and end icons, icon-only and full-width layouts
+ * - Polymorphic rendering through `asChild`
+ *
+ * ## Examples
+ * ```tsx
+ * <Button variant='secondary' loading={isSaving} onClick={save}>
+ *   Save
+ * </Button>
+ * <Button asChild>
+ *   <a href='/docs'>Documentation</a>
+ * </Button>
+ * ```
+ *
+ * ### Props
+ * - `variant` - Visual style (`'primary' | 'secondary' | 'ghost' | 'danger'`, defaults to `'primary'`)
+ * - `size` - Control size (`'sm' | 'md' | 'lg'`, defaults to `'md'`)
+ * - `loading` - Busy state (`boolean`, defaults to `false`)
+ * - `startIcon`, `endIcon` - Decorative icons (`ReactNode`)
+ * - `iconOnly`, `fullWidth` - Layout flags (`boolean`, default to `false`)
+ * - `asChild` - Style the child element instead (`boolean`, defaults to `false`)
+ * - `type` - Native button type (defaults to `'button'`, so it does not submit a form)
+ * - `onClick` - Click handler, not called while loading
+ *
+ * ### Returns
+ * - A `<button>`, or the child element with `asChild`; `ref` points to it
+ */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ({
          variant = 'primary',
