@@ -45,122 +45,506 @@ type SortAccessor<T> = keyof T | ((row: T) => SortValue);
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+/**
+ * Current sorting of a {@link DataTableV2}.
+ *
+ * ### Props
+ * - `columnId` - Id of the sorted column.
+ * - `direction` - `'asc'` or `'desc'`.
+ */
 export type DataTableSortState = {
+  /**
+   * Id of the sorted column.
+   */
   columnId: string;
+  /**
+   * `'asc'` or `'desc'`.
+   */
   direction: SortDirection;
 };
 
+/** Key of a selected row, the stringified `rowKey`. */
 export type DataTableSelectionKey = string;
+/** Id of a table column. */
 export type DataTableColumnId = string;
 
+/**
+ * Column visibility settings of a {@link DataTableV2}.
+ *
+ * ### Props
+ * - `visibleColumnIds` - Visible column ids when controlled.
+ * - `defaultVisibleColumnIds` - Initially visible column ids. Defaults to all.
+ * - `onVisibleColumnIdsChange` - Called with the new visible ids.
+ * - `nonHideableColumnIds` - Columns the user cannot hide.
+ */
 export type DataTableColumnVisibility = {
+  /**
+   * Visible column ids when controlled.
+   */
   visibleColumnIds?: DataTableColumnId[];
+  /**
+   * Initially visible column ids. Defaults to all.
+   */
   defaultVisibleColumnIds?: DataTableColumnId[];
+  /**
+   * Called with the new visible ids.
+   */
   onVisibleColumnIdsChange?: (ids: DataTableColumnId[]) => void;
+  /**
+   * Columns the user cannot hide.
+   */
   nonHideableColumnIds?: DataTableColumnId[];
 };
 
+/**
+ * Selection state passed to `renderBulkActions`.
+ *
+ * ### Props
+ * - `selectedKeys` - Keys of the selected rows.
+ * - `selectedRows` - The selected rows.
+ * - `selectedCount` - Number of selected rows.
+ * - `clearSelection` - Clears the selection.
+ */
 export type DataTableRowSelectionContext<T> = {
+  /**
+   * Keys of the selected rows.
+   */
   selectedKeys: DataTableSelectionKey[];
+  /**
+   * The selected rows.
+   */
   selectedRows: T[];
+  /**
+   * Number of selected rows.
+   */
   selectedCount: number;
+  /**
+   * Clears the selection.
+   */
   clearSelection: () => void;
 };
 
+/**
+ * Row selection settings of a {@link DataTableV2}.
+ *
+ * ### Props
+ * - `selectedKeys` - Selected keys when controlled.
+ * - `defaultSelectedKeys` - Initially selected keys.
+ * - `onSelectedKeysChange` - Called with the new keys and their rows.
+ * - `getRowDisabled` - Returns `true` for rows that cannot be selected.
+ * - `showSelectAll` - Shows the select-all checkbox for the current page.
+ * - `renderBulkActions` - Renders actions for the selected rows.
+ */
 export interface DataTableRowSelection<T> {
+  /**
+   * Selected keys when controlled.
+   */
   selectedKeys?: Array<string | number>;
+  /**
+   * Initially selected keys.
+   */
   defaultSelectedKeys?: Array<string | number>;
+  /**
+   * Called with the new keys and their rows.
+   */
   onSelectedKeysChange?: (selectedKeys: DataTableSelectionKey[], selectedRows: T[]) => void;
+  /**
+   * Returns `true` for rows that cannot be selected.
+   */
   getRowDisabled?: (row: T, index: number) => boolean;
+  /**
+   * Shows the select-all checkbox for the current page.
+   * @default true
+   */
   showSelectAll?: boolean;
+  /**
+   * Renders actions for the selected rows.
+   */
   renderBulkActions?: (context: DataTableRowSelectionContext<T>) => ReactNode;
 }
 
+/**
+ * One column of a {@link DataTableV2}.
+ *
+ * ### Props
+ * - `id` - Unique id of the column.
+ * - `header` - Header content.
+ * - `accessor` - Property name or function that gives the cell content.
+ * - `cell` - Custom cell renderer; takes priority over `accessor`.
+ * - `sortable` - Lets the user sort by this column.
+ * - `sortAccessor` - Value used for sorting. Set it when the cell content is not plain text or a number.
+ * - `align` - Alignment of the header and cells.
+ * - `width` - Width of the column. Pinning offsets use numbers and `px` strings; other values count as 180 px.
+ */
 export interface DataTableColumn<T> {
+  /**
+   * Unique id of the column.
+   */
   id: string;
+  /**
+   * Header content.
+   */
   header: ReactNode;
+  /**
+   * Property name or function that gives the cell content.
+   */
   accessor?: keyof T | ((row: T) => ReactNode);
+  /**
+   * Custom cell renderer; takes priority over `accessor`.
+   */
   cell?: (row: T) => ReactNode;
+  /**
+   * Lets the user sort by this column.
+   * @default false
+   */
   sortable?: boolean;
+  /**
+   * Value used for sorting. Set it when the cell content is not plain text or a number.
+   */
   sortAccessor?: SortAccessor<T>;
+  /**
+   * Alignment of the header and cells.
+   */
   align?: TableAlign;
+  /**
+   * Width of the column. Pinning offsets use numbers and `px` strings; other values count as 180 px.
+   */
   width?: number | string;
 }
 
 interface DataTableCommonProps<T extends object>
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /**
+   * Rows. In server mode, the rows of the current page.
+   */
   data: T[];
+  /**
+   * Column definitions.
+   */
   columns: DataTableColumn<T>[];
+  /**
+   * Property name or function that gives a unique key of a row.
+   */
   rowKey: keyof T | ((row: T, index: number) => string | number);
+  /**
+   * Shows a loading row instead of data.
+   * @default false
+   */
   loading?: boolean;
+  /**
+   * Shown when there are no rows.
+   * @default 'No results found.'
+   */
   emptyMessage?: ReactNode;
+  /**
+   * Alternating row background.
+   * @default false
+   */
   striped?: boolean;
+  /**
+   * Sticky header.
+   * @default false
+   */
   stickyHeader?: boolean;
+  /**
+   * Row height.
+   * @default 'comfortable'
+   */
   density?: TableDensity;
+  /**
+   * Current page, from 1, when controlled.
+   */
   page?: number;
+  /**
+   * Initial page.
+   * @default 1
+   */
   defaultPage?: number;
+  /**
+   * Called with the new page.
+   */
   onPageChange?: (page: number) => void;
+  /**
+   * Rows per page when controlled.
+   */
   pageSize?: number;
+  /**
+   * Initial page size.
+   * @default 10
+   */
   defaultPageSize?: number;
+  /**
+   * Called with the new page size.
+   */
   onPageSizeChange?: (pageSize: number) => void;
+  /**
+   * Choices of the page size select.
+   * @default [10, 20, 50]
+   */
   pageSizeOptions?: number[];
+  /**
+   * Shows pagination. Without it client mode renders all rows.
+   * @default true
+   */
   showPagination?: boolean;
+  /**
+   * Shows the page size select.
+   * @default true
+   */
   showPageSizeSelector?: boolean;
+  /**
+   * Sorting when controlled.
+   */
   sort?: DataTableSortState;
+  /**
+   * Initial sorting.
+   */
   defaultSort?: DataTableSortState;
+  /**
+   * Called with the new sorting, or `undefined` when it is removed.
+   */
   onSortChange?: (sort: DataTableSortState | undefined) => void;
+  /**
+   * Makes rows clickable. Stop propagation in interactive cells.
+   */
   onRowClick?: (row: T, index: number) => void;
+  /**
+   * Enables row checkboxes and bulk actions.
+   */
   rowSelection?: DataTableRowSelection<T>;
+  /**
+   * Enables the "Columns" menu.
+   */
   columnVisibility?: DataTableColumnVisibility;
+  /**
+   * `localStorage` key for sort, page, page size and visible columns. Pinning and widths are not saved.
+   */
   persistStateKey?: string;
 }
 
 type DataTableClientModeProps = {
+  /**
+   * `'client'` (default): the table sorts and paginates `data` itself.
+   */
   processingMode?: 'client';
+  /**
+   * Total number of rows; required in server mode.
+   */
   totalItems?: number;
 };
 
 type DataTableServerModeProps = {
+  /**
+   * `'server'`: the caller sorts and paginates.
+   */
   processingMode: 'server';
+  /**
+   * Total number of rows; required in server mode.
+   */
   totalItems: number;
 };
 
+/**
+ * Base props shared with `DataTable`.
+ *
+ * ### Props
+ * - `data` - Rows. In server mode, the rows of the current page.
+ * - `columns` - Column definitions.
+ * - `rowKey` - Property name or function that gives a unique key of a row.
+ * - `loading` - Shows a loading row instead of data.
+ * - `emptyMessage` - Shown when there are no rows.
+ * - `striped` - Alternating row background.
+ * - `stickyHeader` - Sticky header.
+ * - `density` - Row height.
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Rows per page when controlled.
+ * - `defaultPageSize` - Initial page size.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPagination` - Shows pagination. Without it client mode renders all rows.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `sort` - Sorting when controlled.
+ * - `defaultSort` - Initial sorting.
+ * - `onSortChange` - Called with the new sorting, or `undefined` when it is removed.
+ * - `onRowClick` - Makes rows clickable. Stop propagation in interactive cells.
+ * - `rowSelection` - Enables row checkboxes and bulk actions.
+ * - `columnVisibility` - Enables the "Columns" menu.
+ * - `persistStateKey` - `localStorage` key for sort, page, page size and visible columns. Pinning and widths are not saved.
+ * - `processingMode` - `'client'` (default) or `'server'`
+ * - `totalItems` - Total rows, required in server mode
+ */
 export type DataTableProps<T extends object> = DataTableCommonProps<T> &
   (DataTableClientModeProps | DataTableServerModeProps);
 
+/** Side a column is pinned to. */
 export type DataTablePinSide = 'left' | 'right';
 
+/**
+ * Pinned columns of a {@link DataTableV2}.
+ *
+ * ### Props
+ * - `left` - Ids pinned to the left, in order.
+ * - `right` - Ids pinned to the right, in order.
+ */
 export interface DataTableV2ColumnPinningState {
+  /**
+   * Ids pinned to the left, in order.
+   */
   left: DataTableColumnId[];
+  /**
+   * Ids pinned to the right, in order.
+   */
   right: DataTableColumnId[];
 }
 
+/**
+ * Column pinning props of {@link DataTableV2}.
+ *
+ * ### Props
+ * - `enableColumnPinning` - Shows the "Pin columns" menu and applies pinning.
+ * - `pinnedColumns` - Pinned columns when controlled.
+ * - `defaultPinnedColumns` - Initially pinned columns.
+ * - `onPinnedColumnsChange` - Called with the new pinning.
+ */
 export interface DataTableV2PinningProps {
+  /**
+   * Shows the "Pin columns" menu and applies pinning.
+   * @default false
+   */
   enableColumnPinning?: boolean;
+  /**
+   * Pinned columns when controlled.
+   */
   pinnedColumns?: DataTableV2ColumnPinningState;
+  /**
+   * Initially pinned columns.
+   */
   defaultPinnedColumns?: DataTableV2ColumnPinningState;
+  /**
+   * Called with the new pinning.
+   */
   onPinnedColumnsChange?: (state: DataTableV2ColumnPinningState) => void;
 }
 
+/** Column widths in px, keyed by column id. */
 export interface DataTableV2ColumnSizeState {
   [columnId: DataTableColumnId]: number;
 }
 
+/**
+ * Column resize props of {@link DataTableV2}.
+ *
+ * ### Props
+ * - `enableColumnResize` - Shows resize handles for pointer and keyboard.
+ * - `columnSizes` - Widths when controlled.
+ * - `defaultColumnSizes` - Initial widths.
+ * - `onColumnSizesChange` - Called with the new widths.
+ * - `minColumnWidth` - Smallest width in px, at least 48.
+ * - `maxColumnWidth` - Largest width in px.
+ */
 export interface DataTableV2ResizeProps {
+  /**
+   * Shows resize handles for pointer and keyboard.
+   * @default false
+   */
   enableColumnResize?: boolean;
+  /**
+   * Widths when controlled.
+   */
   columnSizes?: DataTableV2ColumnSizeState;
+  /**
+   * Initial widths.
+   */
   defaultColumnSizes?: DataTableV2ColumnSizeState;
+  /**
+   * Called with the new widths.
+   */
   onColumnSizesChange?: (state: DataTableV2ColumnSizeState) => void;
+  /**
+   * Smallest width in px, at least 48.
+   * @default 96
+   */
   minColumnWidth?: number;
+  /**
+   * Largest width in px.
+   * @default 640
+   */
   maxColumnWidth?: number;
 }
 
+/**
+ * Row virtualization props of {@link DataTableV2}.
+ *
+ * ### Props
+ * - `enableVirtualization` - Renders only the rows near the visible area.
+ * - `rowHeight` - Height of every row in px, at least 24. All rows must have this height.
+ * - `overscan` - Extra rows rendered above and below.
+ */
 export interface DataTableV2VirtualizationProps {
+  /**
+   * Renders only the rows near the visible area.
+   * @default false
+   */
   enableVirtualization?: boolean;
+  /**
+   * Height of every row in px, at least 24. All rows must have this height.
+   * @default 44
+   */
   rowHeight?: number;
+  /**
+   * Extra rows rendered above and below.
+   * @default 6
+   */
   overscan?: number;
 }
 
+/**
+ * Props of {@link DataTableV2}.
+ *
+ * ### Props
+ * - `data` - Rows. In server mode, the rows of the current page.
+ * - `columns` - Column definitions.
+ * - `rowKey` - Property name or function that gives a unique key of a row.
+ * - `loading` - Shows a loading row instead of data.
+ * - `emptyMessage` - Shown when there are no rows.
+ * - `striped` - Alternating row background.
+ * - `stickyHeader` - Sticky header.
+ * - `density` - Row height.
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Rows per page when controlled.
+ * - `defaultPageSize` - Initial page size.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPagination` - Shows pagination. Without it client mode renders all rows.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `sort` - Sorting when controlled.
+ * - `defaultSort` - Initial sorting.
+ * - `onSortChange` - Called with the new sorting, or `undefined` when it is removed.
+ * - `onRowClick` - Makes rows clickable. Stop propagation in interactive cells.
+ * - `rowSelection` - Enables row checkboxes and bulk actions.
+ * - `columnVisibility` - Enables the "Columns" menu.
+ * - `persistStateKey` - `localStorage` key for sort, page, page size and visible columns. Pinning and widths are not saved.
+ * - `processingMode` - `'client'` (default) or `'server'`
+ * - `totalItems` - Total rows, required in server mode
+ * - `enableColumnPinning` - Shows the "Pin columns" menu and applies pinning.
+ * - `pinnedColumns` - Pinned columns when controlled.
+ * - `defaultPinnedColumns` - Initially pinned columns.
+ * - `onPinnedColumnsChange` - Called with the new pinning.
+ * - `enableColumnResize` - Shows resize handles for pointer and keyboard.
+ * - `columnSizes` - Widths when controlled.
+ * - `defaultColumnSizes` - Initial widths.
+ * - `onColumnSizesChange` - Called with the new widths.
+ * - `minColumnWidth` - Smallest width in px, at least 48.
+ * - `maxColumnWidth` - Largest width in px.
+ * - `enableVirtualization` - Renders only the rows near the visible area.
+ * - `rowHeight` - Height of every row in px, at least 24. All rows must have this height.
+ * - `overscan` - Extra rows rendered above and below.
+ * - Other `<div>` attributes
+ */
 export type DataTableV2Props<T extends object> = DataTableProps<T> &
   DataTableV2PinningProps &
   DataTableV2ResizeProps &
@@ -492,8 +876,8 @@ function DataTableInner<T extends object>(
       normalizedMaxColumnWidth
     )
   );
-  // Последние значения, о которых родитель уже знает (ставят обработчики действий пользователя).
-  // Эффект уведомления сравнивает с ними, чтобы сообщить родителю только о нормализации, а не дублировать onChange.
+  // Last values the parent already knows about, set by user actions. The notify effect compares
+  // with them to report only normalization and not to duplicate onChange.
   const reportedPinnedColumnsRef = useRef(internalPinnedColumns);
   const reportedColumnSizesRef = useRef(internalColumnSizes);
   const activeResizeRef = useRef<{
@@ -570,8 +954,8 @@ function DataTableInner<T extends object>(
     () => normalizeColumnSizes(activeColumnSizesRaw, allColumnIds, normalizedMinColumnWidth, normalizedMaxColumnWidth),
     [activeColumnSizesRaw, allColumnIds, normalizedMaxColumnWidth, normalizedMinColumnWidth]
   );
-  // Неуправляемое состояние чистится от устаревших id и зажимается в границы прямо в рендере
-  // (вместо setState в эффекте). Родителя об этом уведомляют эффекты ниже.
+  // Uncontrolled state is cleaned of stale ids and clamped during render instead of in an effect.
+  // The effects below notify the parent.
   if (!isPinnedColumnsControlled && !arePinnedColumnsEqual(activePinnedColumns, internalPinnedColumns)) {
     setInternalPinnedColumns(activePinnedColumns);
   }
@@ -698,8 +1082,8 @@ function DataTableInner<T extends object>(
     return sortedData.slice(start, start + activePageSize);
   }, [activePageSize, currentPage, isServerMode, showPagination, sortedData]);
 
-  // Восстановление сохранённого состояния: один раз на ключ, во время рендера (useSyncExternalStore внутри
-  // хука делает его безопасным для SSR/гидратации), без эффекта и кадра со значениями по умолчанию.
+  // Restores persisted state once per key, during render; `useSyncExternalStore` inside the hook
+  // makes it safe for SSR and hydration and avoids a frame with default values.
   const { restore: persistedRestore, isRestored: isPersistedStateRestored } =
     useRestorePersistedState(persistStateKey);
   if (persistedRestore?.raw) {
@@ -811,8 +1195,7 @@ function DataTableInner<T extends object>(
   const displayRowIndexByKey = useMemo(() => {
     return new Map(displayRows.map((rowItem, index) => [rowItem.key, index]));
   }, [displayRows]);
-  // Сброс виртуализации (скролл, высота вьюпорта, фокус) при её отключении и очистка фокуса, если строки
-  // уже нет в выдаче: вычисляется во время рендера, без эффекта и лишнего кадра со старыми значениями.
+  // Resets virtualization state when it is off and drops focus of a row that is gone, during render.
   if (!shouldVirtualizeRows) {
     if (virtualScrollTop !== 0) {
       setVirtualScrollTop(0);
@@ -1081,7 +1464,7 @@ function DataTableInner<T extends object>(
 
   const handleResizeKeyDown = (event: KeyboardEvent<HTMLButtonElement>, columnId: DataTableColumnId) => {
     const regularStep = event.shiftKey ? RESIZE_KEYBOARD_STEP_LARGE_PX : RESIZE_KEYBOARD_STEP_PX;
-    // Ручка стоит у inline-end заголовка: «вперёд по тексту» расширяет колонку (в RTL это стрелка влево).
+    // The handle is at the inline end: moving along the text widens the column (left arrow in RTL).
     const inlineSign = getInlineDirectionSign(resolveInlineDirection(event.currentTarget));
 
     if (event.key === 'ArrowLeft') {
@@ -1219,8 +1602,7 @@ function DataTableInner<T extends object>(
     }
   }, [displayRows.length, normalizedVirtualRowHeight, shouldVirtualizeRows]);
 
-  // Уведомление родителя о нормализации неуправляемого состояния (смена columns или границ ширины).
-  // Состояние уже исправлено в рендере, здесь только побочный эффект (колбэк), без setState.
+  // Notifies the parent about normalized uncontrolled state (columns or width limits changed).
   useEffect(() => {
     if (isPinnedColumnsControlled || reportedPinnedColumnsRef.current === internalPinnedColumns) {
       return;
@@ -1607,4 +1989,75 @@ type DataTableV2Component = <T extends object>(
 const DataTableV2Base = forwardRef(DataTableInner);
 DataTableV2Base.displayName = 'DataTableV2';
 
+/**
+ * `DataTableV2` is a `DataTable` with column pinning, column resizing and row virtualization.
+ *
+ * ## Features
+ * - Client or server sorting and pagination, row selection, column visibility
+ * - Pinned columns on both sides
+ * - Resizing with a pointer or the keyboard (arrows, Shift, Home, End), RTL aware
+ * - Virtualized rows for large pages
+ *
+ * ## Examples
+ * ```tsx
+ * <DataTableV2
+ *   data={users}
+ *   rowKey='id'
+ *   columns={[
+ *     { id: 'name', header: 'Name', accessor: 'name', width: 200 },
+ *     { id: 'age', header: 'Age', accessor: 'age', sortable: true }
+ *   ]}
+ *   enableColumnPinning
+ *   enableColumnResize
+ *   defaultPinnedColumns={{ left: ['name'], right: [] }}
+ * />
+ * ```
+ *
+ * ### Props
+ * - `data` - Rows. In server mode, the rows of the current page.
+ * - `columns` - Column definitions.
+ * - `rowKey` - Property name or function that gives a unique key of a row.
+ * - `loading` - Shows a loading row instead of data.
+ * - `emptyMessage` - Shown when there are no rows.
+ * - `striped` - Alternating row background.
+ * - `stickyHeader` - Sticky header.
+ * - `density` - Row height.
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Rows per page when controlled.
+ * - `defaultPageSize` - Initial page size.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPagination` - Shows pagination. Without it client mode renders all rows.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `sort` - Sorting when controlled.
+ * - `defaultSort` - Initial sorting.
+ * - `onSortChange` - Called with the new sorting, or `undefined` when it is removed.
+ * - `onRowClick` - Makes rows clickable. Stop propagation in interactive cells.
+ * - `rowSelection` - Enables row checkboxes and bulk actions.
+ * - `columnVisibility` - Enables the "Columns" menu.
+ * - `persistStateKey` - `localStorage` key for sort, page, page size and visible columns. Pinning and widths are not saved.
+ * - `processingMode` - `'client'` (default) or `'server'`
+ * - `totalItems` - Total rows, required in server mode
+ * - `enableColumnPinning` - Shows the "Pin columns" menu and applies pinning.
+ * - `pinnedColumns` - Pinned columns when controlled.
+ * - `defaultPinnedColumns` - Initially pinned columns.
+ * - `onPinnedColumnsChange` - Called with the new pinning.
+ * - `enableColumnResize` - Shows resize handles for pointer and keyboard.
+ * - `columnSizes` - Widths when controlled.
+ * - `defaultColumnSizes` - Initial widths.
+ * - `onColumnSizesChange` - Called with the new widths.
+ * - `minColumnWidth` - Smallest width in px, at least 48.
+ * - `maxColumnWidth` - Largest width in px.
+ * - `enableVirtualization` - Renders only the rows near the visible area.
+ * - `rowHeight` - Height of every row in px, at least 24. All rows must have this height.
+ * - `overscan` - Extra rows rendered above and below.
+ * - Other `<div>` attributes
+ *
+ * ### Returns
+ * - A `<div>` with the toolbar, table and pagination; `ref` points to the `<div>`
+ *
+ * Known limitations: in server mode selection is lost between pages. With `onRowClick`, Enter and Space on a control inside a row trigger the row instead of the control. Virtualization works within the current page, so raise `pageSize` or hide pagination for long lists.
+ */
 export const DataTableV2 = DataTableV2Base as DataTableV2Component;

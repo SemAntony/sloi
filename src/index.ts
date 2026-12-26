@@ -33,5 +33,24 @@ export * from './shared/ui';
  */
 export const DatePicker = DatePickerComponent;
 
-/** @deprecated Импортируйте из `@sloi/ui-kit/data-table-v2`. Экспорт из корня будет удалён в следующем major. */
+/**
+ * `DataTableV2` is a `DataTable` with column pinning, column resizing and row virtualization.
+ *
+ * ## Features
+ * - Sorting, pagination and selection
+ * - Pinning, resizing and virtualization
+ *
+ * ## Examples
+ * ```tsx
+ * <DataTableV2 data={users} rowKey='id' columns={[{ id: 'name', header: 'Name', accessor: 'name' }]} />
+ * ```
+ *
+ * ### Props
+ * - `data`, `columns`, `rowKey` and the other `DataTableV2Props`
+ *
+ * ### Returns
+ * - A `<div>` with the table; `ref` points to it
+ *
+ * @deprecated Import from `@sloi/ui-kit/data-table-v2`. The root export will be removed in the next major.
+ */
 export const DataTableV2 = DataTableV2Component;
