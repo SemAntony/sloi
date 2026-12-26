@@ -20,18 +20,77 @@ function roundToPrecision(result: number, start: number, step: number): number {
   return Number(result.toFixed(places));
 }
 
+/**
+ * Props of {@link NumberField}.
+ *
+ * ### Props
+ * - `value` - Controlled value (`number`). Passing the prop, even as `undefined`, makes the component controlled.
+ * - `defaultValue` - Initial value when uncontrolled (`number`).
+ * - `onValueChange` - Called with the number, or `undefined` when the input is empty.
+ * - `onChange` - Native change event of the input. Not called by the stepper buttons.
+ * - `invalid` - Marks the control as invalid. A surrounding `Field` with an error does it too.
+ * - `showStepper` - Shows the decrease and increase buttons.
+ * - Other `<input>` attributes except `type`, including `min`, `max` and `step` (`step` defaults to `1`); `className` goes to the wrapper
+ */
 export type NumberFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'type' | 'value' | 'defaultValue' | 'onChange'
 > & {
+  /**
+   * Controlled value (`number`). Passing the prop, even as `undefined`, makes the component controlled.
+   */
   value?: number;
+  /**
+   * Initial value when uncontrolled (`number`).
+   */
   defaultValue?: number;
+  /**
+   * Called with the number, or `undefined` when the input is empty.
+   */
   onValueChange?: (value: number | undefined) => void;
+  /**
+   * Native change event of the input. Not called by the stepper buttons.
+   */
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  /**
+   * Marks the control as invalid. A surrounding `Field` with an error does it too.
+   * @default false
+   */
   invalid?: boolean;
+  /**
+   * Shows the decrease and increase buttons.
+   * @default true
+   */
   showStepper?: boolean;
 };
 
+/**
+ * `NumberField` is a numeric input with optional stepper buttons.
+ *
+ * ## Features
+ * - Clamps the value to numeric `min` and `max`, also while typing
+ * - Avoids floating point noise when stepping (`0.2 + 0.1` gives `0.3`)
+ * - Takes id, description, invalid, required and disabled state from a surrounding `Field`
+ *
+ * ## Examples
+ * ```tsx
+ * <Field label='Quantity'>
+ *   <NumberField min={0} max={10} value={quantity} onValueChange={setQuantity} />
+ * </Field>
+ * ```
+ *
+ * ### Props
+ * - `value` - Controlled value (`number`). Passing the prop, even as `undefined`, makes the component controlled.
+ * - `defaultValue` - Initial value when uncontrolled (`number`).
+ * - `onValueChange` - Called with the number, or `undefined` when the input is empty.
+ * - `onChange` - Native change event of the input. Not called by the stepper buttons.
+ * - `invalid` - Marks the control as invalid. A surrounding `Field` with an error does it too.
+ * - `showStepper` - Shows the decrease and increase buttons.
+ * - Other `<input>` attributes except `type`, including `min`, `max` and `step` (`step` defaults to `1`); `className` goes to the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with `<input type="number">` and the buttons; `ref` points to the `<input>`
+ */
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawProps, ref) => {
   const {
     className,
