@@ -11,57 +11,161 @@ import { cn } from '../../lib/cn/cn';
 import styles from './date-picker.module.scss';
 import 'react-day-picker/style.css';
 
+/** Selection mode of a {@link DatePicker}. */
 export type DatePickerMode = 'single' | 'multiple' | 'range';
+/** Value in `single` mode. */
 export type DatePickerSingleValue = Date | undefined;
+/** Value in `multiple` mode. */
 export type DatePickerMultipleValue = Date[] | undefined;
-// Структурно совпадает с DateRange из react-day-picker; объявлен локально,
-// чтобы публичные d.ts не зависели от react-day-picker.
+/** A period of days. Declared locally so the published types do not depend on `react-day-picker`. */
 export type DatePickerDateRange = {
+  /**
+   * First day of the period.
+   */
   from: Date | undefined;
+  /**
+   * Last day of the period.
+   */
   to?: Date | undefined;
 };
 
+/** Value in `range` mode. */
 export type DatePickerRangeValue = DatePickerDateRange | undefined;
+/** Value of a {@link DatePicker} in any mode. */
 export type DatePickerValue =
   | DatePickerSingleValue
   | DatePickerMultipleValue
   | DatePickerRangeValue;
 
 type DatePickerCommonProps = {
+  /**
+   * Disables the trigger.
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Keeps a value selected once chosen. It does not block form submission.
+   * @default false
+   */
   required?: boolean;
+  /**
+   * Adds hidden inputs with `YYYY-MM-DD` values for native forms.
+   */
   name?: string;
+  /**
+   * Earliest selectable day (`Date`).
+   */
   min?: Date;
+  /**
+   * Latest selectable day (`Date`).
+   */
   max?: Date;
+  /**
+   * Locale of the date text on the trigger. The calendar itself stays in English.
+   * @default navigator.language
+   */
   locale?: string;
+  /**
+   * Trigger text without a value.
+   * @default 'Pick a date'
+   */
   placeholder?: string;
+  /**
+   * Class of the wrapper.
+   */
   className?: string;
+  /**
+   * Class of the trigger button.
+   */
   triggerClassName?: string;
+  /**
+   * Class of the popup.
+   */
   contentClassName?: string;
+  /**
+   * Class of the calendar.
+   */
   calendarClassName?: string;
 };
 
 type DatePickerSingleProps = DatePickerCommonProps & {
+  /**
+   * Selection mode 'single'.
+   * @default 'single'
+   */
   mode?: 'single';
+  /**
+   * Selected value when controlled (`Date`). Passing the prop, even as `undefined`, makes the component controlled.
+   */
   value?: DatePickerSingleValue;
+  /**
+   * Initial value when uncontrolled (`Date`).
+   */
   defaultValue?: DatePickerSingleValue;
+  /**
+   * Called when the selection changes.
+   */
   onValueChange?: (value: DatePickerSingleValue) => void;
 };
 
 type DatePickerMultipleProps = DatePickerCommonProps & {
+  /**
+   * Selection mode 'multiple'.
+   */
   mode: 'multiple';
+  /**
+   * Selected value when controlled (`Date[]`). Passing the prop, even as `undefined`, makes the component controlled.
+   */
   value?: DatePickerMultipleValue;
+  /**
+   * Initial value when uncontrolled (`Date[]`).
+   */
   defaultValue?: DatePickerMultipleValue;
+  /**
+   * Called when the selection changes.
+   */
   onValueChange?: (value: DatePickerMultipleValue) => void;
 };
 
 type DatePickerRangeProps = DatePickerCommonProps & {
+  /**
+   * Selection mode 'range'.
+   */
   mode: 'range';
+  /**
+   * Selected value when controlled (`DatePickerDateRange`). Passing the prop, even as `undefined`, makes the component controlled.
+   */
   value?: DatePickerRangeValue;
+  /**
+   * Initial value when uncontrolled (`DatePickerDateRange`).
+   */
   defaultValue?: DatePickerRangeValue;
+  /**
+   * Called when the selection changes.
+   */
   onValueChange?: (value: DatePickerRangeValue) => void;
 };
 
+/**
+ * Props of {@link DatePicker}.
+ *
+ * ### Props
+ * - `mode` - `'single' | 'multiple' | 'range'`, defaults to `'single'`
+ * - `value`, `defaultValue` - `Date`, `Date[]` or `DatePickerDateRange`, depending on `mode`
+ * - `onValueChange` - Called when the selection changes
+ * - `disabled` - Disables the trigger.
+ * - `required` - Keeps a value selected once chosen. It does not block form submission.
+ * - `name` - Adds hidden inputs with `YYYY-MM-DD` values for native forms.
+ * - `min` - Earliest selectable day (`Date`).
+ * - `max` - Latest selectable day (`Date`).
+ * - `locale` - Locale of the date text on the trigger. The calendar itself stays in English.
+ * - `placeholder` - Trigger text without a value.
+ * - `className` - Class of the wrapper.
+ * - `triggerClassName` - Class of the trigger button.
+ * - `contentClassName` - Class of the popup.
+ * - `calendarClassName` - Class of the calendar.
+ * - `ref` - Wrapper element
+ */
 export type DatePickerProps = DatePickerSingleProps | DatePickerMultipleProps | DatePickerRangeProps;
 
 const toDateInputValue = (date: Date) => {
@@ -108,6 +212,42 @@ const HiddenInput = (props: InputHTMLAttributes<HTMLInputElement>) => (
   <input type='hidden' style={{ display: 'none' }} {...props} />
 );
 
+/**
+ * `DatePicker` is a button that opens a calendar in a popover.
+ *
+ * ## Features
+ * - Single, multiple and range selection
+ * - `min` and `max` limits, month and year dropdowns
+ * - Hidden inputs for native forms through `name`
+ *
+ * ## Examples
+ * ```tsx
+ * <DatePicker value={date} onValueChange={setDate} min={new Date(2026, 0, 1)} />
+ * <DatePicker mode='range' name='period' />
+ * ```
+ *
+ * ### Props
+ * - `mode` - `'single' | 'multiple' | 'range'`, defaults to `'single'`
+ * - `value`, `defaultValue` - `Date`, `Date[]` or `DatePickerDateRange`, depending on `mode`
+ * - `onValueChange` - Called when the selection changes
+ * - `disabled` - Disables the trigger.
+ * - `required` - Keeps a value selected once chosen. It does not block form submission.
+ * - `name` - Adds hidden inputs with `YYYY-MM-DD` values for native forms.
+ * - `min` - Earliest selectable day (`Date`).
+ * - `max` - Latest selectable day (`Date`).
+ * - `locale` - Locale of the date text on the trigger. The calendar itself stays in English.
+ * - `placeholder` - Trigger text without a value.
+ * - `className` - Class of the wrapper.
+ * - `triggerClassName` - Class of the trigger button.
+ * - `contentClassName` - Class of the popup.
+ * - `calendarClassName` - Class of the calendar.
+ * - `ref` - Wrapper element
+ *
+ * ### Returns
+ * - A `<div>` with the trigger button; `ref` points to the `<div>`
+ *
+ * In `range` mode the popover closes after the first click, which selects a one-day range; open it again to pick the end.
+ */
 export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>((rawProps, ref) => {
   const {
     mode = 'single',

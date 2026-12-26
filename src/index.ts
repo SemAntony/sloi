@@ -12,7 +12,25 @@ export * from './shared/ui';
 // `@deprecated` стоит только на корневом имени, а не на исходном компоненте.
 // Шаг B (следующий major) уберёт эти два экспорта из корня.
 
-/** @deprecated Импортируйте из `@sloi/ui-kit/date-picker`. Экспорт из корня будет удалён в следующем major. */
+/**
+ * `DatePicker` is a button that opens a calendar in a popover.
+ *
+ * ## Features
+ * - Single, multiple and range selection
+ *
+ * ## Examples
+ * ```tsx
+ * <DatePicker value={date} onValueChange={setDate} />
+ * ```
+ *
+ * ### Props
+ * - `mode`, `value`, `defaultValue`, `onValueChange`, `min`, `max`, `name` - See `DatePickerProps`
+ *
+ * ### Returns
+ * - A `<div>` with the trigger button; `ref` points to it
+ *
+ * @deprecated Import from `@sloi/ui-kit/date-picker`. The root export will be removed in the next major.
+ */
 export const DatePicker = DatePickerComponent;
 
 /** @deprecated Импортируйте из `@sloi/ui-kit/data-table-v2`. Экспорт из корня будет удалён в следующем major. */
