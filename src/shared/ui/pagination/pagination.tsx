@@ -38,12 +38,34 @@ const buildPageItems = (page: number, totalPages: number, siblingCount: number):
   return [1, 'ellipsis-left', ...middleRange, 'ellipsis-right', totalPages];
 };
 
+/**
+ * Interface texts of a {@link Pagination}.
+ *
+ * ### Props
+ * - `previous` - Text of the previous button.
+ * - `next` - Text of the next button.
+ * - `rows` - Label of the page size select.
+ * - `summary` - Builds the summary line, so each language can order the words.
+ */
 export interface PaginationLabels {
+  /**
+   * Text of the previous button.
+   * @default 'Prev'
+   */
   previous: string;
+  /**
+   * Text of the next button.
+   * @default 'Next'
+   */
   next: string;
-  /** Подпись выбора размера страницы. */
+  /**
+   * Label of the page size select.
+   * @default 'Rows'
+   */
   rows: string;
-  /** Итоговая строка; функция, чтобы порядок слов можно было менять в любом языке. */
+  /**
+   * Builds the summary line, so each language can order the words.
+   */
   summary: (range: { from: number; to: number; total: number }) => string;
 }
 
@@ -54,25 +76,127 @@ const defaultLabels: PaginationLabels = {
   summary: ({ from, to, total }) => `Showing ${from}-${to} of ${total}`
 };
 
+/**
+ * Props of {@link Pagination}.
+ *
+ * ### Props
+ * - `totalItems` - Number of items in the whole list (`number`, required).
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page when uncontrolled.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Items per page when controlled.
+ * - `defaultPageSize` - Initial page size when uncontrolled.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `navigationLabel` - Accessible name of the `<nav>`; make it unique when a page has several.
+ * - `labels` - Interface texts; missing ones stay English.
+ * - `showSummary` - Shows the summary line.
+ * - `siblingCount` - Page numbers shown on each side of the current one.
+ * - `disabled` - Disables all controls.
+ * - Other attributes of the wrapper `<div>`
+ */
 export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Number of items in the whole list (`number`, required).
+   */
   totalItems: number;
+  /**
+   * Current page, from 1, when controlled.
+   */
   page?: number;
+  /**
+   * Initial page when uncontrolled.
+   * @default 1
+   */
   defaultPage?: number;
+  /**
+   * Called with the new page.
+   */
   onPageChange?: (page: number) => void;
+  /**
+   * Items per page when controlled.
+   */
   pageSize?: number;
+  /**
+   * Initial page size when uncontrolled.
+   * @default 10
+   */
   defaultPageSize?: number;
+  /**
+   * Called with the new page size.
+   */
   onPageSizeChange?: (pageSize: number) => void;
+  /**
+   * Choices of the page size select.
+   * @default [10, 20, 50]
+   */
   pageSizeOptions?: number[];
+  /**
+   * Shows the page size select.
+   * @default true
+   */
   showPageSizeSelector?: boolean;
   /** Accessible name of the <nav>; make it unique when several paginations share a page. */
+  /**
+   * Accessible name of the `<nav>`; make it unique when a page has several.
+   * @default 'Pagination'
+   */
   navigationLabel?: string;
-  /** Тексты интерфейса; незаданные берутся из английских по умолчанию. */
+  /**
+   * Interface texts; missing ones stay English.
+   */
   labels?: Partial<PaginationLabels>;
+  /**
+   * Shows the summary line.
+   * @default true
+   */
   showSummary?: boolean;
+  /**
+   * Page numbers shown on each side of the current one.
+   * @default 1
+   */
   siblingCount?: number;
+  /**
+   * Disables all controls.
+   * @default false
+   */
   disabled?: boolean;
 }
 
+/**
+ * `Pagination` switches between pages of a long list.
+ *
+ * ## Features
+ * - Page numbers with ellipses and previous and next buttons
+ * - Page size select and summary line
+ * - Controlled or uncontrolled page and page size
+ *
+ * ## Examples
+ * ```tsx
+ * <Pagination totalItems={240} page={page} onPageChange={setPage} />
+ * ```
+ *
+ * ### Props
+ * - `totalItems` - Number of items in the whole list (`number`, required).
+ * - `page` - Current page, from 1, when controlled.
+ * - `defaultPage` - Initial page when uncontrolled.
+ * - `onPageChange` - Called with the new page.
+ * - `pageSize` - Items per page when controlled.
+ * - `defaultPageSize` - Initial page size when uncontrolled.
+ * - `onPageSizeChange` - Called with the new page size.
+ * - `pageSizeOptions` - Choices of the page size select.
+ * - `showPageSizeSelector` - Shows the page size select.
+ * - `navigationLabel` - Accessible name of the `<nav>`; make it unique when a page has several.
+ * - `labels` - Interface texts; missing ones stay English.
+ * - `showSummary` - Shows the summary line.
+ * - `siblingCount` - Page numbers shown on each side of the current one.
+ * - `disabled` - Disables all controls.
+ * - Other attributes of the wrapper `<div>`
+ *
+ * ### Returns
+ * - A `<div>` with the summary, a `<nav>` and the page size select; `ref` points to the `<div>`
+ */
 export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((rawProps, ref) => {
   const {
     className,
@@ -132,13 +256,13 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((rawProps,
       setInternalPage(nextPage);
     }
 
-    // Страница сообщается только если она действительно сдвинулась из-за нового размера.
+    // Report the page only if the new size actually moved it.
     if (nextPage !== currentPage) {
       onPageChange?.(nextPage);
     }
   };
 
-  // Текущий размер всегда есть в списке (например, defaultPageSize=25 при опциях 10/20/50).
+  // The active size is always in the list, e.g. defaultPageSize=25 with options 10/20/50.
   const pageSizeChoices = pageSizeOptions.includes(activePageSize)
     ? pageSizeOptions
     : [...pageSizeOptions, activePageSize].sort((a, b) => a - b);
