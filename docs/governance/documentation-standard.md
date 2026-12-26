@@ -37,6 +37,8 @@ Rules:
 
 Each prop declared in this repository has a description: meaning, values, `@default`. Inherited HTML and Radix props are not redeclared.
 
+Every props type also gets a summary comment with a `### Props` list, one line per prop.
+
 ## Other exports
 
 - Functions and hooks: description, `@param`, `@returns`, `@example`.

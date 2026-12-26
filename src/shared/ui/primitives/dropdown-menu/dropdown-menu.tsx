@@ -341,7 +341,14 @@ export const DropdownMenuSubContent = forwardRef<
 DropdownMenuSubContent.displayName = 'DropdownMenuSubContent';
 
 /**
- * Props of {@link DropdownMenuItem}, including the Radix `Item` props.
+ * Props of {@link DropdownMenuItem}.
+ *
+ * ### Props
+ * - `inset` - Left padding that aligns with checkbox and radio items (`boolean`)
+ * - `onSelect` - Called on activation
+ * - `disabled` - Disables the item (`boolean`)
+ * - `textValue` - Typeahead text (`string`)
+ * - `asChild` - Use the child element (`boolean`)
  */
 export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
   /**
@@ -399,7 +406,11 @@ export const DropdownMenuItem = forwardRef<
 DropdownMenuItem.displayName = 'DropdownMenuItem';
 
 /**
- * Props of {@link DropdownMenuLabel}, including the Radix `Label` props.
+ * Props of {@link DropdownMenuLabel}.
+ *
+ * ### Props
+ * - `inset` - Left padding that aligns with checkbox and radio items (`boolean`)
+ * - `asChild` - Use the child element (`boolean`)
  */
 export type DropdownMenuLabelProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
   /**
@@ -569,7 +580,14 @@ export const DropdownMenuItemIndicator = forwardRef<
 DropdownMenuItemIndicator.displayName = 'DropdownMenuItemIndicator';
 
 /**
- * Props of {@link DropdownMenuCheckboxItem}, including the Radix `CheckboxItem` props.
+ * Props of {@link DropdownMenuCheckboxItem}.
+ *
+ * ### Props
+ * - `checked` - `boolean | 'indeterminate'`
+ * - `onCheckedChange` - Called with the new state
+ * - `indicator` - Custom mark (`ReactNode`)
+ * - `showIndicator` - Shows the mark (`boolean`, defaults to `true`)
+ * - `onSelect`, `disabled`, `textValue` - Same as in `DropdownMenuItemProps`
  */
 export type DropdownMenuCheckboxItemProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem> & {
   /**
@@ -637,7 +655,13 @@ export const DropdownMenuCheckboxItem = forwardRef<
 DropdownMenuCheckboxItem.displayName = 'DropdownMenuCheckboxItem';
 
 /**
- * Props of {@link DropdownMenuRadioItem}, including the Radix `RadioItem` props.
+ * Props of {@link DropdownMenuRadioItem}.
+ *
+ * ### Props
+ * - `value` - Value of the option (`string`, required)
+ * - `indicator` - Custom mark (`ReactNode`)
+ * - `showIndicator` - Shows the mark (`boolean`, defaults to `true`)
+ * - `onSelect`, `disabled`, `textValue` - Same as in `DropdownMenuItemProps`
  */
 export type DropdownMenuRadioItemProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem> & {
   /**
@@ -704,7 +728,13 @@ export const DropdownMenuRadioItem = forwardRef<
 DropdownMenuRadioItem.displayName = 'DropdownMenuRadioItem';
 
 /**
- * Props of {@link DropdownMenuSubTrigger}, including the Radix `SubTrigger` props.
+ * Props of {@link DropdownMenuSubTrigger}.
+ *
+ * ### Props
+ * - `inset` - Left padding that aligns with checkbox and radio items (`boolean`)
+ * - `chevron` - Custom icon (`ReactNode`)
+ * - `showChevron` - Shows the icon (`boolean`, defaults to `true`)
+ * - `disabled`, `textValue`, `asChild` - Same as in `DropdownMenuItemProps`
  */
 export type DropdownMenuSubTriggerProps = ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
   /**

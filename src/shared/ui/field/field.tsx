@@ -6,7 +6,18 @@ import { Label } from '../primitives/label';
 import styles from './field.module.scss';
 
 /**
- * Props of {@link Field}. Other `<div>` attributes go to the wrapper.
+ * Props of {@link Field}.
+ *
+ * ### Props
+ * - `label` - Label of the control (`ReactNode`)
+ * - `hint` - Help text (`ReactNode`)
+ * - `error` - Error text, switches the field to invalid (`ReactNode`)
+ * - `invalid` - Invalid state without a text (`boolean`)
+ * - `required` - Required field (`boolean`)
+ * - `disabled` - Disabled field (`boolean`)
+ * - `id` - Id of the control (`string`)
+ * - `children` - A single form control
+ * - Other `<div>` attributes
  */
 export type FieldProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /**

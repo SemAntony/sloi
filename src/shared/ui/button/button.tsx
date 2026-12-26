@@ -20,7 +20,18 @@ const sizeClassMap: Record<ButtonSize, string> = {
 };
 
 /**
- * Props of {@link Button}. Native `<button>` attributes are also accepted.
+ * Props of {@link Button}.
+ *
+ * ### Props
+ * - `variant` - `'primary' | 'secondary' | 'ghost' | 'danger'`, defaults to `'primary'`
+ * - `size` - `'sm' | 'md' | 'lg'`, defaults to `'md'`
+ * - `fullWidth` - Stretches to the container width (`boolean`)
+ * - `asChild` - Styles the child element instead (`boolean`)
+ * - `iconOnly` - Square icon layout (`boolean`)
+ * - `startIcon` - Decorative icon before the content (`ReactNode`)
+ * - `endIcon` - Decorative icon after the content (`ReactNode`)
+ * - `loading` - Busy state that blocks clicks (`boolean`)
+ * - Native `<button>` attributes
  */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /**
