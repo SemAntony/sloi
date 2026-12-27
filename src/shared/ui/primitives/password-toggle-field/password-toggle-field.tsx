@@ -9,19 +9,52 @@ import { cn } from '../../../lib/cn/cn';
 import styles from './password-toggle-field.module.scss';
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * Props of {@link PasswordToggleField}.
+ *
+ * ### Props
+ * - `className` - Class of the wrapper `<div>`.
+ * - `children` - Input and toggle parts.
+ * - `id`, `visible`, `defaultVisible`, `onVisibilityChange`
  */
 export type PasswordToggleFieldProps = ComponentPropsWithoutRef<
   typeof PasswordToggleFieldPrimitive.Root
 > & {
+  /**
+   * Class of the wrapper `<div>`.
+   */
   className?: string;
+  /**
+   * Input and toggle parts.
+   */
   children?: ReactNode;
 };
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleField` is a password input with a show and hide button.
+ *
+ * ## Features
+ * - Hides the password again on form submit and reset
+ * - Returns focus to the input after a pointer toggle
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldSlot visible='Hide' hidden='Show' />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - `visible`, `defaultVisible` - Whether the password is shown (`boolean`)
+ * - `onVisibilityChange` - Called with the new state
+ * - `className` - Class of the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with the parts; `ref` points to it
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleField = forwardRef<
   HTMLDivElement,
@@ -34,14 +67,57 @@ export const PasswordToggleField = forwardRef<
 
 PasswordToggleField.displayName = 'PasswordToggleField';
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleFieldRoot` is an alias of `PasswordToggleField`.
+ *
+ * ## Features
+ * - Same component and props
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldSlot visible='Hide' hidden='Show' />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - `visible`, `defaultVisible` - Whether the password is shown (`boolean`)
+ * - `onVisibilityChange` - Called with the new state
+ * - `className` - Class of the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with the parts; `ref` points to it
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleFieldRoot = PasswordToggleField;
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleFieldInput` is the password input.
+ *
+ * ## Features
+ * - Its type follows the visibility state
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldSlot visible='Hide' hidden='Show' />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - `autoComplete` - `'current-password'` (default) or `'new-password'`
+ * - Native `<input>` attributes except `type`
+ *
+ * ### Returns
+ * - A `<input>`; `ref` points to it
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleFieldInput = forwardRef<
   ComponentRef<typeof PasswordToggleFieldPrimitive.Input>,
@@ -57,8 +133,28 @@ export const PasswordToggleFieldInput = forwardRef<
 PasswordToggleFieldInput.displayName = 'PasswordToggleFieldInput';
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleFieldToggle` is the button that shows or hides the password.
+ *
+ * ## Features
+ * - Gets a default accessible name when it has no text
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldSlot visible='Hide' hidden='Show' />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - Native `<button>` attributes except `type`
+ *
+ * ### Returns
+ * - A `<button>`; `ref` points to it
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleFieldToggle = forwardRef<
   ComponentRef<typeof PasswordToggleFieldPrimitive.Toggle>,
@@ -74,15 +170,57 @@ export const PasswordToggleFieldToggle = forwardRef<
 PasswordToggleFieldToggle.displayName = 'PasswordToggleFieldToggle';
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleFieldSlot` renders different content for the visible and hidden states.
+ *
+ * ## Features
+ * - Two nodes or a render function
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldSlot visible='Hide' hidden='Show' />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - `visible`, `hidden` - Content for each state (`ReactNode`)
+ * - `render` - Alternative: `({ visible }) => ReactElement`
+ *
+ * ### Returns
+ * - The content of the current state
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleFieldSlot = PasswordToggleFieldPrimitive.Slot;
 PasswordToggleFieldSlot.displayName = 'PasswordToggleFieldSlot';
 
 /**
- * @experimental Обёртка над `unstable_PasswordToggleField` из radix-ui. API может измениться
- * в minor-релизах и не считается semver-stable до выхода из эксперимента.
+ * `PasswordToggleFieldIcon` renders one of two icons by visibility state.
+ *
+ * ## Features
+ * - Place it inside the toggle
+ *
+ * ## Examples
+ * ```tsx
+ * <PasswordToggleField>
+ *   <PasswordToggleFieldInput aria-label='Password' />
+ *   <PasswordToggleFieldToggle>
+ *     <PasswordToggleFieldIcon visible={<IconEyeOff />} hidden={<IconEye />} />
+ *   </PasswordToggleFieldToggle>
+ * </PasswordToggleField>
+ * ```
+ *
+ * ### Props
+ * - `visible`, `hidden` - Icon for each state (`ReactElement`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - A `<svg>`; `ref` points to it
+ *
+ * @experimental Wraps an `unstable_` Radix primitive: the API may change in minor releases.
  */
 export const PasswordToggleFieldIcon = forwardRef<
   ComponentRef<typeof PasswordToggleFieldPrimitive.Icon>,
