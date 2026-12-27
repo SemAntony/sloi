@@ -4,7 +4,9 @@ import { AccessibleIcon } from '../primitives/utilities';
 import { cn } from '../../lib/cn/cn';
 import styles from './icon.module.scss';
 
+/** Icon size: 16, 20 or 24 px. */
 export type IconSize = 'sm' | 'md' | 'lg';
+/** Icon color; `current` inherits the text color. */
 export type IconTone =
   | 'current'
   | 'primary'
@@ -39,23 +41,83 @@ const toneClassMap: Record<IconTone, string> = {
 };
 
 type DecorativeIconProps = {
+  /**
+   * `true` hides the icon from assistive technology; `false` requires `label`.
+   * @default true
+   */
   decorative?: true;
+  /**
+   * Accessible name, only with `decorative={false}`.
+   */
   label?: never;
 };
 
 type LabeledIconProps = {
+  /**
+   * `true` hides the icon from assistive technology; `false` requires `label`.
+   * @default true
+   */
   decorative: false;
+  /**
+   * Accessible name, only with `decorative={false}`.
+   */
   label: string;
 };
 
 type IconBaseProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
+  /**
+   * Icon component to draw, for example `IconPlus`.
+   */
   icon: LucideIcon;
+  /**
+   * `'sm'`, `'md'` or `'lg'`.
+   * @default 'md'
+   */
   size?: IconSize;
+  /**
+   * Color of the icon.
+   * @default 'current'
+   */
   tone?: IconTone;
 };
 
+/**
+ * Props of {@link Icon}.
+ *
+ * ### Props
+ * - `icon` - Icon component to draw, for example `IconPlus`.
+ * - `size` - `'sm'`, `'md'` or `'lg'`.
+ * - `tone` - Color of the icon.
+ * - `decorative` - `true` hides the icon from assistive technology; `false` requires `label`.
+ * - `label` - Accessible name, only with `decorative={false}`.
+ * - Other `<svg>` attributes (`strokeWidth` defaults to `1.8`)
+ */
 export type IconProps = IconBaseProps & (DecorativeIconProps | LabeledIconProps);
 
+/**
+ * `Icon` draws a library icon with design system sizes and colors.
+ *
+ * ## Features
+ * - Three sizes and eight tones
+ * - Decorative by default, or named for screen readers
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={IconPlus} size='sm' />
+ * <Icon icon={IconAlertTriangle} tone='warning' decorative={false} label='Warning' />
+ * ```
+ *
+ * ### Props
+ * - `icon` - Icon component to draw, for example `IconPlus`.
+ * - `size` - `'sm'`, `'md'` or `'lg'`.
+ * - `tone` - Color of the icon.
+ * - `decorative` - `true` hides the icon from assistive technology; `false` requires `label`.
+ * - `label` - Accessible name, only with `decorative={false}`.
+ * - Other `<svg>` attributes (`strokeWidth` defaults to `1.8`)
+ *
+ * ### Returns
+ * - An `<svg>` (with hidden text when labelled); `ref` points to the `<svg>`
+ */
 export const Icon = forwardRef<SVGSVGElement, IconProps>(
   (
     {

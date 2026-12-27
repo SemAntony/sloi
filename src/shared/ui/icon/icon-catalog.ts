@@ -6,6 +6,7 @@
 //
 // Component bindings (the actual Lucide icons) live in `icons.ts`; a type-level check there keeps both in sync.
 
+/** Category names of the icon catalog. */
 export const ICON_CATALOG_CATEGORIES = [
   'actions',
   'navigation',
@@ -17,8 +18,10 @@ export const ICON_CATALOG_CATEGORIES = [
   'communication'
 ] as const;
 
+/** One category of the icon catalog. */
 export type IconCatalogCategory = (typeof ICON_CATALOG_CATEGORIES)[number];
 
+/** Server-safe metadata of one icon. */
 export type IconCatalogEntry = {
   /** Public export name, for example `IconChevronRight`. */
   readonly name: string;
@@ -37,6 +40,7 @@ const entry = <Name extends string, Category extends IconCatalogCategory, Mirror
   mirrorInRtl?: Mirror
 ) => ({ name, category, mirrorInRtl: (mirrorInRtl ?? false) as Mirror });
 
+/** Metadata of every icon, safe to read in Server Components. */
 export const ICON_CATALOG = [
   // actions
   entry('IconPlus', 'actions'),
@@ -133,13 +137,29 @@ export const ICON_CATALOG = [
   entry('IconBoxes', 'system')
 ] as const satisfies ReadonlyArray<IconCatalogEntry>;
 
+/** Export name of a catalog icon. */
 export type IconCatalogName = (typeof ICON_CATALOG)[number]['name'];
 
+/** Number of icons in the catalog. */
 export const ICON_CATALOG_COUNT = ICON_CATALOG.length;
 
 const catalogByName: ReadonlyMap<string, IconCatalogEntry> = new Map(ICON_CATALOG.map((item) => [item.name, item]));
 
+/**
+ * Finds the metadata of an icon by its export name.
+ *
+ * @param name - Export name, for example IconPlus.
+ * @returns The entry, or undefined for an unknown name.
+ * @example getIconCatalogEntry('IconPlus')?.category // 'actions'
+ */
 export const getIconCatalogEntry = (name: string): IconCatalogEntry | undefined => catalogByName.get(name);
 
+/**
+ * Lists the icons of one category.
+ *
+ * @param category - A value of ICON_CATALOG_CATEGORIES.
+ * @returns The entries of the category.
+ * @example getIconCatalogEntriesByCategory('status')
+ */
 export const getIconCatalogEntriesByCategory = (category: IconCatalogCategory): ReadonlyArray<IconCatalogEntry> =>
   ICON_CATALOG.filter((item) => item.category === category);
