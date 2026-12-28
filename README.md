@@ -113,9 +113,9 @@ import '@sloi/ui-kit/styles.css';
 import { DataTableV2 } from '@sloi/ui-kit/data-table-v2';
 import { DatePicker } from '@sloi/ui-kit/date-picker';
 
-// tokens-only consumption (без компонентов):
-import '@sloi/tokens/css/styles.css';
 ```
+
+Режима «только токены» для внешних потребителей нет: `@sloi/tokens` не публикуется (его CSS вшит в `@sloi/ui-kit/styles.css`). Внутри этого монорепозитория (Storybook, `src/dev`) токены подключаются напрямую: `import '@sloi/tokens/css/styles.css'`. Если токены понадобятся без компонентов, пакет придётся опубликовать отдельно (шаги описаны ниже).
 
 ### Подпути экспорта
 
@@ -145,7 +145,7 @@ Kit этот порядок не объявляет. Без строки пор�
 
 ```ts
 import '@sloi/ui-kit/styles.css';
-import '@sloi/ui-kit/base.css'; // или '@sloi/tokens/css/base.css' при работе только с токенами
+import '@sloi/ui-kit/base.css';
 ```
 
 Он задаёт `box-sizing`, `body` (шрифт, размер, цвет, фон из токенов), наследование шрифта у `button/input/select/textarea` и `color-scheme` для светлой и тёмной темы. Все селекторы обёрнуты в `:where()` (нулевая специфичность), поэтому свои глобальные стили перекрывают их без `!important`. Если у приложения уже есть свой reset и шрифты, файл подключать не нужно.

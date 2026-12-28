@@ -8,7 +8,7 @@
 2. Компоненты с составными частями должны иметь named sub-parts и их `className`-точки расширения.
 3. Цвета/spacing/typography/motion берутся из `@sloi/tokens` (`colors.css`, `tokens.css`, `typography.css`), а не из raw HEX или raw `ms/easing` в компонентных стилях.
 4. Глобальный импорт контракта токенов: `@sloi/ui-kit/styles.css`.
-5. Для кросс-платформенного использования без компонентов допускается прямой импорт `@sloi/tokens/css/styles.css`.
+5. Прямой импорт `@sloi/tokens/css/styles.css` допустим только внутри этого монорепозитория: `@sloi/tokens` не публикуется, внешние потребители получают токены через `@sloi/ui-kit/styles.css`.
 
 ## 2) State styling contract
 
