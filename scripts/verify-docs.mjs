@@ -1,4 +1,4 @@
-// Finds public exports and own props that lack IDE documentation (TSDoc).
+// Finds public exports and own props that lack IDE documentation (TSDoc), and duplicate or non-English blocks.
 // Usage: node scripts/verify-docs.mjs [filter] [--check] [--summary]
 //   filter     only report paths containing this text, e.g. "ui/button"
 //   --check    exit with code 1 if anything is missing
@@ -93,6 +93,22 @@ for (const entry of entries) {
     seenSymbols.add(symbol);
     checkExport(exported.name, symbol);
   }
+}
+
+// Comment hygiene in all library sources: one block per declaration, written in English.
+for (const sourceFile of program.getSourceFiles()) {
+  const file = path.relative(root, sourceFile.fileName);
+  if (!file.startsWith('src/') || /\.(test|stories)\./.test(file)) continue;
+  const text = sourceFile.getFullText();
+  const blocks = [...text.matchAll(/\/\*\*[\s\S]*?\*\//g)];
+  blocks.forEach((block, index) => {
+    const where = `line ${text.slice(0, block.index).split('\n').length}`;
+    const next = blocks[index + 1];
+    if (next && /^\s*$/.test(text.slice(block.index + block[0].length, next.index))) {
+      report(file, `${where}: two comment blocks in a row`);
+    }
+    if (/[\u0400-\u04FF]/.test(block[0])) report(file, `${where}: comment is not in English`);
+  });
 }
 
 let total = 0;

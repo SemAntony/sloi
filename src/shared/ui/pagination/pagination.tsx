@@ -137,7 +137,6 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
    * @default true
    */
   showPageSizeSelector?: boolean;
-  /** Accessible name of the <nav>; make it unique when several paginations share a page. */
   /**
    * Accessible name of the `<nav>`; make it unique when a page has several.
    * @default 'Pagination'

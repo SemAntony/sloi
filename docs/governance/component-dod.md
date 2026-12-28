@@ -42,9 +42,11 @@ Definition of Done обязателен для любого нового ком�
 
 - [ ] Обновлен changelog (если есть публичные изменения).
 - [ ] Для API-поведения/миграции добавлены notes.
+- [ ] TSDoc по [стандарту документации](./documentation-standard.md): `pnpm run docs:check` проходит.
 - [ ] Пройдены quality gates:
   - `pnpm run typecheck`
   - `pnpm run lint`
+  - `pnpm run docs:check`
   - `pnpm run test`
   - `pnpm run test:a11y`
   - `pnpm run storybook:build`

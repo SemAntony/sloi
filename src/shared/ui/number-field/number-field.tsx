@@ -15,7 +15,7 @@ function decimalPlaces(value: number): number {
   return fraction + (exponent ? Number(exponent) : 0);
 }
 
-/** Убирает float-ошибку шага: 0.2 + 0.1 = 0.30000000000000004 → 0.3. */
+/** Removes the floating point error of a step: 0.2 + 0.1 = 0.30000000000000004 becomes 0.3. */
 function roundToPrecision(result: number, start: number, step: number): number {
   const places = Math.min(Math.max(decimalPlaces(start), decimalPlaces(step)), 20);
   return Number(result.toFixed(places));
