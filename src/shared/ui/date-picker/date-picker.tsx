@@ -44,7 +44,7 @@ type DatePickerCommonProps = {
    */
   disabled?: boolean;
   /**
-   * Keeps a value selected once chosen. It does not block form submission.
+   * Keeps a value selected once chosen and blocks form submission while there is none.
    * @default false
    */
   required?: boolean;
@@ -61,7 +61,7 @@ type DatePickerCommonProps = {
    */
   max?: Date;
   /**
-   * Locale of the date text on the trigger. The calendar itself stays in English.
+   * Locale of the trigger text and of the calendar. The previous and next button names stay English.
    * @default navigator.language
    */
   locale?: string;
@@ -154,11 +154,11 @@ type DatePickerRangeProps = DatePickerCommonProps & {
  * - `value`, `defaultValue` - `Date`, `Date[]` or `DatePickerDateRange`, depending on `mode`
  * - `onValueChange` - Called when the selection changes
  * - `disabled` - Disables the trigger.
- * - `required` - Keeps a value selected once chosen. It does not block form submission.
+ * - `required` - Keeps a value selected once chosen and blocks form submission while there is none.
  * - `name` - Adds hidden inputs with `YYYY-MM-DD` values for native forms.
  * - `min` - Earliest selectable day (`Date`).
  * - `max` - Latest selectable day (`Date`).
- * - `locale` - Locale of the date text on the trigger. The calendar itself stays in English.
+ * - `locale` - Locale of the trigger text and of the calendar.
  * - `placeholder` - Trigger text without a value.
  * - `className` - Class of the wrapper.
  * - `triggerClassName` - Class of the trigger button.
@@ -208,6 +208,42 @@ const buildTriggerLabel = (mode: DatePickerMode, value: DatePickerValue, locale:
   return placeholder;
 };
 
+// Calendar texts in the requested locale, built with `Intl` so no locale files are bundled.
+const getCalendarLocalization = (locale: string) => {
+  const format = (options: Intl.DateTimeFormatOptions) => {
+    const formatter = new Intl.DateTimeFormat(locale, options);
+    return (date: Date) => formatter.format(date);
+  };
+  const month = format({ month: 'long' });
+  const caption = format({ month: 'long', year: 'numeric' });
+  const year = format({ year: 'numeric' });
+  const weekday = format({ weekday: 'short' });
+  const weekdayLong = format({ weekday: 'long' });
+  const day = format({ day: 'numeric' });
+  const fullDate = format({ dateStyle: 'full' });
+  const info = new Intl.Locale(locale) as Intl.Locale & {
+    weekInfo?: { firstDay: number };
+    getWeekInfo?: () => { firstDay: number };
+  };
+  const firstDay = (info.getWeekInfo?.() ?? info.weekInfo)?.firstDay;
+
+  return {
+    weekStartsOn: firstDay === undefined ? undefined : ((firstDay % 7) as 0 | 1 | 2 | 3 | 4 | 5 | 6),
+    formatters: {
+      formatCaption: caption,
+      formatMonthDropdown: month,
+      formatYearDropdown: year,
+      formatWeekdayName: weekday,
+      formatDay: day
+    },
+    labels: {
+      labelGrid: caption,
+      labelWeekday: weekdayLong,
+      labelDayButton: fullDate
+    }
+  };
+};
+
 const HiddenInput = (props: InputHTMLAttributes<HTMLInputElement>) => (
   <input type='hidden' style={{ display: 'none' }} {...props} />
 );
@@ -231,11 +267,11 @@ const HiddenInput = (props: InputHTMLAttributes<HTMLInputElement>) => (
  * - `value`, `defaultValue` - `Date`, `Date[]` or `DatePickerDateRange`, depending on `mode`
  * - `onValueChange` - Called when the selection changes
  * - `disabled` - Disables the trigger.
- * - `required` - Keeps a value selected once chosen. It does not block form submission.
+ * - `required` - Keeps a value selected once chosen and blocks form submission while there is none.
  * - `name` - Adds hidden inputs with `YYYY-MM-DD` values for native forms.
  * - `min` - Earliest selectable day (`Date`).
  * - `max` - Latest selectable day (`Date`).
- * - `locale` - Locale of the date text on the trigger. The calendar itself stays in English.
+ * - `locale` - Locale of the trigger text and of the calendar.
  * - `placeholder` - Trigger text without a value.
  * - `className` - Class of the wrapper.
  * - `triggerClassName` - Class of the trigger button.
@@ -246,7 +282,7 @@ const HiddenInput = (props: InputHTMLAttributes<HTMLInputElement>) => (
  * ### Returns
  * - A `<div>` with the trigger button; `ref` points to the `<div>`
  *
- * In `range` mode the popover closes after the first click, which selects a one-day range; open it again to pick the end.
+ * In `range` mode the popover closes after the second day is picked, so a range is at least two days.
  */
 export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>((rawProps, ref) => {
   const {
@@ -271,6 +307,16 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>((rawProps,
   const isControlled = Object.prototype.hasOwnProperty.call(rawProps, 'value');
   const selectedValue = (isControlled ? value : uncontrolledValue) as DatePickerValue;
   const localeCode = locale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US');
+
+  // Only an explicit `locale` localizes the calendar, so server and client markup stay the same.
+  const localization = useMemo(() => (locale ? getCalendarLocalization(locale) : undefined), [locale]);
+
+  const hasValue =
+    mode === 'range'
+      ? Boolean((selectedValue as DatePickerRangeValue)?.from && (selectedValue as DatePickerRangeValue)?.to)
+      : mode === 'multiple'
+        ? Boolean((selectedValue as DatePickerMultipleValue)?.length)
+        : Boolean(selectedValue);
 
   const disabledMatchers = useMemo<Matcher[] | undefined>(() => {
     const nextMatchers: Matcher[] = [];
@@ -335,6 +381,9 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>((rawProps,
           <PopoverContent className={cn(styles.content, contentClassName)} align='start'>
             <DayPicker
               lang={localeCode}
+              {...localization}
+              // Without `min` nights the first click selects a one-day range and closes the popover.
+              {...((mode === 'range' ? { min: 1 } : {}) as object)}
               mode={mode}
               selected={selectedValue as never}
               onSelect={commitValue as never}
@@ -348,6 +397,20 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>((rawProps,
           </PopoverContent>
         </PopoverPortal>
       </Popover>
+
+      {required ? (
+        // Hidden inputs are skipped by form validation, so this invisible one carries `required`.
+        <input
+          className={styles.validation}
+          tabIndex={-1}
+          aria-hidden='true'
+          required
+          disabled={disabled}
+          value={hasValue ? 'selected' : ''}
+          onChange={() => {}}
+          onFocus={(event) => (event.target.parentElement?.querySelector('button') as HTMLButtonElement | null)?.focus()}
+        />
+      ) : null}
 
       {name && mode === 'single' ? (
         <HiddenInput
