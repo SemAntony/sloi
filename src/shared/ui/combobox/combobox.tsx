@@ -152,7 +152,7 @@ export interface ComboboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
  * ### Returns
  * - A `<div>` with an `<input role="combobox">` and a popup listbox; `ref` points to the `<input>`
  *
- * The text of the input is also the filter: after a selection the list shows only options that match the selected label until the text is changed.
+ * The text of the input is also the filter; the label of the selected option does not filter the list.
  */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((rawProps, ref) => {
   const {
