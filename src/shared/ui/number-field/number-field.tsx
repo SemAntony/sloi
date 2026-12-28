@@ -2,6 +2,7 @@ import {
   forwardRef,
   useState,
   type ChangeEvent,
+  type FocusEvent,
   type InputHTMLAttributes
 } from 'react';
 import { cn } from '../../lib/cn/cn';
@@ -68,7 +69,7 @@ export type NumberFieldProps = Omit<
  * `NumberField` is a numeric input with optional stepper buttons.
  *
  * ## Features
- * - Clamps the value to numeric `min` and `max`, also while typing
+ * - Clamps the value to numeric `min` and `max` on blur and when stepping
  * - Avoids floating point noise when stepping (`0.2 + 0.1` gives `0.3`)
  * - Takes id, description, invalid, required and disabled state from a surrounding `Field`
  *
@@ -104,6 +105,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
     min,
     max,
     step = 1,
+    onBlur,
     ...props
   } = rawProps;
   const isControlled = Object.prototype.hasOwnProperty.call(rawProps, 'value');
@@ -117,6 +119,10 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
     const disabled = field.disabled;
     const [internalValue, setInternalValue] = useState<number | undefined>(defaultValue);
     const currentValue = isControlled ? value : internalValue;
+    // Text being typed. Kept apart from the value so `min` and `max` do not rewrite it mid-typing;
+    // it is shown only while the value is still the one it was typed against.
+    const [draft, setDraft] = useState<{ text: string; value: number | undefined } | null>(null);
+    const shownDraft = draft && Object.is(draft.value, currentValue) ? draft.text : null;
     const numericStep = typeof step === 'number' ? step : Number(step) || 1;
 
     const applyValue = (nextValue: number | undefined) => {
@@ -141,6 +147,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
       const rawValue = event.target.value;
       if (rawValue === '') {
+        setDraft({ text: rawValue, value: undefined });
         applyValue(undefined);
         onChange?.(event);
         return;
@@ -152,8 +159,25 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
         return;
       }
 
-      applyValue(clampValue(nextValue));
+      // An out-of-range number may be the start of a valid one, so it is not reported yet.
+      const inRange = clampValue(nextValue) === nextValue;
+      setDraft({ text: rawValue, value: inRange ? nextValue : currentValue });
+      if (inRange) {
+        applyValue(nextValue);
+      }
       onChange?.(event);
+    };
+
+    const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
+      if (shownDraft !== null && shownDraft !== '') {
+        const typed = Number(shownDraft);
+        const clamped = clampValue(typed);
+        if (clamped !== typed) {
+          applyValue(clamped);
+        }
+      }
+      setDraft(null);
+      onBlur?.(event);
     };
 
     const handleStep = (direction: 1 | -1) => {
@@ -163,6 +187,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
       const startValue =
         currentValue ?? (typeof min === 'number' ? min : direction > 0 ? 0 : numericStep);
       const nextValue = clampValue(roundToPrecision(startValue + numericStep * direction, startValue, numericStep));
+      setDraft(null);
       applyValue(nextValue);
     };
 
@@ -171,13 +196,14 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>((rawPr
         <input
           ref={ref}
           type='number'
-          value={currentValue ?? ''}
+          value={shownDraft ?? currentValue ?? ''}
           disabled={disabled}
           min={min}
           max={max}
           step={step}
           className={styles.input}
           onChange={handleChange}
+          onBlur={handleBlur}
           {...props}
           {...field.attributes}
           aria-invalid={invalid || props['aria-invalid']}
