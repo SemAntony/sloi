@@ -46,6 +46,21 @@ for (const file of readdirSync('dist').filter((name) => /\.d\.c?ts$/.test(name))
   if (match) errors.push(`dist/${file}: в публичных типах торчит тяжёлая зависимость (${match[0].trim()})`);
 }
 
+// The root entry must not reach heavy dependencies (docs/architecture/EXPORT-SUBPATHS.md, 2.5 item 2).
+const rootQueue = [...new Set(collectPaths(pkg.exports['.'] ?? {}))].filter((path) => /\.(c?js|mjs)$/.test(path));
+const rootVisited = new Set();
+while (rootQueue.length > 0) {
+  const current = rootQueue.pop();
+  if (rootVisited.has(current) || !existsSync(current)) continue;
+  rootVisited.add(current);
+  const content = readFileSync(current, 'utf8');
+  const heavy = content.match(new RegExp(`(?:from|import|require)\\s*\\(?\\s*['"](?:${HEAVY_DEPENDENCIES.map(escapeRegExp).join('|')})(?:/[^'"]*)?['"]`));
+  if (heavy) errors.push(`${current}: корень тянет тяжёлую зависимость (${heavy[0].trim()})`);
+  for (const match of content.matchAll(/(?:\bfrom|\bimport|\brequire\s*\()\s*\(?\s*["'](\.\/[^"']+)["']/g)) {
+    rootQueue.push(`${dirname(current)}/${match[1].slice(2)}`);
+  }
+}
+
 // Every runtime entry must be a client module, otherwise Next.js App Router would try to run client-only
 // code (hooks, effects) inside a Server Component.
 const isJsFile = (path) => /\.(c?js|mjs)$/.test(path);
