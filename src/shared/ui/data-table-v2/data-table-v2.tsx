@@ -1153,31 +1153,55 @@ function DataTableInner<T extends object>(
     ? normalizeSelectionKeys(rowSelection?.selectedKeys)
     : internalSelectedKeys;
 
+  // In server mode `data` is one page, so keys of other pages are kept.
   const activeSelectedKeys = useMemo(() => {
-    return activeSelectedKeysRaw.filter((key) => knownSelectionKeySet.has(key));
-  }, [activeSelectedKeysRaw, knownSelectionKeySet]);
+    return isServerMode
+      ? activeSelectedKeysRaw
+      : activeSelectedKeysRaw.filter((key) => knownSelectionKeySet.has(key));
+  }, [activeSelectedKeysRaw, isServerMode, knownSelectionKeySet]);
+
+  // Rows selected on pages that are no longer in `data` (server mode).
+  const [selectedRowCache, setSelectedRowCache] = useState(() => new Map<DataTableSelectionKey, T>());
+  const findRows = (keys: DataTableSelectionKey[]) => {
+    const currentRows = new Map(selectionRows.map((item) => [item.key, item.row]));
+    if (!isServerMode) {
+      const keySet = new Set(keys);
+      return selectionRows.filter((item) => keySet.has(item.key)).map((item) => item.row);
+    }
+    return keys.flatMap((key) => {
+      const row = currentRows.get(key) ?? selectedRowCache.get(key);
+      return row === undefined ? [] : [row];
+    });
+  };
 
   const selectedKeysSet = useMemo(() => new Set(activeSelectedKeys), [activeSelectedKeys]);
 
-  const selectedRows = useMemo(() => {
-    return selectionRows.filter((item) => selectedKeysSet.has(item.key)).map((item) => item.row);
-  }, [selectedKeysSet, selectionRows]);
+  const selectedRows = findRows(activeSelectedKeys);
 
   const selectedCount = activeSelectedKeys.length;
 
   const commitSelectedKeys = (nextSelectedKeys: Array<string | number>) => {
-    const normalizedKeys = normalizeSelectionKeys(nextSelectedKeys).filter((key) => knownSelectionKeySet.has(key));
+    const normalizedKeys = normalizeSelectionKeys(nextSelectedKeys).filter(
+      (key) => isServerMode || knownSelectionKeySet.has(key)
+    );
+    const nextSelectedRows = findRows(normalizedKeys);
+    if (isServerMode) {
+      const currentRows = new Map(selectionRows.map((item) => [item.key, item.row]));
+      setSelectedRowCache(
+        new Map(
+          normalizedKeys.flatMap((key) => {
+            const row = currentRows.get(key) ?? selectedRowCache.get(key);
+            return row === undefined ? [] : [[key, row] as const];
+          })
+        )
+      );
+    }
     if (!isSelectionControlled) {
       setInternalSelectedKeys(normalizedKeys);
     }
-    if (rowSelection?.onSelectedKeysChange) {
-      const selectedKeySet = new Set(normalizedKeys);
-      const nextSelectedRows = selectionRows
-        .filter((item) => selectedKeySet.has(item.key))
-        .map((item) => item.row);
-      rowSelection.onSelectedKeysChange(normalizedKeys, nextSelectedRows);
-    }
+    rowSelection?.onSelectedKeysChange?.(normalizedKeys, nextSelectedRows);
   };
+
 
   const displayRows = useMemo(() => {
     return displayData.map((row, index) => {
@@ -1562,7 +1586,8 @@ function DataTableInner<T extends object>(
   };
 
   const handleRowKeyDown = (event: KeyboardEvent<HTMLTableRowElement>, row: T, index: number) => {
-    if (!onRowClick) {
+    // Keys pressed on a control inside the row belong to that control.
+    if (!onRowClick || event.target !== event.currentTarget) {
       return;
     }
 
@@ -2058,6 +2083,6 @@ DataTableV2Base.displayName = 'DataTableV2';
  * ### Returns
  * - A `<div>` with the toolbar, table and pagination; `ref` points to the `<div>`
  *
- * Known limitations: in server mode selection is lost between pages. With `onRowClick`, Enter and Space on a control inside a row trigger the row instead of the control. Virtualization works within the current page, so raise `pageSize` or hide pagination for long lists.
+ * In server mode selection is kept between pages. Virtualization works within the current page, so raise `pageSize` or hide pagination for long lists.
  */
 export const DataTableV2 = DataTableV2Base as DataTableV2Component;
