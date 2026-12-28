@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -41,7 +42,7 @@ const formatFileSize = (bytes: number) => {
  * - `maxFileSize` - Largest size of one file in bytes.
  * - `disabled` - Disables adding and removing.
  * - `required` - Marks the file input as required while the list is empty.
- * - `name` - Name of the file input. The input is emptied after each selection, so read files from `onFilesChange`, not from a native form submit.
+ * - `name` - Field name of the files in the surrounding form
  * - `emptyHint` - Text of the drop zone.
  * - Other `<div>` attributes go to the wrapper
  */
@@ -90,7 +91,8 @@ export interface FileUploaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 
    */
   required?: boolean;
   /**
-   * Name of the file input. The input is emptied after each selection, so read files from `onFilesChange`, not from a native form submit.
+   * Field name under which the selected and dropped files are sent with the surrounding `<form>`.
+   * Use `encType="multipart/form-data"` for a native submit.
    */
   name?: string;
   /**
@@ -124,7 +126,7 @@ export interface FileUploaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  * - `maxFileSize` - Largest size of one file in bytes.
  * - `disabled` - Disables adding and removing.
  * - `required` - Marks the file input as required while the list is empty.
- * - `name` - Name of the file input. The input is emptied after each selection, so read files from `onFilesChange`, not from a native form submit.
+ * - `name` - Field name of the files in the surrounding form
  * - `emptyHint` - Text of the drop zone.
  * - Other `<div>` attributes go to the wrapper
  *
@@ -153,6 +155,20 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>((rawPr
   const [isDragActive, setIsDragActive] = useState(false);
   const [internalFiles, setInternalFiles] = useState<File[]>(defaultFiles);
   const activeFiles = isControlled ? files ?? [] : internalFiles;
+
+  // The file input is emptied after each selection (so the same file can be picked again) and never
+  // holds dropped files, so the current list is added to the form data directly.
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    if (!form || !name || disabled) {
+      return;
+    }
+    const appendFiles = (event: FormDataEvent) => {
+      activeFiles.forEach((file) => event.formData.append(name, file));
+    };
+    form.addEventListener('formdata', appendFiles);
+    return () => form.removeEventListener('formdata', appendFiles);
+  });
 
   const commitFiles = (nextFiles: File[]) => {
     if (!isControlled) {
@@ -265,7 +281,6 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>((rawPr
         ref={inputRef}
         className={styles.input}
         type='file'
-        name={name}
         accept={accept}
         multiple={multiple}
         disabled={disabled}
