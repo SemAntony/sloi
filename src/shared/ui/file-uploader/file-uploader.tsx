@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -27,21 +28,111 @@ const formatFileSize = (bytes: number) => {
   return `${value.toFixed(1)} ${units[unitIndex]}`;
 };
 
+/**
+ * Props of {@link FileUploader}.
+ *
+ * ### Props
+ * - `files` - Selected files when controlled (`File[]`).
+ * - `defaultFiles` - Initial files when uncontrolled (`File[]`).
+ * - `onFilesChange` - Called with the new list after adding or removing files.
+ * - `onFileReject` - Called for a file over `maxFileSize` (`'max-size'`) or over `maxFiles` (`'max-files'`).
+ * - `accept` - File types offered in the system dialog. Dropped files are not checked against it.
+ * - `multiple` - Allows several files; new ones are added to the list.
+ * - `maxFiles` - Largest number of files.
+ * - `maxFileSize` - Largest size of one file in bytes.
+ * - `disabled` - Disables adding and removing.
+ * - `required` - Marks the file input as required while the list is empty.
+ * - `name` - Field name of the files in the surrounding form
+ * - `emptyHint` - Text of the drop zone.
+ * - Other `<div>` attributes go to the wrapper
+ */
 export interface FileUploaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> {
+  /**
+   * Selected files when controlled (`File[]`).
+   */
   files?: File[];
+  /**
+   * Initial files when uncontrolled (`File[]`).
+   */
   defaultFiles?: File[];
+  /**
+   * Called with the new list after adding or removing files.
+   */
   onFilesChange?: (files: File[]) => void;
+  /**
+   * Called for a file over `maxFileSize` (`'max-size'`) or over `maxFiles` (`'max-files'`).
+   */
   onFileReject?: (file: File, reason: 'max-size' | 'max-files') => void;
+  /**
+   * File types offered in the system dialog. Dropped files are not checked against it.
+   */
   accept?: string;
+  /**
+   * Allows several files; new ones are added to the list.
+   * @default false
+   */
   multiple?: boolean;
+  /**
+   * Largest number of files.
+   */
   maxFiles?: number;
+  /**
+   * Largest size of one file in bytes.
+   */
   maxFileSize?: number;
+  /**
+   * Disables adding and removing.
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Marks the file input as required while the list is empty.
+   * @default false
+   */
   required?: boolean;
+  /**
+   * Field name under which the selected and dropped files are sent with the surrounding `<form>`.
+   * Use `encType="multipart/form-data"` for a native submit.
+   */
   name?: string;
+  /**
+   * Text of the drop zone.
+   * @default 'Drop files here or click to upload.'
+   */
   emptyHint?: string;
 }
 
+/**
+ * `FileUploader` is a drop zone and file dialog with a list of selected files. It does not upload them.
+ *
+ * ## Features
+ * - Drag and drop, click, Enter and Space
+ * - Size and count limits with a rejection callback
+ * - Skips duplicates by name, size and modification time
+ *
+ * ## Examples
+ * ```tsx
+ * <FileUploader multiple maxFiles={3} maxFileSize={5 * 1024 * 1024} onFilesChange={setFiles} />
+ * ```
+ *
+ * ### Props
+ * - `files` - Selected files when controlled (`File[]`).
+ * - `defaultFiles` - Initial files when uncontrolled (`File[]`).
+ * - `onFilesChange` - Called with the new list after adding or removing files.
+ * - `onFileReject` - Called for a file over `maxFileSize` (`'max-size'`) or over `maxFiles` (`'max-files'`).
+ * - `accept` - File types offered in the system dialog. Dropped files are not checked against it.
+ * - `multiple` - Allows several files; new ones are added to the list.
+ * - `maxFiles` - Largest number of files.
+ * - `maxFileSize` - Largest size of one file in bytes.
+ * - `disabled` - Disables adding and removing.
+ * - `required` - Marks the file input as required while the list is empty.
+ * - `name` - Field name of the files in the surrounding form
+ * - `emptyHint` - Text of the drop zone.
+ * - Other `<div>` attributes go to the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with the drop zone, a file input and the file list; `ref` points to the `<div>`
+ */
 export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>((rawProps, ref) => {
   const {
     className,
@@ -64,6 +155,20 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>((rawPr
   const [isDragActive, setIsDragActive] = useState(false);
   const [internalFiles, setInternalFiles] = useState<File[]>(defaultFiles);
   const activeFiles = isControlled ? files ?? [] : internalFiles;
+
+  // The file input is emptied after each selection (so the same file can be picked again) and never
+  // holds dropped files, so the current list is added to the form data directly.
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    if (!form || !name || disabled) {
+      return;
+    }
+    const appendFiles = (event: FormDataEvent) => {
+      activeFiles.forEach((file) => event.formData.append(name, file));
+    };
+    form.addEventListener('formdata', appendFiles);
+    return () => form.removeEventListener('formdata', appendFiles);
+  });
 
   const commitFiles = (nextFiles: File[]) => {
     if (!isControlled) {
@@ -176,7 +281,6 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>((rawPr
         ref={inputRef}
         className={styles.input}
         type='file'
-        name={name}
         accept={accept}
         multiple={multiple}
         disabled={disabled}

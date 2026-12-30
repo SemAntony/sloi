@@ -12,31 +12,148 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverPortal } from '../primit
 import { cn } from '../../lib/cn/cn';
 import styles from './combobox.module.scss';
 
-// Объявлен локально (структурно совпадает с типом из headless-core),
-// чтобы публичные d.ts не ссылались на непубликуемый @sloi/headless-core.
+/** One option of a {@link Combobox}. Declared locally so the published types do not depend on `@sloi/headless-core`. */
 export type ComboboxOption = {
+  /**
+   * Unique value reported by `onValueChange`.
+   */
   value: string;
+  /**
+   * Text shown in the list and in the input.
+   */
   label: string;
+  /**
+   * Makes the option not selectable.
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Extra words the search also matches.
+   */
   keywords?: string[];
 };
 
+/**
+ * Props of {@link Combobox}.
+ *
+ * ### Props
+ * - `options` - Options of the list (`ComboboxOption[]`).
+ * - `value` - Selected value when controlled (`string`).
+ * - `defaultValue` - Initially selected value when uncontrolled (`string`).
+ * - `onValueChange` - Called with the selected value, or `undefined` after clearing.
+ * - `searchValue` - Text of the input when controlled (`string`).
+ * - `defaultSearchValue` - Initial text of the input when uncontrolled (`string`).
+ * - `onSearchValueChange` - Called when the text of the input changes.
+ * - `placeholder` - Placeholder of the input.
+ * - `emptyMessage` - Text shown when nothing matches.
+ * - `invalid` - Marks the input as invalid.
+ * - `clearable` - Shows a button that clears the value and the text.
+ * - `contentClassName` - Class of the popup.
+ * - `inputClassName` - Class of the input.
+ * - Other `<input>` attributes. `name` adds a hidden input with the selected value; `className` goes to the wrapper
+ */
 export interface ComboboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange'> {
+  /**
+   * Options of the list (`ComboboxOption[]`).
+   */
   options: ComboboxOption[];
+  /**
+   * Selected value when controlled (`string`).
+   */
   value?: string;
+  /**
+   * Initially selected value when uncontrolled (`string`).
+   */
   defaultValue?: string;
+  /**
+   * Called with the selected value, or `undefined` after clearing.
+   */
   onValueChange?: (value: string | undefined) => void;
+  /**
+   * Text of the input when controlled (`string`).
+   */
   searchValue?: string;
+  /**
+   * Initial text of the input when uncontrolled (`string`).
+   */
   defaultSearchValue?: string;
+  /**
+   * Called when the text of the input changes.
+   */
   onSearchValueChange?: (value: string) => void;
+  /**
+   * Placeholder of the input.
+   * @default 'Search...'
+   */
   placeholder?: string;
+  /**
+   * Text shown when nothing matches.
+   * @default 'No options found.'
+   */
   emptyMessage?: string;
+  /**
+   * Marks the input as invalid.
+   * @default false
+   */
   invalid?: boolean;
+  /**
+   * Shows a button that clears the value and the text.
+   * @default true
+   */
   clearable?: boolean;
+  /**
+   * Class of the popup.
+   */
   contentClassName?: string;
+  /**
+   * Class of the input.
+   */
   inputClassName?: string;
 }
 
+/**
+ * `Combobox` is a text input with a filtered list of options to pick one from.
+ *
+ * ## Features
+ * - Filters by label, value and keywords, ignoring case
+ * - Arrow keys, Enter and Escape
+ * - Optional clear button
+ * - Controlled or uncontrolled value and search text
+ *
+ * ## Examples
+ * ```tsx
+ * <Combobox
+ *   aria-label='Country'
+ *   options={[
+ *     { value: 'am', label: 'Armenia' },
+ *     { value: 'ge', label: 'Georgia' }
+ *   ]}
+ *   value={country}
+ *   onValueChange={setCountry}
+ * />
+ * ```
+ *
+ * ### Props
+ * - `options` - Options of the list (`ComboboxOption[]`).
+ * - `value` - Selected value when controlled (`string`).
+ * - `defaultValue` - Initially selected value when uncontrolled (`string`).
+ * - `onValueChange` - Called with the selected value, or `undefined` after clearing.
+ * - `searchValue` - Text of the input when controlled (`string`).
+ * - `defaultSearchValue` - Initial text of the input when uncontrolled (`string`).
+ * - `onSearchValueChange` - Called when the text of the input changes.
+ * - `placeholder` - Placeholder of the input.
+ * - `emptyMessage` - Text shown when nothing matches.
+ * - `invalid` - Marks the input as invalid.
+ * - `clearable` - Shows a button that clears the value and the text.
+ * - `contentClassName` - Class of the popup.
+ * - `inputClassName` - Class of the input.
+ * - Other `<input>` attributes. `name` adds a hidden input with the selected value; `className` goes to the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with an `<input role="combobox">` and a popup listbox; `ref` points to the `<input>`
+ *
+ * The text of the input is also the filter; the label of the selected option does not filter the list.
+ */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((rawProps, ref) => {
   const {
     className,

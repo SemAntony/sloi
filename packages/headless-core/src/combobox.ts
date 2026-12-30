@@ -101,7 +101,9 @@ export const useComboboxController = ({
   }, [isSearchControlled, resolvedSearchValue, selectedOption, setResolvedSearchValue]);
 
   const filteredOptions = useMemo(() => {
-    const query = resolvedSearchValue.trim().toLowerCase();
+    // The label of the selected option in the input is not a search: reopening must list everything.
+    const isSelectedLabel = resolvedSearchValue === selectedOption?.label;
+    const query = isSelectedLabel ? '' : resolvedSearchValue.trim().toLowerCase();
     if (!query) {
       return options;
     }
@@ -117,7 +119,7 @@ export const useComboboxController = ({
 
       return (option.keywords ?? []).some((keyword) => keyword.toLowerCase().includes(query));
     });
-  }, [options, resolvedSearchValue]);
+  }, [options, resolvedSearchValue, selectedOption]);
 
   // Сброс активного индекса при смене списка или открытия/закрытия: вычисляем во время рендера
   // (паттерн «adjust state on prop change»), без эффекта и лишнего рендера со старым индексом.
@@ -132,7 +134,10 @@ export const useComboboxController = ({
     activeBasis.resolvedOpen !== resolvedOpen
   ) {
     setActiveBasis({ filteredOptions, resolvedOpen });
-    setActiveIndex(resolvedOpen ? filteredOptions.findIndex((option) => !option.disabled) : -1);
+    // The selected option starts as active, so Enter right after reopening keeps the choice.
+    const selectedIndex = filteredOptions.findIndex((option) => option.value === selectedValue && !option.disabled);
+    const firstEnabledIndex = filteredOptions.findIndex((option) => !option.disabled);
+    setActiveIndex(resolvedOpen ? (selectedIndex >= 0 ? selectedIndex : firstEnabledIndex) : -1);
   }
 
   const commitValue = useCallback(

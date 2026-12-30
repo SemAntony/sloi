@@ -113,29 +113,21 @@ import '@sloi/ui-kit/styles.css';
 import { DataTableV2 } from '@sloi/ui-kit/data-table-v2';
 import { DatePicker } from '@sloi/ui-kit/date-picker';
 
-// tokens-only consumption (без компонентов):
-import '@sloi/tokens/css/styles.css';
 ```
+
+Режима «только токены» для внешних потребителей нет: `@sloi/tokens` не публикуется (его CSS вшит в `@sloi/ui-kit/styles.css`). Внутри этого монорепозитория (Storybook, `src/dev`) токены подключаются напрямую: `import '@sloi/tokens/css/styles.css'`. Если токены понадобятся без компонентов, пакет придётся опубликовать отдельно (шаги описаны ниже).
 
 ### Подпути экспорта
 
-Корень `@sloi/ui-kit` остаётся главным входом. `DataTableV2` и `DatePicker` вынесены в `@sloi/ui-kit/data-table-v2` и `@sloi/ui-kit/date-picker`, чтобы потребитель, который их не использует, не платил за них размером: ES-бандлер потребителя отбрасывает неиспользуемое, а после следующего major корень физически перестанет на них ссылаться (корневой JS ≈20 KB gzip против ≈55 KB с ними). Импорт этих двух компонентов из корня пока работает, но помечен `@deprecated` и будет удалён в следующем major; при `require()` корня они пока загружаются целиком. CSS общий: подключайте один `@sloi/ui-kit/styles.css`. `react-day-picker` устанавливается автоматически как зависимость пакета. Критерии выноса и правила для новых подпутей: `docs/architecture/EXPORT-SUBPATHS.md`.
+Корень `@sloi/ui-kit` остаётся главным входом. `DataTableV2` и `DatePicker` вынесены в `@sloi/ui-kit/data-table-v2` и `@sloi/ui-kit/date-picker`, чтобы потребитель, который их не использует, не платил за них размером: ES-бандлер потребителя отбрасывает неиспользуемое, с версии 2.0.0 корень на них не ссылается (см. [переход на 2.0](docs/adoption/migration-2.0.md)). CSS общий: подключайте один `@sloi/ui-kit/styles.css`. `react-day-picker` устанавливается автоматически как зависимость пакета. Критерии выноса и правила для новых подпутей: `docs/architecture/EXPORT-SUBPATHS.md`.
 
 ### Select: значение и сброс
 
 `Select` работает в двух режимах: неуправляемом (`defaultValue`, без `defaultValue` показывается плейсхолдер) и управляемом (`value` + `onValueChange`). Режим выбирается по наличию `value` и не должен меняться в течение жизни компонента. Чтобы сбросить управляемый `Select` к плейсхолдеру, передайте `value=''`, а не `undefined`: `undefined` вернул бы компонент к внутреннему состоянию.
 
-### Каскадный слой `sloi` (необязательный)
+### Каскадный слой `sloi`
 
-Файлы по умолчанию (`styles.css`, `base.css`, `presets/*.css`) не используют слои. Для приложений, где свои стили или утилиты (например, Tailwind v4) должны перебивать kit простым классом, есть копии тех же правил внутри `@layer sloi`:
-
-```ts
-import '@sloi/ui-kit/layered/styles.css';
-import '@sloi/ui-kit/layered/base.css'; // необязательно
-import '@sloi/ui-kit/layered/presets/accent-violet.css'; // необязательно
-```
-
-Неслоёный CSS всегда сильнее слоёного, поэтому свой класс побеждает без повышения специфичности и без `!important`; `:root { --sloi-space-2: ... }` у потребителя тоже побеждает. Подключайте **только слоёные** варианты (не смешивайте со стандартными), иначе неслоёный файл перебьёт слоёные токены.
+С версии 2.0.0 все стили пакета (`styles.css`, `base.css`, `presets/*.css`) лежат в `@layer sloi`. Неслоёный CSS всегда сильнее слоёного, поэтому свой класс перебивает kit без повышения специфичности и без `!important`.
 
 Порядок слоёв объявите один раз в начале главной таблицы стилей, до импортов:
 
@@ -143,9 +135,9 @@ import '@sloi/ui-kit/layered/presets/accent-violet.css'; // необязател
 @layer base, sloi, components, utilities;
 ```
 
-Kit этот порядок не объявляет. Без строки порядок слоёв зависит от того, какой файл подключён первым, и, например, reset Tailwind (`@layer base`), подключённый после kit, окажется сильнее стилей компонентов. Глобальный reset без слоя (`button { padding: 0 }`) при слоёной сборке сильнее kit, положите его в `@layer base { ... }`.
+Kit этот порядок не объявляет. Без строки порядок слоёв зависит от того, какой файл подключён первым, и, например, reset Tailwind (`@layer base`), подключённый после kit, окажется сильнее стилей компонентов. Глобальный reset без слоя (`button { padding: 0 }`) сильнее kit: положите его в `@layer base { ... }`.
 
-Требования: Chrome 99, Safari 15.4, Firefox 97 и новее; старые браузеры игнорируют блок целиком. Слой по умолчанию запланирован в 2.0.0 (ROADMAP D50). Проверка каскада в Chromium, Firefox и WebKit: `pnpm build && pnpm verify:layers`.
+Требования: Chrome 99, Safari 15.4, Firefox 97 и новее; старые браузеры игнорируют стили kit целиком. Пути `@sloi/ui-kit/layered/*` из 1.x работают, но deprecated: это те же файлы. Переход: [migration-2.0](docs/adoption/migration-2.0.md). Проверка каскада в Chromium, Firefox и WebKit: `pnpm build && pnpm verify:layers`.
 
 ### Базовый слой (необязательный)
 
@@ -153,7 +145,7 @@ Kit этот порядок не объявляет. Без строки пор�
 
 ```ts
 import '@sloi/ui-kit/styles.css';
-import '@sloi/ui-kit/base.css'; // или '@sloi/tokens/css/base.css' при работе только с токенами
+import '@sloi/ui-kit/base.css';
 ```
 
 Он задаёт `box-sizing`, `body` (шрифт, размер, цвет, фон из токенов), наследование шрифта у `button/input/select/textarea` и `color-scheme` для светлой и тёмной темы. Все селекторы обёрнуты в `:where()` (нулевая специфичность), поэтому свои глобальные стили перекрывают их без `!important`. Если у приложения уже есть свой reset и шрифты, файл подключать не нужно.
@@ -221,7 +213,7 @@ import { BrandIcon, BrandGitHub } from '@sloi/ui-kit/icons/brands';
 Пример:
 
 ```tsx
-import { DataTableV2 } from '@sloi/ui-kit';
+import { DataTableV2 } from '@sloi/ui-kit/data-table-v2';
 
 <DataTableV2
   data={rows}

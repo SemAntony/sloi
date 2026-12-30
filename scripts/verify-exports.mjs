@@ -5,7 +5,7 @@
 // 3. каждая JS-точка входа начинается с 'use client' (контракт для Server Components, ROADMAP D43),
 //    кроме server-safe подпутей (чистые данные, граф импортов только из относительных чанков без директивы, ROADMAP I3);
 // 4. в бандле нет dev-рантайма JSX (`jsxDEV`);
-// 5. CSS по умолчанию (style.css, base.css, пресеты) без слоя (контракт 1.x), а dist/layered/* целиком в `@layer sloi` (ROADMAP D49, D50).
+// 5. весь CSS (по умолчанию и deprecated-алиасы dist/layered/*) лежит в `@layer sloi` (ROADMAP D50).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -44,6 +44,21 @@ const heavyImport = new RegExp(
 for (const file of readdirSync('dist').filter((name) => /\.d\.c?ts$/.test(name))) {
   const match = readFileSync(`dist/${file}`, 'utf8').match(heavyImport);
   if (match) errors.push(`dist/${file}: в публичных типах торчит тяжёлая зависимость (${match[0].trim()})`);
+}
+
+// The root entry must not reach heavy dependencies (docs/architecture/EXPORT-SUBPATHS.md, 2.5 item 2).
+const rootQueue = [...new Set(collectPaths(pkg.exports['.'] ?? {}))].filter((path) => /\.(c?js|mjs)$/.test(path));
+const rootVisited = new Set();
+while (rootQueue.length > 0) {
+  const current = rootQueue.pop();
+  if (rootVisited.has(current) || !existsSync(current)) continue;
+  rootVisited.add(current);
+  const content = readFileSync(current, 'utf8');
+  const heavy = content.match(new RegExp(`(?:from|import|require)\\s*\\(?\\s*['"](?:${HEAVY_DEPENDENCIES.map(escapeRegExp).join('|')})(?:/[^'"]*)?['"]`));
+  if (heavy) errors.push(`${current}: корень тянет тяжёлую зависимость (${heavy[0].trim()})`);
+  for (const match of content.matchAll(/(?:\bfrom|\bimport|\brequire\s*\()\s*\(?\s*["'](\.\/[^"']+)["']/g)) {
+    rootQueue.push(`${dirname(current)}/${match[1].slice(2)}`);
+  }
 }
 
 // Every runtime entry must be a client module, otherwise Next.js App Router would try to run client-only
@@ -111,8 +126,7 @@ for (const file of readdirSync('dist').filter((name) => /\.(c?js|mjs)$/.test(nam
   }
 }
 
-// D49: the default CSS must stay unlayered in 1.x (a layer by default is a breaking change, planned for 2.0.0),
-// while the opt-in copies under dist/layered must sit entirely inside `@layer sloi`.
+// D50: every CSS file is inside `@layer sloi`; dist/layered/* are deprecated aliases of the default files.
 const listCss = (directory) =>
   existsSync(directory) ? readdirSync(directory).filter((name) => name.endsWith('.css')).map((name) => `${directory}/${name}`) : [];
 const isLayered = (file) => {
@@ -124,11 +138,8 @@ const layeredCss = ['dist/layered/style.css', 'dist/layered/base.css', ...listCs
 for (const file of [...defaultCss, ...layeredCss]) {
   if (!existsSync(file)) errors.push(`${file}: файла нет`);
 }
-for (const file of defaultCss.filter(existsSync)) {
-  if (isLayered(file)) errors.push(`${file}: CSS по умолчанию не должен быть в @layer в 1.x (breaking, ROADMAP D50)`);
-}
-for (const file of layeredCss.filter(existsSync)) {
-  if (!isLayered(file)) errors.push(`${file}: CSS не обёрнут в @layer sloi (ROADMAP D49)`);
+for (const file of [...defaultCss, ...layeredCss].filter(existsSync)) {
+  if (!isLayered(file)) errors.push(`${file}: CSS не обёрнут в @layer sloi (ROADMAP D50)`);
 }
 if (listCss('dist/layered/presets').length !== listCss('dist/presets').length) {
   errors.push('dist/layered/presets: число пресетов не совпадает с dist/presets');

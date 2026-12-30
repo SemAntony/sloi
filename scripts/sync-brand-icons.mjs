@@ -116,9 +116,11 @@ try {
 `
 
   const catalogSource = `${header('Brand metadata: plain data, safe to read from Server Components (no imports, no client directive).')}
+/** Metadata of one brand mark. */
 export type BrandCatalogEntry = {
   /** Public export name, for example \`BrandGitHub\`. */
   readonly name: string
+  /** Name of the brand. */
   readonly title: string
   /** Official brand colour, used by the \`brand\` variant. */
   readonly color: string
@@ -132,12 +134,22 @@ export type BrandCatalogEntry = {
   readonly recolorRestricted: boolean
 }
 
+/** Metadata of every brand mark, safe to read in Server Components. */
 export const BRAND_CATALOG = ${JSON.stringify(catalog, null, 2)} as const satisfies ReadonlyArray<BrandCatalogEntry>
 
+/** Export name of a brand mark. */
 export type BrandName = (typeof BRAND_CATALOG)[number]['name']
 
+/** Number of brand marks. */
 export const BRAND_CATALOG_COUNT = BRAND_CATALOG.length
 
+/**
+ * Finds the metadata of a brand mark by its export name.
+ *
+ * @param name - Export name, for example BrandGitHub.
+ * @returns The entry, or undefined for an unknown name.
+ * @example getBrandCatalogEntry('BrandGitHub')?.color
+ */
 export const getBrandCatalogEntry = (name: string): BrandCatalogEntry | undefined =>
   BRAND_CATALOG.find((entry) => entry.name === name)
 `

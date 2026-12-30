@@ -9,18 +9,74 @@ import { cn } from '../../lib/cn/cn';
 import { useFieldControl } from '../../lib/field/field-context';
 import styles from './search-input.module.scss';
 
+/**
+ * Props of {@link SearchInput}.
+ *
+ * ### Props
+ * - `value` - Controlled value (`string`). Passing the prop, even as `undefined`, makes the component controlled.
+ * - `defaultValue` - Initial value when uncontrolled (`string`).
+ * - `onValueChange` - Called with the new text, also after clearing.
+ * - `onChange` - Native change event. Not called when the value is cleared.
+ * - `onClear` - Called after the value is cleared with the button or Escape.
+ * - `invalid` - Marks the control as invalid. A surrounding `Field` with an error does it too.
+ * - Other `<input>` attributes except `type` (`placeholder` defaults to `'Search'`); `className` goes to the wrapper
+ */
 export type SearchInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'type' | 'value' | 'defaultValue' | 'onChange'
 > & {
+  /**
+   * Controlled value (`string`). Passing the prop, even as `undefined`, makes the component controlled.
+   */
   value?: string;
+  /**
+   * Initial value when uncontrolled (`string`).
+   */
   defaultValue?: string;
+  /**
+   * Called with the new text, also after clearing.
+   */
   onValueChange?: (value: string) => void;
+  /**
+   * Native change event. Not called when the value is cleared.
+   */
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  /**
+   * Called after the value is cleared with the button or Escape.
+   */
   onClear?: () => void;
+  /**
+   * Marks the control as invalid. A surrounding `Field` with an error does it too.
+   * @default false
+   */
   invalid?: boolean;
 };
 
+/**
+ * `SearchInput` is a search field with a clear button.
+ *
+ * ## Features
+ * - Clears with the button or the Escape key
+ * - Takes id, description, invalid, required and disabled state from a surrounding `Field`
+ * - Controlled or uncontrolled
+ *
+ * ## Examples
+ * ```tsx
+ * <SearchInput aria-label='Search users' value={query} onValueChange={setQuery} />
+ * ```
+ *
+ * ### Props
+ * - `value` - Controlled value (`string`). Passing the prop, even as `undefined`, makes the component controlled.
+ * - `defaultValue` - Initial value when uncontrolled (`string`).
+ * - `onValueChange` - Called with the new text, also after clearing.
+ * - `onChange` - Native change event. Not called when the value is cleared.
+ * - `onClear` - Called after the value is cleared with the button or Escape.
+ * - `invalid` - Marks the control as invalid. A surrounding `Field` with an error does it too.
+ * - Other `<input>` attributes except `type` (`placeholder` defaults to `'Search'`); `className` goes to the wrapper
+ *
+ * ### Returns
+ * - A `<div>` with `<input type="search">` and the clear button; `ref` points to the `<input>`
+ */
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>((rawProps, ref) => {
   const {
     className,

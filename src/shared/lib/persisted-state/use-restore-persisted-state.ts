@@ -14,21 +14,21 @@ const readRawFromStorage = (storageKey: string): string | null => {
 };
 
 export type PersistedStateRestore = {
-  /** Один раз на ключ: сырое значение из localStorage (или null) в рендере, где его нужно применить. */
+  /** Once per key: the raw `localStorage` value (or null), in the render where it has to be applied. */
   restore: { raw: string | null } | null;
-  /** Восстановление для текущего ключа выполнено: только после этого можно писать состояние обратно. */
+  /** The current key has been restored; only now may the state be written back. */
   isRestored: boolean;
 };
 
 /**
- * Восстановление сохранённого состояния без эффекта и без расхождения при гидратации.
+ * Restores persisted state without an effect and without a hydration mismatch.
  *
- * `useSyncExternalStore` с серверным снимком `false` гарантирует, что при SSR и первом рендере гидратации
- * состояние совпадает с серверным (значения по умолчанию), а в клиентском рендере localStorage читается
- * сразу, до первого коммита, без кадра со значениями по умолчанию.
+ * `useSyncExternalStore` with the server snapshot `false` keeps SSR and the first hydration render equal to the
+ * server (default values), while a client render reads `localStorage` before the first commit, with no frame
+ * of default values.
  *
- * Применять `restore` нужно в самом рендере (условный setState), он приходит один раз на каждый ключ.
- * Запись обратно в хранилище должна ждать `isRestored`, иначе значения по умолчанию затрут сохранённые.
+ * Apply `restore` during render (a conditional setState); it arrives once per key. Writing back to the storage
+ * must wait for `isRestored`, otherwise default values would overwrite the saved ones.
  */
 export const useRestorePersistedState = (storageKey: string | undefined): PersistedStateRestore => {
   const isClient = useSyncExternalStore(subscribeNever, getClientSnapshot, getServerSnapshot);

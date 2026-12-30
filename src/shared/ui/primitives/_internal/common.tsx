@@ -7,9 +7,8 @@ type GlyphProps = HTMLAttributes<HTMLSpanElement>;
 type IconGlyph = ComponentProps<typeof Icon>['icon'];
 
 /**
- * Декоративная иконка-индикатор для примитивов. Размер задаётся через `font-size`
- * родителя (svg = 1em), как у прежнего текстового глифа, поэтому существующие стили
- * `.chevron`/`.checkIcon` продолжают работать.
+ * Decorative indicator icon of the primitives. Its size follows the `font-size` of the parent (svg = 1em),
+ * so the `.chevron` and `.checkIcon` styles keep working.
  */
 const createGlyph = (icon: IconGlyph, displayName: string) => {
   const Glyph = ({ className, ...props }: GlyphProps) => (
@@ -21,7 +20,7 @@ const createGlyph = (icon: IconGlyph, displayName: string) => {
   return Glyph;
 };
 
-/** Точки нет в курируемом наборе иконок, поэтому это простой svg-круг без lucide. */
+/** The curated icon set has no dot, so this is a plain svg circle without lucide. */
 export const DotIcon = ({ className, ...props }: GlyphProps) => (
   <span aria-hidden {...props} className={cn(styles.glyph, className)}>
     <svg viewBox='0 0 8 8' focusable='false'>

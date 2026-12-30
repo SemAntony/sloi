@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0
+
+### Major Changes
+
+- 0ba6f4d: **Breaking:** `styles.css`, `base.css` and `presets/*.css` are now inside `@layer sloi`. Unlayered CSS of your app, including global resets, overrides component styles. Before: `button { padding: 0 }` lost to the kit. After: put it in `@layer base` and declare `@layer base, sloi, components, utilities;`. Requires Chrome 99, Safari 15.4, Firefox 97. `layered/*` paths are deprecated. See `docs/adoption/migration-2.0.md`.
+- 3e05745: **Breaking:** `DatePicker`, `DataTableV2` and their types are no longer exported from the package root. Import them from `@sloi/ui-kit/date-picker` and `@sloi/ui-kit/data-table-v2`. See `docs/adoption/migration-2.0.md`.
+
+### Patch Changes
+
+- 9eb7f8a: `FileUploader` with `name` now sends the selected and dropped files with the surrounding form.
+- a74d915: `DatePicker`: a range no longer closes after the first click (a range is now at least two days), an explicit `locale` translates the calendar, and `required` blocks form submission.
+- b79f244: `DataTable` and `DataTableV2` keep the row selection between pages in server mode.
+- b79f244: `DataTable` and `DataTableV2`: with `onRowClick`, Enter and Space on a control inside a row now activate that control.
+- 220c67a: `Combobox` lists all options when reopened after a selection, with the selected one active.
+- 2a67d6f: `NumberField` no longer rewrites the text while you type when `min` or `max` is set; the value is clamped on blur.
+
 ## 1.1.0
 
 ### Minor Changes

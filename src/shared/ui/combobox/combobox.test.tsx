@@ -86,3 +86,30 @@ describe('Combobox', () => {
   });
 });
 
+
+describe('Combobox: повторное открытие после выбора', () => {
+  it('показывает все варианты и держит активным выбранный', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Combobox
+        aria-label='Country'
+        onValueChange={onValueChange}
+        options={[
+          { value: 'am', label: 'Armenia' },
+          { value: 'ge', label: 'Georgia' }
+        ]}
+      />
+    );
+    const input = screen.getByRole('combobox', { name: 'Country' });
+
+    await user.click(input);
+    await user.click(screen.getByRole('option', { name: 'Georgia' }));
+    await user.keyboard('{ArrowDown}');
+
+    expect(screen.getAllByRole('option')).toHaveLength(2);
+    await user.keyboard('{Enter}');
+    expect(input).toHaveValue('Georgia');
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+});
