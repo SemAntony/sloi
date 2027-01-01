@@ -5,8 +5,6 @@ export * from './button';
 export * from './card';
 export * from './combobox';
 export * from './data-table';
-export * from './data-table-v2';
-export * from './date-picker';
 export * from './empty-state';
 export * from './file-uploader';
 export * from './filter-bar';
@@ -26,3 +24,4 @@ export * from './table';
 export * from './textarea';
 export * from './tooltip';
 export * from './typography';
+// `DataTableV2` and `DatePicker` are heavy and live only in their subpaths (see src/data-table-v2.ts, src/date-picker.ts).

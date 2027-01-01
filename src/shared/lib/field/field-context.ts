@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react';
 
 export interface FieldContextValue {
-  /** id управляемого элемента: на него указывает `htmlFor` у label. */
+  /** Id of the control; the `htmlFor` of the label points to it. */
   id: string;
-  /** id hint/error через пробел для `aria-describedby`. */
+  /** Space separated ids of the hint and error, for `aria-describedby`. */
   describedBy?: string;
   invalid: boolean;
   required: boolean;
@@ -20,10 +20,10 @@ interface FieldControlOptions {
 }
 
 /**
- * Для полей ввода и триггеров: берёт id, описание, invalid/required/disabled из ближайшего `Field`.
- * Вне `Field` ничего не добавляет. `aria-describedby` склеивается с явным, `id` задаёт Field
- * (свой id задавайте через `<Field id>`, а не на поле).
- * Атрибуты из `attributes` ставятся на нативный элемент после `{...props}`.
+ * For inputs and triggers: takes id, description, invalid, required and disabled from the closest `Field`.
+ * Outside a `Field` it adds nothing. `aria-describedby` is joined with an explicit one, and `id` comes from
+ * `Field` (set your own with `<Field id>`, not on the control).
+ * Put `attributes` on the native element after `{...props}`.
  */
 export function useFieldControl({ id, describedBy, invalid = false, disabled = false }: FieldControlOptions = {}) {
   const field = useContext(FieldContext);

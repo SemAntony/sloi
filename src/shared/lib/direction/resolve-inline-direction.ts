@@ -1,9 +1,9 @@
 export type InlineDirection = 'ltr' | 'rtl';
 
 /**
- * Направление текста для элемента: ближайший предок с атрибутом `dir`, затем вычисленный `direction`
- * (покрывает `dir` на `<html>` и CSS `direction`). Нужен там, где направление влияет на логику, а не на стили:
- * например, дельта жеста по оси X при изменении ширины колонки.
+ * Text direction of an element: the closest ancestor with `dir`, then the computed `direction`
+ * (covers `dir` on `<html>` and the CSS property). Needed where direction affects logic rather than styles,
+ * for example the horizontal gesture delta while resizing a column.
  */
 export const resolveInlineDirection = (element: Element | null): InlineDirection => {
   const dirAttribute = element?.closest('[dir]')?.getAttribute('dir');
@@ -18,5 +18,5 @@ export const resolveInlineDirection = (element: Element | null): InlineDirection
   return 'ltr';
 };
 
-/** Множитель для физической дельты по оси X: в RTL «вперёд по тексту» означает движение влево. */
+/** Factor for a horizontal delta: in RTL, moving forward along the text means moving left. */
 export const getInlineDirectionSign = (direction: InlineDirection): 1 | -1 => (direction === 'rtl' ? -1 : 1);

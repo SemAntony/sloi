@@ -53,7 +53,8 @@ const ENTRIES: Entry[] = [
   },
   {
     name: 'toast',
-    id: 'ui-primitives-toast--background-type',
+    // A story without `play`: a play function would race the screenshot.
+    id: 'ui-primitives-toast--custom-hotkey',
     open: async (page) => {
       await page.locator('#storybook-root').getByRole('button').first().click();
       await expect(page.getByRole('status').first()).toBeVisible();

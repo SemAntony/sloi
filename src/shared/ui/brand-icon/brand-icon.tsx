@@ -50,16 +50,236 @@ const createBrandGlyph = (name: BrandName, withFills: boolean): LucideIcon => {
   return BrandGlyph;
 };
 
+/**
+ * `BrandFacebook` is the Facebook logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandFacebook} />
+ * <BrandIcon brand='BrandFacebook' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandFacebook = createBrandGlyph('BrandFacebook', false);
+/**
+ * `BrandInstagram` is the Instagram logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandInstagram} />
+ * <BrandIcon brand='BrandInstagram' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandInstagram = createBrandGlyph('BrandInstagram', false);
+/**
+ * `BrandYouTube` is the YouTube logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandYouTube} />
+ * <BrandIcon brand='BrandYouTube' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandYouTube = createBrandGlyph('BrandYouTube', false);
+/**
+ * `BrandTikTok` is the TikTok logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandTikTok} />
+ * <BrandIcon brand='BrandTikTok' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandTikTok = createBrandGlyph('BrandTikTok', false);
+/**
+ * `BrandWhatsApp` is the WhatsApp logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandWhatsApp} />
+ * <BrandIcon brand='BrandWhatsApp' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandWhatsApp = createBrandGlyph('BrandWhatsApp', false);
+/**
+ * `BrandX` is the X logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandX} />
+ * <BrandIcon brand='BrandX' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandX = createBrandGlyph('BrandX', false);
+/**
+ * `BrandTelegram` is the Telegram logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandTelegram} />
+ * <BrandIcon brand='BrandTelegram' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandTelegram = createBrandGlyph('BrandTelegram', false);
+/**
+ * `BrandReddit` is the Reddit logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandReddit} />
+ * <BrandIcon brand='BrandReddit' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandReddit = createBrandGlyph('BrandReddit', false);
+/**
+ * `BrandDiscord` is the Discord logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandDiscord} />
+ * <BrandIcon brand='BrandDiscord' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandDiscord = createBrandGlyph('BrandDiscord', false);
+/**
+ * `BrandGitHub` is the GitHub logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandGitHub} />
+ * <BrandIcon brand='BrandGitHub' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandGitHub = createBrandGlyph('BrandGitHub', false);
+/**
+ * `BrandSlack` is the Slack logo mark, a trademark of its owner.
+ *
+ * ## Features
+ * - Filled glyph in the current text color
+ * - Follow the owner guidelines from `BRAND_CATALOG`
+ *
+ * ## Examples
+ * ```tsx
+ * <Icon icon={BrandSlack} />
+ * <BrandIcon brand='BrandSlack' variant='brand' />
+ * ```
+ *
+ * ### Props
+ * - `size` - Size in px (`number`, defaults to `24`)
+ * - Native `<svg>` attributes
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandSlack = createBrandGlyph('BrandSlack', false);
 
 // `satisfies` fails the build when a catalog entry has no component yet.
@@ -81,11 +301,21 @@ const MULTICOLOR_GLYPHS: Partial<Record<BrandName, LucideIcon>> = {
   BrandSlack: createBrandGlyph('BrandSlack', true)
 };
 
+/** Color mode of a {@link BrandIcon}: text color (`mono`) or official color (`brand`). */
 export type BrandIconVariant = 'mono' | 'brand';
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
+/**
+ * Props of {@link BrandIcon}.
+ *
+ * ### Props
+ * - `brand` - Which mark to draw (`BrandName`, required)
+ * - `variant` - `'mono'` (default) or `'brand'`
+ * - `size`, `decorative`, `label` - Same as in `IconProps`
+ */
 export type BrandIconProps = DistributiveOmit<IconProps, 'icon'> & {
+  /** Which mark to draw, for example `BrandGitHub`. */
   brand: BrandName;
   /**
    * `mono` (default) draws the mark in the current text colour, like any other icon. `brand` uses the official
@@ -95,6 +325,26 @@ export type BrandIconProps = DistributiveOmit<IconProps, 'icon'> & {
   variant?: BrandIconVariant;
 };
 
+/**
+ * `BrandIcon` draws a brand mark by name with the sizes and accessibility of `Icon`.
+ *
+ * ## Features
+ * - Monochrome or official color
+ * - Decorative by default
+ *
+ * ## Examples
+ * ```tsx
+ * <BrandIcon brand='BrandGitHub' decorative={false} label='GitHub' />
+ * ```
+ *
+ * ### Props
+ * - `brand` - Which mark to draw (`BrandName`, required)
+ * - `variant` - `'mono'` (default) or `'brand'`
+ * - `size`, `decorative`, `label` - Same as in `IconProps`
+ *
+ * ### Returns
+ * - An `<svg>`; `ref` points to it
+ */
 export const BrandIcon = forwardRef<SVGSVGElement, BrandIconProps>(({ brand, variant = 'mono', style, ...props }, ref) => {
   const entry = BRAND_CATALOG.find((candidate) => candidate.name === brand);
   const useBrandColors = variant === 'brand' && entry !== undefined;

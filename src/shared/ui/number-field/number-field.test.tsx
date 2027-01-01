@@ -61,8 +61,10 @@ describe('NumberField', () => {
 
       const input = screen.getByRole('spinbutton', { name: 'Qty' });
       fireEvent.change(input, { target: { value: '150' } });
+      fireEvent.blur(input);
       expect(input).toHaveValue(10);
       fireEvent.change(input, { target: { value: '-4' } });
+      fireEvent.blur(input);
       expect(input).toHaveValue(1);
     });
 
@@ -251,5 +253,34 @@ describe('NumberField', () => {
 
       expect((await axe(container, options)).violations).toHaveLength(0);
     });
+  });
+});
+
+describe('NumberField: ввод с min и max', () => {
+  const input = () => screen.getByRole('spinbutton', { name: 'Qty' });
+
+  it('не подменяет значение во время набора', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<NumberField aria-label='Qty' min={10} max={99} onValueChange={onValueChange} />);
+
+    await user.type(input(), '15');
+
+    expect(input()).toHaveValue(15);
+    expect(onValueChange.mock.calls).toEqual([[15]]);
+  });
+
+  it('ограничивает значение при потере фокуса', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const onBlur = vi.fn();
+    render(<NumberField aria-label='Qty' min={10} max={99} onValueChange={onValueChange} onBlur={onBlur} />);
+
+    await user.type(input(), '500');
+    await user.tab();
+
+    expect(input()).toHaveValue(99);
+    expect(onValueChange).toHaveBeenLastCalledWith(99);
+    expect(onBlur).toHaveBeenCalledTimes(1);
   });
 });

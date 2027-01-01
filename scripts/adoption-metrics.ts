@@ -9,7 +9,7 @@ const TOKEN_USAGE_PATTERN = /var\(\s*(--sloi-[a-z0-9-]+)/gi
 // between palette and semantic tokens, not tokens a component picks, so they are left out of the usage ratio.
 const ROLE_SCALE_PREFIX = '--sloi-scale-'
 const isRoleScale = (token: string) => token.startsWith(ROLE_SCALE_PREFIX)
-const COMPONENT_IMPORT_PATTERN = /import\s+([\s\S]*?)\s+from\s+['"]@sloi\/ui-kit['"]/g
+const COMPONENT_IMPORT_PATTERN = /import\s+([\s\S]*?)\s+from\s+['"]@sloi\/ui-kit(?:\/(?:data-table-v2|date-picker))?['"]/g
 
 const IGNORED_DIRECTORIES = new Set(['node_modules', '.git', 'dist', 'storybook-static', '.next'])
 const CODE_EXTENSIONS = new Set([

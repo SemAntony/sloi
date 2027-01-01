@@ -1,11 +1,11 @@
 import {
   Badge,
-  DataTableV2,
   Input,
   Select,
   ToggleGroup,
   Tooltip
 } from '@sloi/ui-kit';
+import { DataTableV2 } from '@sloi/ui-kit/data-table-v2';
 import '@sloi/ui-kit/styles.css';
 import './styles.css';
 

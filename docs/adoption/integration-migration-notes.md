@@ -28,11 +28,9 @@
 ```tsx
 import { useEffect, useMemo, useState } from 'react';
 import {
-  DataTableV2,
-  type DataTableColumn,
-  type DataTableV2ColumnPinningState,
-  type DataTableV2ColumnSizeState
+  type DataTableColumn
 } from '@sloi/ui-kit';
+import { DataTableV2, type DataTableV2ColumnPinningState, type DataTableV2ColumnSizeState } from '@sloi/ui-kit/data-table-v2';
 
 type Incident = {
   id: string;

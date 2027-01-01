@@ -176,7 +176,8 @@ export function InviteMemberModal() {
 
 ```tsx
 import { useMemo, useState } from 'react';
-import { Button, DataTableV2, FilterBar, type DataTableColumn } from '@sloi/ui-kit';
+import { Button, FilterBar, type DataTableColumn } from '@sloi/ui-kit';
+import { DataTableV2 } from '@sloi/ui-kit/data-table-v2';
 
 type IncidentRow = {
   id: string;

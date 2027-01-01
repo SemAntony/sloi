@@ -29,3 +29,25 @@ describe('FileUploader', () => {
     expect(screen.queryByText(/invoice\.pdf/i)).not.toBeInTheDocument();
   });
 });
+
+describe('FileUploader: нативная отправка формы', () => {
+  it('добавляет выбранные файлы в FormData формы под именем name', async () => {
+    const user = userEvent.setup();
+    render(
+      <form aria-label='Upload'>
+        <FileUploader name='docs' multiple />
+      </form>
+    );
+    const form = screen.getByRole('form', { name: 'Upload' }) as HTMLFormElement;
+    const fileInput = form.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(fileInput, [new File(['a'], 'a.txt'), new File(['b'], 'b.txt')]);
+
+    // jsdom does not fire `formdata` from `new FormData(form)` as browsers do, so it is dispatched here.
+    const formData = new FormData(form);
+    const event = Object.assign(new Event('formdata'), { formData });
+    form.dispatchEvent(event);
+    const sent = formData.getAll('docs') as File[];
+    expect(sent.map((file) => file.name)).toEqual(['a.txt', 'b.txt']);
+  });
+});

@@ -2,7 +2,7 @@
 // D49: проверка каскада в настоящем браузере (Chromium из Playwright) на собранном dist/.
 // Запуск: `pnpm build && pnpm verify:layers` (Chromium, Firefox и WebKit; нужны `pnpm exec playwright install chromium firefox webkit`).
 // Один браузер: `pnpm verify:layers -- --browser=webkit`. В build не входит, потому что требует установленные браузеры.
-// Контроль без слоя получается снятием обёртки с того же файла, поэтому сравниваются одни и те же правила.
+// Контроль без слоя получается снятием обёртки с файла по умолчанию, поэтому сравниваются одни и те же правила.
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium, firefox, webkit } from '@playwright/test';
 
@@ -14,14 +14,17 @@ for (const path of ['dist/style.css', 'dist/layered/style.css', 'dist/layered/ba
 }
 
 const unwrap = (css) => css.replace(/^@layer sloi \{\n/, '').replace(/\n\}\n$/, '\n');
-const layered = readFileSync('dist/layered/style.css', 'utf8');
-const control = readFileSync('dist/style.css', 'utf8');
-const base = readFileSync('dist/layered/base.css', 'utf8');
-const violet = readFileSync('dist/layered/presets/accent-violet.css', 'utf8');
-const violetPlain = readFileSync('dist/presets/accent-violet.css', 'utf8');
-// Контроль без слоя это файл по умолчанию: слой не должен менять в нём ни одного правила.
-if (unwrap(layered).trim() !== control.trim() || unwrap(violet).trim() !== violetPlain.trim() || control.startsWith('@layer')) {
-  console.error('verify-layers: dist/layered/* должен быть ровно файлом по умолчанию внутри @layer sloi');
+const layered = readFileSync('dist/style.css', 'utf8');
+const base = readFileSync('dist/base.css', 'utf8');
+const violet = readFileSync('dist/presets/accent-violet.css', 'utf8');
+const control = unwrap(layered);
+const violetPlain = unwrap(violet);
+if (
+  !layered.startsWith('@layer sloi') ||
+  layered !== readFileSync('dist/layered/style.css', 'utf8') ||
+  violet !== readFileSync('dist/layered/presets/accent-violet.css', 'utf8')
+) {
+  console.error('verify-layers: файлы по умолчанию должны быть в @layer sloi, а dist/layered/* совпадать с ними');
   process.exit(1);
 }
 
@@ -29,7 +32,7 @@ if (unwrap(layered).trim() !== control.trim() || unwrap(violet).trim() !== viole
 const sizeClass = layered.match(/\.(_sizeMd_[A-Za-z0-9]+_\d+)\{[^}]*padding:/)?.[1];
 const keyframes = layered.match(/@keyframes (_popover-slide-up_[A-Za-z0-9]+_\d+)/)?.[1];
 if (!sizeClass || !keyframes) {
-  console.error('verify-layers: в dist/layered/style.css не нашлись Button size md или popover-slide-up, обновите селекторы проверки');
+  console.error('verify-layers: в dist/style.css не нашлись Button size md или popover-slide-up, обновите селекторы проверки');
   process.exit(1);
 }
 
